@@ -98,7 +98,9 @@ Reduction of yield strength and modulus at the design shell temperature. Options
 or EN 1993-1-2 table 3.1 (meant for fire, conservative at service temperatures). Needed: the flue gas
 temperature, insulation and liner from the design data.
 
-### D8. Corrosion allowance (open)
+### D8. Corrosion allowance (decided 2026-12-09, Jan)
+
+**Decision:** as proposed below. The allowance for C1 (inside and outside) is still needed.
 
 Proposed: strength, buckling and fatigue checks on the corroded thickness; natural frequencies and
 vortex response on both the new and the corroded thickness (the frequency moves, and with it the
