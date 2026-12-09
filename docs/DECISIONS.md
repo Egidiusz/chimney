@@ -101,7 +101,7 @@ the drawing, and whether a damper is fitted.
 in EN 13084-7:2012 tables 1 to 3. The pipe steel P235GH (EN 10217-2) is not listed; proposed: the
 S235JR row (same strength class): fy = 169 MPa and E = 204 000 MPa at 170 °C (linear between 150 and
 200 °C, and 150 and 250 °C), alpha = 12.1e-6 /K up to 200 °C. The flanges (P265GH) have their own row
-(about 209 MPa at 170 °C). Shell temperature taken equal to the flue gas temperature (170 °C), which
+(208 MPa at 170 °C). Shell temperature taken equal to the flue gas temperature (170 °C), which
 is close for an externally insulated single wall.
 
 Reduction of yield strength and modulus at the design shell temperature. Options: EN 13084-7 tables,
