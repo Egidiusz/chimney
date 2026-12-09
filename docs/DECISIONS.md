@@ -87,7 +87,8 @@ choice. Confidence 6/10 on what the Belgian annex says on this.
 **Decision:** design on the EN 1991-1-4 table F.2 value, with the vortex amplitude also reported at 1.5
 and 2 times that damping as a sensitivity. **Checked** in table F.2 (the ANB does not change it):
 unlined welded steel stack without external insulation 0.012, with external insulation 0.020. C1 has
-external insulation, so the table value is 0.020; 0.012 is reported as the lower bound (Jan to confirm).
+external insulation, so the table value is 0.020; 0.012 is reported as the lower bound (0.020
+confirmed by Jan, 2026-12-09).
 
 Logarithmic decrement from EN 1991-1-4 Annex F table F.2 for the chimney type (welded or bolted, with or
 without lining, insulation, liners). From memory and to be checked: about 0.012 for an unlined welded

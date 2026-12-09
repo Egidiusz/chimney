@@ -39,7 +39,6 @@ Code_Aster for openings and local details, built so each case can be checked in 
 Needed from Jan:
 
 - the outlet mass beyond the bend (assumed 40 kg);
-- D6: confirm 0.020 (table F.2, external insulation) as the design damping;
 - for C1 (preliminary data are in `docs/CASES.md`): final design data. The spring variant (D9,
   C1-R3) is deferred; it will need the tower drawing 37348-038-002.
 
