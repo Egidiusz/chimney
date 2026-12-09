@@ -120,3 +120,12 @@ f_k = 14600.0                      # N, largest characteristic guide force at 5 
 friction = 0.3
 fy = 169.0                         # MPa at 170 C, as the pipe (lug S235JR taken the same)
 result_groups = ["SHELL_ROOT", "LUG_ROOT", "HEAD"]      # named locations, shared with Ansys
+
+[bottom]                           # M2, bottom part (C1-R5, R6); theta from the inlet side (X1 plane), degrees
+z_top = 4500.0                     # model top, tied to a master node carrying the M0 section forces
+mesh = 20.0
+plate_mass = 38.0                  # kg, bottom plate pos 3 (12 mm 1.4307), on the bottom ring
+door = { theta = 180.0, width = 400.0, z0 = 200.0, z1 = 800.0, mass = 35.0 }   # opening assumed from the 520 x 720 cover on 700-001; frame not modelled
+inlet = { theta = 0.0, z0 = 670.0, z1_axis = 1694.0, z1_side = 940.0 }          # opening measured on 700-001 (1012 high on the axis), duct not modelled
+bracket = { thetas = [0.0, 180.0], z_plate = 2488.0, t_plate = 12.0, r_plate = [520.0, 680.0], w_plate = 270.0, t_gusset = 10.0, h_gusset = 250.0, y_gusset = 75.0, bolts = [[550.0, -110.0], [550.0, 110.0], [650.0, -110.0], [650.0, 110.0]] }   # B-B pos 18, 19; pad pos 20 (5 mm) left out
+result_groups = ["SUPB_W1", "SUPB_W2", "DOOR", "INLET", "GUSSET", "PLATE", "PIPE"]

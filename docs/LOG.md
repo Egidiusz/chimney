@@ -274,3 +274,16 @@ Newest first. One entry per session or run: date, what was done, what it gave, w
 ## 2026-12-09 D17 recorded
 
 - Jan: two guides per level with a small gap, no PTFE. Recorded as D17 in DECISIONS.md, CASES.md and HANDOVER.md.
+
+## 2026-12-09 C1 R5 and R6, M2 shell model of the bottom part (src/chimney/bottom.py)
+
+- Mesh 20 mm, 26835 nodes, DKT shells for pipe, gussets and plate; bolts held at single nodes; upper part
+  as forces on a master node tied to the top ring (Fz -63.6 kN, M 3.74 kNm, torsion 0.99 kNm). Wind on the
+  modelled 4.5 m left out (about 1.5 kN).
+- Linear static, four directions: membrane von Mises pipe 113-116 MPa, gussets 158-166, plate 192-205 (at
+  the bolt nodes); surface peaks 324-473 MPa at the gusset and plate corners (singular). Door and inlet
+  edges 21-22 MPa surface.
+- MNA W090, fy 169, VMIS_ISOT_LINE: converged to load factor 2.6 and beyond (run stopped there for time);
+  r_Rpl > 2.6, LS1 passes.
+- LBA W000: critical factors 13.4, 31.6, 32.9, ...
+- First MNA attempt failed (VMIS assigned to the DIS_TR master node); behaviour now per group.

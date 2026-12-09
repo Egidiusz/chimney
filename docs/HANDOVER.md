@@ -54,5 +54,14 @@ without pad the shell at the lug root fails (0.52); pad 10 x 300 x 400 with a 20
 Vortex inside the play: settled by friction on the lean faces (see LOG, time-history entries). Lug 21 20 mm
 (Jan). To confirm with Jan: fatigue detail categories at the lug root.
 
-Next steps: R5 and R6:
-the M2 shell model of the bottom part (inlet, door, fixed support B-B), loaded with the R4 section forces.
+R5 and R6 (M2 shell model of the bottom part, z 0-4.5 m, src/chimney/bottom.py): linear static for
+1.1G + 1.4(W + friction) at four wind directions, MNA of W090 (fy 169), LBA of W000. Membrane von Mises at
+most 116 MPa (pipe at the gusset roots), door and inlet edges about 22 MPa surface. Surface peaks of
+330-470 MPa sit at the gusset and plate corners (singular). MNA converged beyond load factor 2.6 (needs
+1.0), so LS1 passes. LBA lowest critical factor 13.4. Assumed geometry, to confirm with Jan: door opening
+400 x 600 (from the 520 x 720 cover), inlet outline measured from the drawing, duct and door frame not
+modelled, pad pos 20 left out (BOM 152 x 130 against about 280 in plan). Bolts held at single nodes;
+largest bolt tension about 4.3 kN (outer bolts), inner bolts bear about 23 kN.
+
+Next steps: Jan to confirm the M2 geometry assumptions and the fatigue categories at the lug root; then the
+bolt and weld checks at B-B (EN 1993-1-8) from the M2 reactions, R3 spring variant, the tower.
