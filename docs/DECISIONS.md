@@ -134,7 +134,11 @@ close.
 Ring flanges with preloaded bolts: segment model (Petersen, Seidel) as hand check, with an FEA segment
 as calibration if Jan wants one. Fatigue of the bolts on the bolt force including prying.
 
-### D12. Seismic actions (open)
+### D12. Seismic actions (decided 2026-12-09, Jan)
+
+**Decision for C1:** screening check: a simple seismic lateral force to NBN EN 1998-1 ANB for the site
+zone, compared with the wind forces at the supports; a full check only if it comes close. Needs the
+site zone.
 
 In or out of scope. In Belgium the seismic action on a light steel chimney rarely governs over wind,
 but it has to be stated.
