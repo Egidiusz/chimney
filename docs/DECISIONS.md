@@ -77,7 +77,11 @@ Scruton number; approach 1 is often conservative at low Scruton number and uncon
 Recommendation: approach 2 for design with approach 1 reported alongside, unless the annex fixes the
 choice. Confidence 6/10 on what the Belgian annex says on this.
 
-### D6. Structural damping (open)
+### D6. Structural damping (decided 2026-12-09, Jan)
+
+**Decision:** design on the EN 1991-1-4 table F.2 value for a welded unlined steel stack (value to be
+verified in the table), with the vortex amplitude also reported at 1.5 and 2 times that damping as a
+sensitivity.
 
 Logarithmic decrement from EN 1991-1-4 Annex F table F.2 for the chimney type (welded or bolted, with or
 without lining, insulation, liners). From memory and to be checked: about 0.012 for an unlined welded
