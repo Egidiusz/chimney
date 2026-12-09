@@ -30,7 +30,9 @@ second-generation parts that govern here (EN 1993-3, EN 1991-1-4) and their anne
 EN 1993-1-6:2025 alongside as a comparison for buckling. Confidence 6/10: it depends on what the
 client's specification asks for and on the national annex status, which I have not verified.
 
-### D2. Country and national annexes (open)
+### D2. Country and national annexes (decided 2026-12-09, Jan)
+
+**Decision:** Belgium, the NBN EN ... ANB national annexes, for C1.
 
 Belgium (NBN EN ... ANB) or the Netherlands (NEN-EN ... NB). The wind map, terrain categories,
 partial factors and some vortex-shedding parameters follow from it. tankjack already holds the Belgian
