@@ -251,3 +251,13 @@ Newest first. One entry per session or run: date, what was done, what it gave, w
   Miner 3.5 / 24 / 4.6.
 - One seed per speed; the near-lock-in variant depends on the lock-in switch. Fatigue rests on detail
   category 36 at the lug root (assumed) and on a few events.
+
+## 2026-12-09 C1 seed study, two guides 5 mm, pad and 20 mm lug (scripts/vortex_seeds.py)
+
+- Near-lock-in variant, table E.5 correlation, tangential guide stiffness 10.2 kN/mm per lug, five seeds,
+  300 s per speed, 5-20 m/s: no contact in any seed. Largest amplitude at a guide 2.16 to 2.42 mm against
+  2.5 mm free per side (pipe centred), at 10-13 m/s (and 5 m/s for one seed).
+- The 13 m/s burst of the single earlier run is not reproduced, but the margin to the faces is small
+  (0.1-0.3 mm), so occasional contact over 50 years cannot be excluded.
+- If that burst were real (0.34 events/s at 13 m/s, 9.5 kN pair peak): per lug 4.75 kN, lug toe 42.6 MPa
+  (category 63 assumed) Miner about 1.4; weld root throat 15 MPa (36*) about 0.2. Categories not verified.
