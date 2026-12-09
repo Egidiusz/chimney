@@ -105,3 +105,13 @@ Newest first. One entry per session or run: date, what was done, what it gave, w
   Guides 1 and 2 lower (0.43 and 0.08 for the lug).
 - Open: local shell stress at the lug root (8 mm shell), and the effect of the play on how the load
   divides between guide levels (R4 assumes rigid guides).
+
+## 2026-12-09 C1 run R4b: guide play (scripts/r4b.py, runs/C1-R4b.json)
+
+- Agreed by Jan. M0, R4 wind (cscd, cf from C1-R4.json), each guide level in turn disengaged; where
+  the free deflection exceeds the play, the guide engages after the play.
+- Guides 1 and 2 disengaged: free deflection 0.6 and 0.1 mm, below any play: no change.
+- Guide 3 disengaged: free deflection 12.7 mm. With 10 mm play, guide 2 takes 28.2 kN (char) and
+  M_Ed rises to 94 kNm (section still about 0.2). With 5 mm play: guide 2 14.8 kN, M_Ed 48 kNm.
+- Lug 21 out of plane (F_Rd 22.1 kN at 152.5 mm): 1.79 at 10 mm play, 0.93 at 5 mm, 0.67 up to 3 mm.
+  The lug reaches 1.0 at about 5.4 mm play at guide 3. Friction at the guides left out.

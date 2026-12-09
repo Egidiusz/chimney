@@ -49,8 +49,9 @@ Not checked digit for digit: table 2.1 is not in the repository's sources (the J
 its background but does not reproduce it). Recheck with table 2.1 if a part thicker than about 30 mm or
 a JR grade in tension appears.
 
-K9'' guides: screened (lug 0.66 at guide 3, see LOG); local shell at the lug root and the play
-(up to 10 mm) on load sharing between levels are open.
+K9'' guides: lug 21 fails out of plane (1.79) if guide 3 has its full 10 mm play and guide 2 takes the
+load (R4b); it passes up to about 5 mm play at guide 3. Waiting on Jan: limit the play (shims) or stiffen
+the lug. Local shell at the lug root goes into R6.
 
 Next steps: R5 and R6:
 the M2 shell model of the bottom part (inlet, door, fixed support B-B), loaded with the R4 section forces.
