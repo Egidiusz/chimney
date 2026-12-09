@@ -58,8 +58,11 @@ Options:
 
 ### D4. Reliability class and partial factors (decided 2026-12-09, Jan)
 
-**Decision:** reliability class 2 for C1. The class definitions and the partial factors that follow
-are to be checked in EN 1993-3-2 Annex A and the Belgian annex before use.
+**Decision:** reliability class 2 for C1. Checked in EN 1993-3-2:2006 Annex A (NBN EN 1993-3-2:2011):
+class 2 is "all normal chimneys in industrial areas" (table A.1); recommended factors table A.2:
+γG = 1.1 unfavourable, 1.0 favourable, γQ = 1.4 (wind). The Belgian annex NBN EN 1993-3-2 ANB:2011 is
+not in hand and may change these: to check. Related recommended values in clause 7.2: top deflection
+h/50 (7.1) and cross-wind amplitude 0.10 x outer diameter for class 2 (table 7.1).
 
 EN 1993-3-2 Annex A sets reliability classes 1 to 3 for chimneys by height and consequence, and the
 partial factors on actions follow from the class (national annex may change them). Needed from Jan:
@@ -68,8 +71,10 @@ the class, or the client's specification that sets it.
 ### D5. Vortex shedding method (decided 2026-12-09, Jan)
 
 **Decision:** the method the Belgian annex (NBN EN 1991-1-4 ANB) prescribes; if it leaves the choice
-open, approach 2 for design with approach 1 alongside. **To do:** check the ANB on this point (not
-found in a web search on 2026-12-09; the annex itself is needed).
+open, approach 2 for design with approach 1 alongside. **Checked** in NBN EN 1991-1-4 ANB:2010
+E.1.5.1: only approach 2 (E.1.5.3) applies in Belgium; approach 1 is not applicable (E.1.5.2.6 and
+E.1.5.2.7 remain normative). The ANB also replaces table E.6 by table E.9 ANB (Ka = Ka,max Kv with
+Kv = 1 - 3 Iv), corrects E.17 for kp, and fixes rho = 1.25 kg/m3. So C1 uses approach 2 only.
 
 EN 1991-1-4 Annex E gives two methods for the cross-wind amplitude: approach 1 (E.1.5.2) and approach 2
 (E.1.5.3). The national annex may select one. Approach 2 is the usual one for steel chimneys with a low
@@ -79,9 +84,10 @@ choice. Confidence 6/10 on what the Belgian annex says on this.
 
 ### D6. Structural damping (decided 2026-12-09, Jan)
 
-**Decision:** design on the EN 1991-1-4 table F.2 value for a welded unlined steel stack (value to be
-verified in the table), with the vortex amplitude also reported at 1.5 and 2 times that damping as a
-sensitivity.
+**Decision:** design on the EN 1991-1-4 table F.2 value, with the vortex amplitude also reported at 1.5
+and 2 times that damping as a sensitivity. **Checked** in table F.2 (the ANB does not change it):
+unlined welded steel stack without external insulation 0.012, with external insulation 0.020. C1 has
+external insulation, so the table value is 0.020; 0.012 is reported as the lower bound (Jan to confirm).
 
 Logarithmic decrement from EN 1991-1-4 Annex F table F.2 for the chimney type (welded or bolted, with or
 without lining, insulation, liners). From memory and to be checked: about 0.012 for an unlined welded
@@ -91,8 +97,12 @@ the drawing, and whether a damper is fitted.
 
 ### D7. Temperature (decided 2026-12-09, Jan)
 
-**Decision:** fy and E reduced with the EN 13084-7 values at the design shell temperature. The flue
-gas temperature for C1 is still needed.
+**Decision:** fy and E reduced with the EN 13084-7 values at the design shell temperature. **Checked**
+in EN 13084-7:2012 tables 1 to 3. The pipe steel P235GH (EN 10217-2) is not listed; proposed: the
+S235JR row (same strength class): fy = 169 MPa and E = 204 000 MPa at 170 °C (linear between 150 and
+200 °C, and 150 and 250 °C), alpha = 12.1e-6 /K up to 200 °C. The flanges (P265GH) have their own row
+(about 209 MPa at 170 °C). Shell temperature taken equal to the flue gas temperature (170 °C), which
+is close for an externally insulated single wall.
 
 Reduction of yield strength and modulus at the design shell temperature. Options: EN 13084-7 tables,
 or EN 1993-1-2 table 3.1 (meant for fire, conservative at service temperatures). Needed: the flue gas

@@ -227,8 +227,8 @@ brackets and guides take their place.
 | # | Check | Method |
 |---|---|---|
 | K1 | frequencies: free top as a cantilever on the top guide, pipe as a continuous beam on rigid guides (tower flexibility deferred) | hand (M0) and Code_Aster beam (M1) |
-| K2 | deflection of the free top: reported, no limit (Jan, 2026-12-09) | hand |
-| K3 | vortex shedding of the free top: critical speed, Scruton number, amplitude, as a bare cylinder at the cladding diameter (spoilers left out, D15) | hand |
+| K2 | deflection of the free top: reported, no limit (Jan, 2026-12-09); EN 1993-3-2 7.2 (1) recommends h/50, quoted for information | hand |
+| K3 | vortex shedding of the free top: critical speed, Scruton number, amplitude by approach 2 only (D5), as a bare cylinder at the cladding diameter (spoilers left out, D15); limit 0.10 x outer diameter (EN 1993-3-2 table 7.1, class 2) | hand |
 | K4 | section resistance at the top guide (largest moment), at the fixed support and below it | hand |
 | K5 | shell buckling (meridional + hoop) at the top guide and above the fixed support | hand, `shell-buckling`; D/t = 89, so not critical, but it is checked |
 | K7 | inlet branch and door opening: stresses, buckling of the weakened shell, fatigue hot spots | FEA (M2) |
