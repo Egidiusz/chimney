@@ -65,6 +65,10 @@ the insulation (D15).
 **Masses.** Chimney 6312.6 kg according to the bill of materials on 700-001 (6319.3 kg on 038-001),
 tower 5971.9 kg; insulation (20.4 kg/m) and cladding (5.4 kg/m) come on top.
 
+**Elbow (assumed).** Not dimensioned on the drawings: centreline radius 1000 mm and outlet 40 kg are
+assumed in `cases/C1.toml`, giving 298 kg with its centroid 685 mm above and 454 mm off the top flange.
+f1 of the free top depends strongly on it (15.8 Hz without the elbow, 10.4 Hz with it).
+
 **Fabrication.** EN ISO 13920 class C/G, ISO 5817 quality level C, weld throat a = 0.7 x the thinnest
 plate unless shown.
 

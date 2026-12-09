@@ -2,6 +2,36 @@
 
 Newest first. One entry per session or run: date, what was done, what it gave, where it is written up.
 
+## 2026-12-09, C1 runs R1 and R2 (modes)
+
+- Standards checked (Jan's copies, not in git): D5 settled by NBN EN 1991-1-4 ANB E.1.5.1 (approach 2
+  only); D6 table F.2 gives 0.020 for C1 (external insulation); D4 table A.2 class 2 factors 1.1/1.4;
+  D7 EN 13084-7 tables 1 to 3 (P235GH not listed, S235JR row used). See `docs/DECISIONS.md`.
+- Case file `cases/C1.toml`, package `chimney.case`, M0 `chimney.beam` (planar Timoshenko beam), M1
+  `chimney.aster` (Code_Aster POU_D_T on the same nodes, discrete masses, elbow as an eccentric mass).
+  Tests: M0 against Euler-Bernoulli cantilever and simply supported span, shear effect, tip-mass Rayleigh;
+  M1 against M0 without the elbow (all bending pairs within 0.5 %). 8 tests pass.
+- Mass in the model 5 559 kg (pipe 4 027, insulation and cladding 749, point masses 484, elbow and outlet
+  298). The drawing BOM gives 6 313 kg for the steel, of which 1 470 kg is not in the itemised list (open).
+- **R1 (M0, 170 °C, rigid guides)**, lowest modes per plane, x = plane of the elbow:
+
+  | Mode | x (Hz) | y (Hz) | Where |
+  |---|---|---|---|
+  | 1 | 10.46 | 10.50 | free top above guide 3, with the elbow |
+  | 2 | 19.85 | 19.85 | hanging bottom part below the support |
+  | 3 | 40.78 | 40.84 | span guide 2 to guide 3 |
+  | 4 | 49.72 | 49.72 | bottom part, second mode |
+
+  Cold (210 GPa): 1.5 % higher. Without the elbow the free top would be at 15.8 Hz: the elbow mass and
+  offset (assumed geometry) dominate f1.
+- **R2 (M1, Code_Aster)**: x plane within 0.4 % of M0 for all six modes (MAC > 0.999). y plane: mode 1 at
+  10.36 Hz, 1.35 % below M0, because the eccentric elbow couples y-bending with torsion, which M0 does
+  not model; M1 also finds two coupled modes M0 cannot: 26.25 Hz (y-bending with torsion of the top) and
+  39.65 Hz (x-bending with axial motion of the elbow). Without the elbow M0 and M1 agree within 0.35 %.
+- Conclusion: the 1 % target is met wherever the two models describe the same physics. For C1 the design
+  frequency of the free top is taken from M1: **f1 = 10.36 Hz**. M0 needs torsion and axial freedom
+  (a 3D beam) before it replaces M1 for an eccentric top mass.
+
 ## 2026-12-09, set-up
 
 - Repository created: CLAUDE.md, README, docs (HANDOVER, DECISIONS, CASES, PLAN, this log), an empty

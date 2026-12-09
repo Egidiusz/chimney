@@ -1,0 +1,112 @@
+# Case C1: flue pipe Ø711.2 x 8 carried in a lattice tower.
+# Sources: drawings 37348-700-001 rev 00 and 37348-038-001 rev 00; design data preliminary (2026-12-09).
+# Units N, mm, MPa, kg; z in mm from the bottom of the pipe. Values marked "assumed" are not on the drawings.
+
+[case]
+id = "C1"
+documents = ["37348-700-001 rev 00", "37348-038-001 rev 00"]
+arrangement = "supported"          # carried by a structure: fixed support plus lateral guides
+status = "preliminary"
+
+[basis]                            # docs/DECISIONS.md
+generation = "first"               # D1, with EN 1993-1-6:2025 as comparison
+annex = "BE"                       # D2
+reliability_class = 2              # D4
+vortex_method = 2                  # D5 (NBN EN 1991-1-4 ANB E.1.5.1: approach 2 only)
+delta_s = 0.020                    # D6, table F.2: welded unlined stack with external insulation
+delta_s_lower = 0.012              # D6, table F.2 without insulation, reported as the lower bound
+quality_class = "B"                # D10
+design_life = 50                   # years
+
+[site]
+vb0 = 25.0                         # m/s
+terrain = "II"
+seismic = { ag = 0.06, ground = "C", importance = 1.4, q = 1.5 }   # ag in g
+ambient_min = -18.0                # °C
+
+[process]
+flue_gas_temperature = 170.0       # °C; shell temperature taken equal
+corrosion_allowance = 0.0
+
+[material.pipe]                    # P235GH (EN 10217-2), S235JR row of EN 13084-7 at 170 °C (D7)
+grade = "P235GH"
+fy = 169.0
+e = 204000.0
+e_cold = 210000.0
+nu = 0.3
+density = 7850.0
+alpha = 12.1e-6
+
+[[segment]]                        # one cross-section over the full height
+z_bottom = 0.0
+z_top = 29029.0
+d_outer = 711.2
+t = 8.0
+
+[cladding]                         # non-structural mass per metre and the aerodynamic diameter
+insulation = { thickness = 100.0, density = 80.0 }
+sheet = { thickness = 0.7, density = 2700.0 }      # aluminium
+
+[[support]]
+name = "SUPPORT_B"
+z = 2482.0
+restrains = ["lateral", "vertical"]    # rotation free (assumed: two brackets on the frame)
+
+[[support]]
+name = "GUIDE_1"
+z = 12627.0
+restrains = ["lateral"]
+friction = 0.3
+
+[[support]]
+name = "GUIDE_2"
+z = 16606.0
+restrains = ["lateral"]
+friction = 0.3
+
+[[support]]
+name = "GUIDE_3"
+z = 24770.0
+restrains = ["lateral"]
+friction = 0.3
+
+[[point_mass]]
+name = "BOTTOM"                    # bottom plates pos 3 (2 x 9.9 kg) and pos 4
+z = 0.0
+mass = 25.4
+
+[[point_mass]]
+name = "DOOR"                      # maintenance door 37348-700-050
+z = 1012.0
+mass = 35.4
+
+[[point_mass]]
+name = "FLANGE_1"                  # flange pair DN700 PN10 with bolts
+z = 5017.0
+mass = 170.0
+
+[[point_mass]]
+name = "FLANGE_2"
+z = 17068.0
+mass = 170.0
+
+[[point_mass]]
+name = "ELBOW_FLANGE"              # flange under the elbow
+z = 29029.0
+mass = 83.0
+
+[elbow]                            # 90 degree bend and conical outlet on top of z_top; geometry assumed
+radius = 1000.0                    # centreline radius, assumed
+outlet_mass = 40.0                 # conical outlet, assumed
+outlet_offset = 1075.0             # outlet face from the axis (700-001)
+direction = "x"                    # the elbow turns towards +x
+
+[[station]]
+name = "INLET"
+z = 1700.0
+[[station]]
+name = "TOWER_TOP"
+z = 24770.0
+[[station]]
+name = "TOP"
+z = 29029.0

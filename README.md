@@ -8,8 +8,9 @@ with EN 13084-1 and -7 where they govern. The standards basis is in `docs/DECISI
 Hand checks run on a beam model; openings, the base detail and other local shell checks run as FEA in
 Code_Aster, built so that the same case can be rebuilt and compared in Ansys.
 
-Nothing is calculated yet. The proposal for the checks, the models and the first runs is in
-`docs/PLAN.md` and waits for agreement.
+The plan in `docs/PLAN.md` is agreed. Done so far: the case file, the beam model M0 (`chimney.beam`,
+planar, tested against closed-form beam results) and its Code_Aster twin M1 (`chimney.aster`, tested
+against M0). M0 is not calibrated for an eccentric top mass: it has no torsion or axial freedom.
 
 ## Layout
 
