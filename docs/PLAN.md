@@ -268,10 +268,10 @@ variants: (a) rigid guides, (b) guides on springs from the tower. Corroded and n
 | C1-R1 | M0 | modal, rigid guides (one thickness: no corrosion allowance) | f1 of the free top and of the spans |
 | C1-R2 | M1 | same as R1 | cross-check (target 1 %) |
 | C1-R3 | M0 / M1 | modal with tower springs (deferred, Jan 2026-12-09) | sensitivity of f1 |
-| C1-R4 | M0 | static G, W-along, W-elbow, W-vort, T, Tower | section forces and support reactions at every station; hand checks K2 to K5, K8, K9'', K10 |
+| C1-R4 | M0 | static G, W-along, W-elbow, W-vort, W-ovl, T, E | section forces and support reactions at every station; hand checks K2 to K5, K8, K9'', K10, K11, K13, K14 |
 | C1-R5 | M2 | linear static, governing combinations | inlet, door and B-B stresses, hot spots |
 | C1-R6 | M2 | LBA | buckling of the weakened bottom part |
-| C1-R7 | M5 | linear static, vortex inertia load | guide region and fatigue hot spot |
+| C1-R7 | M5 | linear static, vortex inertia load; only if K9'' or K10 at the top guide is close | guide region and fatigue hot spot |
 
 Result stations for C1 (names shared with Ansys): `BOTTOM`, `INLET`, `DOOR`, `SUPPORT_B`,
 `FLANGE_1`, `FLANGE_2`, `GUIDE_1` ... `GUIDE_n`, `TOWER_TOP`, `ELBOW_FLANGE`, `OUTLET`,
