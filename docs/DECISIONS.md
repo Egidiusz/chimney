@@ -6,7 +6,10 @@ as such. Values quoted from memory are marked and must be checked against the st
 
 ## Standards basis
 
-### D1. Eurocode generation (open)
+### D1. Eurocode generation (decided 2026-12-09, Jan)
+
+**Decision:** first generation with national annexes for design; EN 1993-1-6:2025 buckling reported
+alongside as a comparison. The 2007 stress-design formulas are to be added to `shell-buckling`.
 
 Two consistent sets exist at the end of 2026, and they should not be mixed within one check:
 
