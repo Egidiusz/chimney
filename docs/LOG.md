@@ -261,3 +261,12 @@ Newest first. One entry per session or run: date, what was done, what it gave, w
   (0.1-0.3 mm), so occasional contact over 50 years cannot be excluded.
 - If that burst were real (0.34 events/s at 13 m/s, 9.5 kN pair peak): per lug 4.75 kN, lug toe 42.6 MPa
   (category 63 assumed) Miner about 1.4; weld root throat 15 MPa (36*) about 0.2. Categories not verified.
+
+## 2026-12-09 C1 friction sensitivity, two guides 5 mm, pad and 20 mm lug (vortex_seeds.py --mu)
+
+- mu 0.15, five seeds: largest amplitude at a guide 2.1-2.7 mm; light taps at 5 m/s only in 3 seeds
+  (peak pair 0.2-4.8 kN); Miner lug toe (63) at most 0.017, weld root 0.
+- mu 0: the pipe drifts across the wind and taps the faces at every speed (0.3-4 kN, 0.2-1 per s); in 4 of 5
+  seeds bursts at 13-20 m/s with peak pair forces 20-48 kN. Miner lug toe 0 to 11, weld root 0 to 2.2.
+- Cross-wind restraint in this layout comes from friction on the faces loaded by the along-wind lean. With
+  mu 0.15 or more the layout is quiet; with low-friction faces (PTFE) it is not.

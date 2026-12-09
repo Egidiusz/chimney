@@ -52,8 +52,10 @@ if __name__ == "__main__":
     ap.add_argument("case")
     ap.add_argument("seed", type=int)
     ap.add_argument("--seconds", type=float, default=300.0)
+    ap.add_argument("--mu", type=float, default=VT.MU, help="friction coefficient on the guide faces")
     ap.add_argument("--out")
     a = ap.parse_args()
+    VT.MU = a.mu
     case = load(a.case)
     alpha = json.load(open(VR.CAL[True]))["alpha"]
     lv = (2 * VR.K_RAD, 2 * K_TAN_PAD20, 5.0)
@@ -62,7 +64,8 @@ if __name__ == "__main__":
     dmg = damage(case, rows, rec)
     hits = [(r["v"], round(max(r["peak_max"]) / 1e3, 1), round(sum(r["events_per_s"]), 2)) for r in rows
             if max(r["peak_max"]) > 0]
-    print(f"seed {a.seed}: contacts (v, peak pair kN, events/s) {hits}; Miner " +
+    ymax = max(max(r["ymax_g"]) for r in rows)
+    print(f"mu {a.mu} seed {a.seed}: max at guides {ymax:.2f} mm; contacts (v, peak pair kN, events/s) {hits}; Miner " +
           ", ".join(f"{k} {v:.3g}" for k, v in dmg.items()))
     if a.out:
         for r in rows:
