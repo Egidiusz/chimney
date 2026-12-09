@@ -124,3 +124,10 @@ Newest first. One entry per session or run: date, what was done, what it gave, w
 - Play 10 mm: guide 2 up to 27.8 kN (char) when guides 1 and 3 each have the full 10 mm ahead and guide 2
   none; M_Ed (wind part, 1.4 W) 91 kNm. Guides 1 and 3 up to 12.5 and 14.2 kN. Lug 21: 1.76.
 - Play 5 mm: guide 2 14.6 kN, lug 0.92. Same conclusion as R4b.
+
+## 2026-12-09 C1 variant without guide 2 (Jan's question; ad hoc, same method as R4c)
+
+- Modes (rigid guides): 7.81 / 7.85 Hz (was 9.69 / 9.80). Vortex criterion 1.25 vm / vcrit 0.95 (was 0.77).
+- Play 0 / 5 / 10 mm: guide 1 7.8 / 10.1 / 12.3 kN, guide 3 10.6 / 12.9 / 14.2 kN (char); lug 21 0.67 /
+  0.81 / 0.90; M_Ed (1.4 W) 21 / 31 / 51 kNm; top deflection 0.7 / 8.0 / 15.2 mm.
+- Not yet redone for this variant: the full R4 check set and R1/R2 in Code_Aster.
