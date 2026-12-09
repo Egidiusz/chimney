@@ -89,7 +89,10 @@ steel stack, 0.020 with one liner, 0.030 with two or more liners. The value has 
 vortex-shedding amplitude and on fatigue; a damper or strakes change it. Needed: the chimney type from
 the drawing, and whether a damper is fitted.
 
-### D7. Temperature (open)
+### D7. Temperature (decided 2026-12-09, Jan)
+
+**Decision:** fy and E reduced with the EN 13084-7 values at the design shell temperature. The flue
+gas temperature for C1 is still needed.
 
 Reduction of yield strength and modulus at the design shell temperature. Options: EN 13084-7 tables,
 or EN 1993-1-2 table 3.1 (meant for fire, conservative at service temperatures). Needed: the flue gas
