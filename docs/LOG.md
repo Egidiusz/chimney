@@ -115,3 +115,12 @@ Newest first. One entry per session or run: date, what was done, what it gave, w
   M_Ed rises to 94 kNm (section still about 0.2). With 5 mm play: guide 2 14.8 kN, M_Ed 48 kNm.
 - Lug 21 out of plane (F_Rd 22.1 kN at 152.5 mm): 1.79 at 10 mm play, 0.93 at 5 mm, 0.67 up to 3 mm.
   The lug reaches 1.0 at about 5.4 mm play at guide 3. Friction at the guides left out.
+
+## 2026-12-09 C1 run R4c: play at all guides at once (scripts/r4c.py)
+
+- R4b took the guides one at a time (Jan's question). R4c puts two-sided gap springs at all three
+  guides together; the gap ahead of each guide takes 0, 1/4, 1/2, 3/4 and all of the play (the gap behind
+  is the rest), for the four R4 directions. Play 0 reproduces R4.
+- Play 10 mm: guide 2 up to 27.8 kN (char) when guides 1 and 3 each have the full 10 mm ahead and guide 2
+  none; M_Ed (wind part, 1.4 W) 91 kNm. Guides 1 and 3 up to 12.5 and 14.2 kN. Lug 21: 1.76.
+- Play 5 mm: guide 2 14.6 kN, lug 0.92. Same conclusion as R4b.
