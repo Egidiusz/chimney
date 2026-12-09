@@ -110,3 +110,12 @@ z = 24770.0
 [[station]]
 name = "TOP"
 z = 29029.0
+
+[guide]                            # guide C-C on the pipe, drawing 700-001 pos 21 (lug) and 22 (head); M3 (C1-R5b)
+lug = { t = 15.0, length = 255.0, standoff = 145.0 }   # length at the shell root (trapezoid 255-270, taken 255)
+head = { t = 15.0, width = 100.0 }
+play = 5.0                         # total, D16
+f_k = 14600.0                      # N, largest characteristic guide force at 5 mm play (R4c, guide 2)
+friction = 0.3
+fy = 169.0                         # MPa at 170 C, as the pipe (lug S235JR taken the same)
+result_groups = ["SHELL_ROOT", "LUG_ROOT", "HEAD"]      # named locations, shared with Ansys

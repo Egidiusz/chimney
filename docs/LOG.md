@@ -131,3 +131,19 @@ Newest first. One entry per session or run: date, what was done, what it gave, w
 - Play 0 / 5 / 10 mm: guide 1 7.8 / 10.1 / 12.3 kN, guide 3 10.6 / 12.9 / 14.2 kN (char); lug 21 0.67 /
   0.81 / 0.90; M_Ed (1.4 W) 21 / 31 / 51 kNm; top deflection 0.7 / 8.0 / 15.2 mm.
 - Not yet redone for this variant: the full R4 check set and R1/R2 in Code_Aster.
+
+## 2026-12-09 C1 run R5b: guide lug root, M3 shell model (chimney.lug, Code_Aster)
+
+- M3 from the [guide] table of cases/C1.toml: pipe 2 m long clamped at both ends, lug 21 (15 x 255,
+  standoff 145) and head 22 (15 x 100) as DKT shells on mid-planes, mesh 10 mm. Design force
+  F_Ed = 1.4 x 14.6 = 20.4 kN (D16, 5 mm play) with 0.3 F friction along the axis. fy 169 MPa (170 C)
+  for pipe and lug.
+- Linear: peak von Mises at the lug-end corners on the shell, about 1100 MPa membrane in the tangential
+  case (singular corner, not a design value); radial case about 260 MPa membrane.
+- MNA tangential (EN 1993-1-6 8.4, elastic-plastic, 5 layers): head displacement 3.3 mm at factor 0.50,
+  runs away above 0.525 (8.6 mm, then 30 mm at 0.537). r_Rpl about 0.52, so the plastic tangential
+  resistance is about 10.6 kN (before gamma_M0). Lug 21 alone would carry about 15.5 kN (M_pl at 169 MPa):
+  the 8 mm shell at the root governs.
+- Result: the drawn guide does not carry the tangential design force, at 5 mm play (20.4 kN) nor with
+  rigid guides (R4, 14.5 kN at guide 3). Mesh 10 mm only; a finer mesh would lower the capacity, not
+  raise it. Radial case running.
