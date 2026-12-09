@@ -42,5 +42,12 @@ Needed from Jan:
 - for C1 (preliminary data are in `docs/CASES.md`): final design data. The spring variant (D9,
   C1-R3) is deferred; it will need the tower drawing 37348-038-002.
 
-Next steps: guides C-C hand check (needs the load path), toughness (needs EN 1993-1-10), then R5 and R6:
+K13 (toughness) is closed as a screening, agreed not to govern: the nominal stress in the accidental
+combination of EN 1993-1-10 (2.1) stays below 0.05 fy (R4 section utilisation 0.047 at ULS), far under
+the 0.25 fy column of table 2.1, and the parts are thin (shell 8 mm, flanges P265GH, brackets S235JR).
+Not checked digit for digit: table 2.1 is not in the repository's sources (the JRC commentary explains
+its background but does not reproduce it). Recheck with table 2.1 if a part thicker than about 30 mm or
+a JR grade in tension appears.
+
+Next steps: guides C-C hand check (needs the load path), then R5 and R6:
 the M2 shell model of the bottom part (inlet, door, fixed support B-B), loaded with the R4 section forces.

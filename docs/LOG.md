@@ -88,3 +88,10 @@ Newest first. One entry per session or run: date, what was done, what it gave, w
   Support and guide levels read from the drawings and confirmed as drawn; design life 50 years,
   importance factor 1.4, ground type C, no duct loads.
 - No calculation run. The proposal in `docs/PLAN.md` waits for Jan's agreement.
+
+## 2026-12-09 K13 toughness screening
+
+- Source: JRC commentary to EN 1993-1-10 (Jan's copy, not in git), sections 2.2.3 and 2.3. It gives
+  the method and the stress range 0.25 fy to 0.75 fy of table 2.1, not the table itself.
+- Result: nominal stress below 0.05 fy at -18 °C for all parts of C1, so K13 does not govern. Recorded
+  as a screening, not a table 2.1 check.
