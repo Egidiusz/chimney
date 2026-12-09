@@ -147,3 +147,14 @@ Newest first. One entry per session or run: date, what was done, what it gave, w
 - Result: the drawn guide does not carry the tangential design force, at 5 mm play (20.4 kN) nor with
   rigid guides (R4, 14.5 kN at guide 3). Mesh 10 mm only; a finer mesh would lower the capacity, not
   raise it. Radial case running.
+
+## 2026-12-09 C1 vortex with guide play; R5b radial
+
+- vcrit vs 1.25 vm already uses the ANB wind profile (chimney.wind, regression against ANB table 4.8).
+- With play, a guide only acts once its gap closes. First bending frequency for B-B plus only some guides
+  in contact: guide 1 only 1.35 Hz, guide 2 only 1.90, guide 3 only 3.13, guides 1+2 2.49, 1+3 7.81,
+  2+3 8.94, all three 9.69. vcrit 7 to 16 m/s when guide 3 is not in contact: E.1.2 (2) is not met, so
+  cross-wind response at low wind speeds within the play (rattling at the guides) cannot be excluded.
+  The rigid-guide conclusion (0.77) holds only for guides in contact.
+- R5b radial MNA (no pad): head displacement 3.9 mm at factor 2.7, 9.7 mm at 3.6, runs away near 3.8:
+  radial guide force is no issue.
