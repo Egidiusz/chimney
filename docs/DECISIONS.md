@@ -125,7 +125,11 @@ report has to state that the class B shell tolerances of EN 1993-1-6 (EN 1090-2)
 EN 1993-1-6 quality class A, B or C for the buckling checks. Needed: the class in the specification;
 class B is a common default for welded chimneys (assumption, not checked).
 
-### D11. Flange joints (open)
+### D11. Flange joints (decided 2026-12-09, Jan)
+
+**Decision for C1:** hand check with a segment model including prying; bolts treated as not preloaded,
+so bolt fatigue is checked on the full bolt force range. An FEA segment (M4) only if the hand check is
+close.
 
 Ring flanges with preloaded bolts: segment model (Petersen, Seidel) as hand check, with an FEA segment
 as calibration if Jan wants one. Fatigue of the bolts on the bolt force including prying.
