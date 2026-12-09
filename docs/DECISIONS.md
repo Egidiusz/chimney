@@ -155,7 +155,9 @@ with the tower as given lateral stiffness and imposed displacements at the guide
 (EN 1993-3-1, lattice wind loads, members, connections, base and anchors). The topic of this project
 is the chimney; (b) is a separate block of work.
 
-### D14. Wind on the pipe inside the tower (open)
+### D14. Wind on the pipe inside the tower (decided 2026-12-09, Jan)
+
+**Decision:** full exposure; no shielding by the lattice.
 
 Full exposure of the pipe inside the lattice (conservative), or a shielding factor from the lattice
 solidity. Recommendation: full exposure for the first runs, since the lattice is open (solidity
