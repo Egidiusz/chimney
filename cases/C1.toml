@@ -114,6 +114,7 @@ z = 29029.0
 [guide]                            # guide C-C on the pipe, drawing 700-001 pos 21 (lug) and 22 (head); M3 (C1-R5b)
 lug = { t = 15.0, length = 255.0, standoff = 145.0 }   # length at the shell root (trapezoid 255-270, taken 255)
 head = { t = 15.0, width = 100.0 }
+pad = { t = 10.0, width = 300.0, length = 400.0 }  # proposed (Jan 2026-12-09: pad plate), not on 700-001
 play = 5.0                         # total, D16
 f_k = 14600.0                      # N, largest characteristic guide force at 5 mm play (R4c, guide 2)
 friction = 0.3

@@ -18,10 +18,12 @@ CASE = S.get("mna_case", "T")
 
 mesh = CA.Mesh()
 mesh.readAsterFile(os.path.join(HERE, S["mail"]))
-ALL = ["PIPE", "SHELL_ROOT", "LUG", "LUG_ROOT", "HEAD"]
+ALL = ["PIPE", "SHELL_ROOT", "LUG", "LUG_ROOT", "HEAD"] + (["PAD"] if S.get("t_pad") else [])
 model = AFFE_MODELE(MAILLAGE=mesh, AFFE=_F(GROUP_MA=ALL, PHENOMENE="MECANIQUE", MODELISATION="DKT"))
 cara = AFFE_CARA_ELEM(MODELE=model, COQUE=(
-    _F(GROUP_MA=("PIPE", "SHELL_ROOT"), EPAIS=S["t_pipe"], VECTEUR=(0, 0, 1), COQUE_NCOU=5),
+    *([_F(GROUP_MA="PIPE", EPAIS=S["t_pipe"], VECTEUR=(0, 0, 1), COQUE_NCOU=5),
+      _F(GROUP_MA=("PAD", "SHELL_ROOT"), EPAIS=S["t_pad"], VECTEUR=(0, 0, 1), COQUE_NCOU=5)] if S.get("t_pad") else
+     [_F(GROUP_MA=("PIPE", "SHELL_ROOT"), EPAIS=S["t_pipe"], VECTEUR=(0, 0, 1), COQUE_NCOU=5)]),
     _F(GROUP_MA=("LUG", "LUG_ROOT"), EPAIS=S["t_lug"], VECTEUR=(0, 0, 1), COQUE_NCOU=5),
     _F(GROUP_MA="HEAD", EPAIS=S["t_head"], VECTEUR=(0, 0, 1), COQUE_NCOU=5)))
 steel = DEFI_MATERIAU(ELAS=_F(E=S["e"], NU=S["nu"]),

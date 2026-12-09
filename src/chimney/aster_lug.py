@@ -14,10 +14,12 @@ S = json.load(open(os.path.join(HERE, "settings.json")))
 
 mesh = CA.Mesh()
 mesh.readAsterFile(os.path.join(HERE, S["mail"]))
-ALL = ["PIPE", "SHELL_ROOT", "LUG", "LUG_ROOT", "HEAD"]
+ALL = ["PIPE", "SHELL_ROOT", "LUG", "LUG_ROOT", "HEAD"] + (["PAD"] if S.get("t_pad") else [])
 model = AFFE_MODELE(MAILLAGE=mesh, AFFE=_F(GROUP_MA=ALL, PHENOMENE="MECANIQUE", MODELISATION="DKT"))
 cara = AFFE_CARA_ELEM(MODELE=model, COQUE=(
-    _F(GROUP_MA=("PIPE", "SHELL_ROOT"), EPAIS=S["t_pipe"], VECTEUR=(0, 0, 1)),
+    *([_F(GROUP_MA="PIPE", EPAIS=S["t_pipe"], VECTEUR=(0, 0, 1)),
+      _F(GROUP_MA=("PAD", "SHELL_ROOT"), EPAIS=S["t_pad"], VECTEUR=(0, 0, 1))] if S.get("t_pad") else
+     [_F(GROUP_MA=("PIPE", "SHELL_ROOT"), EPAIS=S["t_pipe"], VECTEUR=(0, 0, 1))]),
     _F(GROUP_MA=("LUG", "LUG_ROOT"), EPAIS=S["t_lug"], VECTEUR=(0, 0, 1)),
     _F(GROUP_MA="HEAD", EPAIS=S["t_head"], VECTEUR=(0, 0, 1))))
 steel = DEFI_MATERIAU(ELAS=_F(E=S["e"], NU=S["nu"]))
@@ -43,7 +45,7 @@ for name, forces in cases.items():
     for level in ("SUP", "INF", "MOY"):
         lay = POST_CHAMP(RESULTAT=res, EXTR_COQUE=_F(NOM_CHAM="SIGM_ELNO", NUME_COUCHE=1, NIVE_COUCHE=level))
         lay = CALC_CHAMP(reuse=lay, RESULTAT=lay, CRITERES="SIEQ_ELNO")
-        for g in ("PIPE", "SHELL_ROOT", "LUG_ROOT", "LUG", "HEAD"):
+        for g in ("PIPE", "SHELL_ROOT", "LUG_ROOT", "LUG", "HEAD") + (("PAD",) if S.get("t_pad") else ()):
             tab = CREA_TABLE(RESU=_F(RESULTAT=lay, NOM_CHAM="SIEQ_ELNO", GROUP_MA=g, NOM_CMP="VMIS")).EXTR_TABLE()
             vals = tab.values()
             k = max(range(len(vals["VMIS"])), key=lambda i: vals["VMIS"][i])

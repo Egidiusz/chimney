@@ -6,6 +6,10 @@ Load cases: T (tangential guide force on the head edge) and R (radial force on t
 friction force mu F along the axis. Named groups: SHELL_ROOT (pipe elements touching the root line), LUG_ROOT
 (lug elements on the root), HEAD, and the groups PIPE, LUG, HEAD_EDGE_P, HEAD_EDGE_M, ENDS.
 
+A pad plate under the lug ([guide] pad) is taken as a thicker shell over its area, with the unbonded thickness
+sqrt(t_pipe^2 + t_pad^2): pipe and pad bend separately (only the perimeter weld joins them), which is the lower
+bound of their bending resistance. SHELL_ROOT then lies in the pad.
+
 Not calibrated: no reference result yet; the mid-plane intersection gives no weld geometry, so the root stresses
 are mesh-dependent and reported for two mesh sizes.
 """
@@ -44,10 +48,13 @@ def mesh(case: Case, h: float = 5.0, length: float = 2000.0) -> tuple[Mesh, dict
     lug, head = g["lug"], g["head"]
     Rh = seg.d_outer / 2.0 + lug["standoff"] + head["t"] / 2.0
     half = lug["length"] / 2.0
-    zs = _grid(-length / 2, length / 2, h, 40.0, half + 100.0)
+    pad = g.get("pad")
+    fine_z = max(half + 100.0, pad["length"] / 2 + 60.0) if pad else half + 100.0
+    fine_s = max(120.0, pad["width"] / 2 + 60.0) if pad else 120.0
+    zs = _grid(-length / 2, length / 2, h, 40.0, fine_z)
     zs = np.unique(np.round(np.concatenate([zs, [-half, half]]), 6))
     # circumferential: fine near the lug, theta in (-pi, pi]
-    s = _grid(-math.pi * R, math.pi * R, h, 40.0, 120.0)
+    s = _grid(-math.pi * R, math.pi * R, h, 40.0, fine_s)
     th = s / R
     th = th[th > -math.pi + 1e-9]
     if abs(th[-1] - math.pi) > 1e-9:
@@ -64,8 +71,12 @@ def mesh(case: Case, h: float = 5.0, length: float = 2000.0) -> tuple[Mesh, dict
         ii = (i + 1) % nt
         for j in range(nz - 1):
             touch = (i == i0 or ii == i0) and jl[0] <= j < jl[-1]
-            m.add_cell("QUAD4", (pipe[i, j], pipe[ii, j], pipe[ii, j + 1], pipe[i, j + 1]),
-                       group="SHELL_ROOT" if touch else "PIPE")
+            tc = th[i] + ((th[ii] - th[i]) % (2 * math.pi)) / 2
+            tc = (tc + math.pi) % (2 * math.pi) - math.pi
+            zc = (zs[j] + zs[j + 1]) / 2
+            in_pad = bool(pad) and abs(tc * R) <= pad["width"] / 2 and abs(zc) <= pad["length"] / 2
+            grp = "SHELL_ROOT" if touch else ("PAD" if in_pad else "PIPE")
+            m.add_cell("QUAD4", (pipe[i, j], pipe[ii, j], pipe[ii, j + 1], pipe[i, j + 1]), group=grp)
     # lug: plane y = 0, x from R to Rh
     nr = max(2, round((Rh - R) / h))
     xs = np.linspace(R, Rh, nr + 1)
@@ -94,7 +105,8 @@ def mesh(case: Case, h: float = 5.0, length: float = 2000.0) -> tuple[Mesh, dict
     F = case.raw["basis"].get("gamma_q", 1.4) * g["f_k"]
     settings = {"mail": "lug.mail", "e": case.material.e, "nu": case.material.nu, "t_pipe": seg.t,
                 "t_lug": lug["t"], "t_head": head["t"], "F": F, "mu": g["friction"], "fy": g["fy"],
-                "groups": g["result_groups"], "h": h}
+                "groups": g["result_groups"], "h": h,
+                "t_pad": math.hypot(seg.t, pad["t"]) if pad else None}
     return m, settings
 
 
