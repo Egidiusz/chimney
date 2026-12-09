@@ -195,3 +195,19 @@ Newest first. One entry per session or run: date, what was done, what it gave, w
 - Vortex: zero play meets E.1.2 (2) (0.77). For 1 to 2 mm the response inside the gap is not settled by
   Annex E (time-history proposed, not run). Tangential growth of the 100 mm head at 170 C is about 0.2 mm,
   so the cold tangential play should not be below about 0.3 mm.
+
+## 2026-12-09 C1 vortex time-history, four guides per level (scripts/vortex_th.py; sensitivity, not calibrated)
+
+- Model as in the script docstring: M0 modal basis (B-B only, 25 modes to 150 Hz), gap springs per level in
+  x and y (pair stiffness 2 x 6.7 kN/mm), friction 0.3, mean drag, harmonic lift (c_lat table E.2),
+  Vickery-Basu negative damping with Ka (table E.9 ANB, Kv 0.53). Sweep 5-20 m/s, play 0.5 / 1 / 2 mm.
+- Full-height correlated lift, delta_s 0.020, 90 s: amplitudes at the guides at most 0.3 / 0.6 / 1.2 mm;
+  contact only at 5-7 m/s (the pipe moving as a near-mechanism on B-B), pair force range up to 1.7 / 2.8 /
+  4.5 kN, lug nominal stress range 14 / 22 / 36 MPa, Miner (cat 36, gamma_Mf 1.35) 12 / 137 / 519.
+- Lift over 6 b below the top (E.1.5.2.3): no contact at any speed or play; amplitudes below 0.35 mm.
+- delta_s 0.012 and 600 s runs at 15-20 m/s: no growth. Modal aerodynamic damping of the 3.23 Hz mode
+  (guides open) zeta_a 0.0023 against zeta_s 0.0032 (0.020) or 0.0019 (0.012): marginal, as Sc = 4 pi Ka
+  in Annex E.
+- Not conclusive: the harmonic lift is not the narrow-band random lift behind method 2 (Cc term), which
+  drives the large Annex E amplitudes when Sc is close to 4 pi Ka. The model has not been calibrated
+  against Annex E on a linear case (rigid guides), which should come first. Gravity (lean on B-B) left out.
