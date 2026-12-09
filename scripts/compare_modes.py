@@ -1,7 +1,9 @@
-"""Compare M0 (Python beam) with M1 (Code_Aster beam) modes for a case: R2 of the run list.
+"""Compare M0 (3D Python beam) with M1 (Code_Aster beam) modes for a case: R2 of the run list.
 
-python scripts/compare_modes.py cases/C1.toml runs/C1-R2 [runs/C1-R2-compare.json]
+python scripts/compare_modes.py cases/C1.toml runs/C1-R2 [runs/C1-R2-compare.json] [--no-elbow]
+Each M0 mode is paired with the M1 mode whose lateral shape (DX and DY at all nodes) is most alike (MAC).
 """
+import dataclasses
 import json
 import sys
 
@@ -11,46 +13,39 @@ from chimney import aster, beam
 from chimney.case import load
 
 
-def classify(r, i, z):
-    dx, dy = np.array(r["dx"][i]), np.array(r["dy"][i])
-    ax, ay = abs(dx).max(), abs(dy).max()
-    if max(ax, ay) < 1e-3:  # normalised to 1 on the largest translation: that is DZ or a rotation
-        return "axial/torsion", None
-    plane = "x" if ax >= ay else "y"
-    shape = dx if plane == "x" else dy
-    return plane, shape / shape[np.argmax(abs(shape))]
+def mac(a, b):
+    return float((a @ b) ** 2 / ((a @ a) * (b @ b))) if a @ a > 0 and b @ b > 0 else 0.0
+
+
+def compare(case, folder, fmax=100.0):
+    r = aster.modes(case, folder, fmax=fmax)
+    assert r.ok, r.log.read_text()[-3000:]
+    m1 = [(f, np.concatenate([r.results["dx"][i], r.results["dy"][i]])) for i, f in enumerate(r.results["freq"])]
+    rows = []
+    for k, mode in enumerate(m for m in beam.modes(beam.build(case), 40) if m.frequency < fmax):
+        s0 = np.concatenate([mode.ux, mode.uy])
+        macs = [mac(s0, s1) for _, s1 in m1]
+        # among shapes that are alike, take the nearest frequency (bending pairs have the same shape)
+        cands = [j for j, v in enumerate(macs) if v > 0.9 * max(macs)]
+        j = min(cands, key=lambda j: abs(m1[j][0] - mode.frequency))
+        rows.append({"mode": k + 1, "kind": mode.kind, "m0": mode.frequency, "m1": m1[j][0],
+                     "ratio": mode.frequency / m1[j][0], "mac": macs[j]})
+    return rows, r.results["freq"]
 
 
 def main(path, folder, out=None, no_elbow=False):
     case = load(path)
     if no_elbow:
-        import dataclasses
         case = dataclasses.replace(case, elbow=None)
-    r = aster.modes(case, folder)
-    assert r.ok, r.log
-    z = np.array(r.results["z"])
-    rows = []
-    for plane in ("x", "y"):
-        m0 = beam.modes(beam.build(case, plane), 6)
-        m1 = [(f, s) for i, f in enumerate(r.results["freq"]) for p, s in [classify(r.results, i, z)] if p == plane]
-        for k, mode in enumerate(m0):
-            macs = [float((mode.u @ s1) ** 2 / ((mode.u @ mode.u) * (s1 @ s1))) for _, s1 in m1]
-            if not macs:
-                break
-            j = int(np.argmax(macs))  # the M1 mode of the same plane with the most similar shape
-            f1, s1 = m1[j]
-            mac = macs[j]
-            rows.append({"plane": plane, "mode": k + 1, "m0": mode.frequency, "m1": f1, "ratio": mode.frequency / f1,
-                         "mac": mac, "max_at": float(z[np.argmax(abs(s1))])})
-            print(f"{plane} {k + 1}: M0 {mode.frequency:8.3f} Hz  M1 {f1:8.3f} Hz  M0/M1 {mode.frequency / f1:.4f}  "
-                  f"MAC {mac:.4f}  max at z = {z[np.argmax(abs(s1))] / 1000:.2f} m")
-    others = [(f, p) for i, f in enumerate(r.results["freq"]) for p, _ in [classify(r.results, i, z)] if p not in "xy"]
-    for f, p in others:
-        print(f"M1 only: {f:8.3f} Hz ({p})")
+    rows, f1 = compare(case, folder)
+    for row in rows:
+        print(f"{row['mode']:2d} {row['kind']:14s} M0 {row['m0']:8.3f} Hz  M1 {row['m1']:8.3f} Hz  "
+              f"M0/M1 {row['ratio']:.4f}  MAC {row['mac']:.4f}")
+    print("M1 frequencies:", ", ".join(f"{f:.3f}" for f in f1))
     if out:
-        json.dump({"rows": rows, "m1_other": others}, open(out, "w"), indent=1)
+        json.dump({"rows": rows, "m1": f1}, open(out, "w"), indent=1)
 
 
 if __name__ == "__main__":
-    args = [a for a in sys.argv[1:] if a != '--no-elbow']
-    main(*args, no_elbow='--no-elbow' in sys.argv)
+    args = [a for a in sys.argv[1:] if a != "--no-elbow"]
+    main(*args, no_elbow="--no-elbow" in sys.argv)

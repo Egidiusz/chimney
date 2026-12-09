@@ -1,24 +1,22 @@
-"""M1 (Code_Aster beam) against M0 on C1 without the elbow, where both are the same planar beam theory."""
-import dataclasses
+"""M1 (Code_Aster beam) against M0 (3D Python beam) on C1, elbow included: every mode below 100 Hz."""
+import importlib.util
 from pathlib import Path
 
 import pytest
 from aster_run import find_solver
 
-from chimney import aster, beam
 from chimney.case import load
 
-CASES = Path(__file__).parent.parent / "cases"
+ROOT = Path(__file__).parent.parent
+spec = importlib.util.spec_from_file_location("compare_modes", ROOT / "scripts" / "compare_modes.py")
+compare_modes = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(compare_modes)
 
 
 @pytest.mark.skipif(find_solver() is None, reason="Code_Aster is not installed")
-def test_m1_matches_m0_without_elbow(tmp_path):
-    case = dataclasses.replace(load(CASES / "C1.toml"), elbow=None)
-    r = aster.modes(case, tmp_path, fmax=60.0)
-    assert r.ok, r.log.read_text()[-3000:]
-    m1 = sorted(r.results["freq"])
-    m0 = [m.frequency for m in beam.modes(beam.build(case, "x"), 4)]
-    # bending modes come in x/y pairs in M1, with an axial/torsion mode (about 42 Hz) among them
-    for f in m0[:3]:
-        pair = [g for g in m1 if abs(g / f - 1.0) < 0.005]
-        assert len(pair) == 2, (f, m1)
+def test_m1_matches_m0_with_eccentric_elbow(tmp_path):
+    rows, m1 = compare_modes.compare(load(ROOT / "cases" / "C1.toml"), tmp_path)
+    assert len(rows) == len(m1)  # the same modes below 100 Hz, coupled torsion and axial modes included
+    for row in rows:
+        assert row["ratio"] == pytest.approx(1.0, abs=0.005), row
+        assert row["mac"] > 0.999, row
