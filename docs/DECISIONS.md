@@ -65,7 +65,11 @@ EN 1993-3-2 Annex A sets reliability classes 1 to 3 for chimneys by height and c
 partial factors on actions follow from the class (national annex may change them). Needed from Jan:
 the class, or the client's specification that sets it.
 
-### D5. Vortex shedding method (open)
+### D5. Vortex shedding method (decided 2026-12-09, Jan)
+
+**Decision:** the method the Belgian annex (NBN EN 1991-1-4 ANB) prescribes; if it leaves the choice
+open, approach 2 for design with approach 1 alongside. **To do:** check the ANB on this point (not
+found in a web search on 2026-12-09; the annex itself is needed).
 
 EN 1991-1-4 Annex E gives two methods for the cross-wind amplitude: approach 1 (E.1.5.2) and approach 2
 (E.1.5.3). The national annex may select one. Approach 2 is the usual one for steel chimneys with a low
