@@ -174,3 +174,11 @@ Newest first. One entry per session or run: date, what was done, what it gave, w
 - Conclusion (Claude, about 6/10): vortex excitation is excluded only if at least guide 3 and one of
   guides 1 or 2 hold the pipe without play (for example spring-preloaded guides that follow the 0.8 mm
   thermal growth). Guides 2+3 give the larger margin (0.83).
+
+## 2026-12-09 C1 R5b with a pad (Jan: pad plate under the lug)
+
+- Pad 10 x 300 x 400 (as a shell of sqrt(8^2 + 10^2) = 12.8 mm, unbonded lower bound), lug 15 mm: MNA
+  tangential factor about 0.87 (runs away between 0.85 and 0.9): the lug itself now governs.
+- Pad 10 x 300 x 400 with lug 20 mm: factor about 1.3 on F_Ed 20.4 kN (2.6 mm at 1.2, 52 mm at 1.4). Passes.
+- With zero-play guides the design force is the R4 value 14.5 kN, for which the pad with the 15 mm lug
+  passes (0.87 x 20.4 = 17.7 kN).
