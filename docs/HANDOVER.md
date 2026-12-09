@@ -24,7 +24,7 @@ Code_Aster for openings and local details, built so each case can be checked in 
 - First case C1 read from drawings 37348-700-001 and 37348-038-001 (`docs/CASES.md`). It is a flue pipe
   carried in a lattice tower, not a self-supporting chimney.
 - C1 case file, M0 (`chimney.beam`) and M1 (`chimney.aster`) written and tested; runs R1 and R2 done
-  (`docs/LOG.md`): f1 of the free top 10.04 Hz (M1, elbow radius 1087 mm). M0 is planar and misses the torsion coupling of the
+  (`docs/LOG.md`): f1 of the free top 9.69 Hz (M1, elbow radius 1087 mm, insulation 140 kg/m3). M0 is planar and misses the torsion coupling of the
   eccentric elbow (1.35 % in the y plane).
 
 ## Environment notes
@@ -39,7 +39,6 @@ Code_Aster for openings and local details, built so each case can be checked in 
 Needed from Jan:
 
 - the outlet mass beyond the bend (assumed 40 kg);
-- the 1 470 kg of the 700-001 BOM total that is not in the itemised list;
 - D6: confirm 0.020 (table F.2, external insulation) as the design damping;
 - for C1 (preliminary data are in `docs/CASES.md`): final design data. The spring variant (D9,
   C1-R3) is deferred; it will need the tower drawing 37348-038-002.

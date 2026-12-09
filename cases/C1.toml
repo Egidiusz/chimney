@@ -44,7 +44,7 @@ d_outer = 711.2
 t = 8.0
 
 [cladding]                         # non-structural mass per metre and the aerodynamic diameter
-insulation = { thickness = 100.0, density = 80.0 }
+insulation = { thickness = 100.0, density = 140.0 }   # Jan 2026-12-09: drawing value, conservative
 sheet = { thickness = 0.7, density = 2700.0 }      # aluminium
 
 [[support]]

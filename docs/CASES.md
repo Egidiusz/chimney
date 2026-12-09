@@ -63,12 +63,11 @@ flanges (detail G) and top stiffeners added in rev 00. The vortex spoilers shown
 the insulation (D15).
 
 **Masses.** Chimney 6312.6 kg according to the bill of materials on 700-001 (6319.3 kg on 038-001),
-tower 5971.9 kg; insulation (20.4 kg/m) and cladding (5.4 kg/m) come on top.
+tower 5971.9 kg. The 700-001 total includes about 1 120 kg of insulation at 140 kg/m3 (Jan).
 
 **Elbow.** Centreline radius 1087 mm (Jan, from 700-001); the bend ends 1075 mm from the axis with a
-bevelled outlet beyond it, taken as 40 kg (assumed). Elbow and outlet 321 kg, centroid 741 mm above and
-480 mm off the top flange. f1 of the free top depends strongly on it (15.8 Hz without the elbow,
-10.0 Hz with it).
+bevelled outlet beyond it, taken as 40 kg (assumed). Elbow and outlet 347 kg (with insulation at 140 kg/m3), centroid 738 mm above
+and 474 mm off the top flange. f1 of the free top depends strongly on it.
 
 **Fabrication.** EN ISO 13920 class C/G, ISO 5817 quality level C, weld throat a = 0.7 x the thinnest
 plate unless shown.
@@ -87,7 +86,7 @@ plate unless shown.
 | Corrosion allowance | none |
 | Design life | 50 years (EN 1990 working life category 4) |
 | Inlet duct loads | none for now |
-| Insulation | 100 mm at 80 kg/m3 (20.4 kg/m on Ø711.2) |
+| Insulation | 100 mm at 140 kg/m3 (35.7 kg/m on Ø711.2; drawing value, chosen by Jan over the 80 kg/m3 of the design data) |
 | Cladding | aluminium 0.7 mm (5.4 kg/m); outer diameter 912.6 mm, used as the aerodynamic diameter |
 | Steel pipe | 138.7 kg/m (Ø711.2 x 8, 7850 kg/m3) |
 

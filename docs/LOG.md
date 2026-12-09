@@ -2,6 +2,15 @@
 
 Newest first. One entry per session or run: date, what was done, what it gave, where it is written up.
 
+## 2026-12-09, C1 R1 and R2 rerun with insulation at 140 kg/m3
+
+- Insulation density 140 kg/m3 (Jan: drawing value; it explains about 1 120 kg of the 1 470 kg BOM gap,
+  the rest fits the elbow steel and the inlet branch). Insulation and cladding 41.1 kg/m; elbow and outlet
+  347 kg; total mass 6 051 kg.
+- R1 (M0): free top 9.80 Hz (x), 9.84 Hz (y); hanging bottom 19.10 Hz; span 2-3 38.9 Hz.
+- R2 (M1): x within 0.5 % of M0; y mode 1 **9.69 Hz** (1.6 % below M0, torsion coupling).
+  Design f1 of the free top: **9.69 Hz**. 8 tests pass.
+
 ## 2026-12-09, C1 R1 and R2 rerun with the elbow radius
 
 - Elbow centreline radius 1087 mm (Jan, from 700-001) instead of the assumed 1000 mm: elbow and outlet

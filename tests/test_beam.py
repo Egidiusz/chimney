@@ -60,7 +60,7 @@ def test_tip_mass_cantilever_rayleigh():
 def test_c1_case_file_loads_and_masses_add_up():
     c = load(CASES / "C1.toml")
     assert c.cladding_diameter(10000.0) == pytest.approx(912.6)
-    assert c.nonstructural_mass(0.0) * 1000 == pytest.approx(25.8, abs=0.1)  # kg/m
+    assert c.nonstructural_mass(0.0) * 1000 == pytest.approx(41.1, abs=0.1)  # kg/m: 35.7 insulation + 5.4 sheet
     assert c.pipe_mass(0.0) * 1000 == pytest.approx(138.7, abs=0.1)
     model = beam.build(c)
-    assert model.total_mass == pytest.approx(29029 * 0.1645 + 483.8 + c.elbow_mass()[0], rel=0.005)
+    assert model.total_mass == pytest.approx(29029 * (0.1387 + 0.0411) + 483.8 + c.elbow_mass()[0], rel=0.005)
