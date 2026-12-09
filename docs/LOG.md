@@ -158,3 +158,19 @@ Newest first. One entry per session or run: date, what was done, what it gave, w
   The rigid-guide conclusion (0.77) holds only for guides in contact.
 - R5b radial MNA (no pad): head displacement 3.9 mm at factor 2.7, 9.7 mm at 3.6, runs away near 3.8:
   radial guide force is no issue.
+
+## 2026-12-09 C1 vortex amplitude inside the play (scripts/vortex_free.py)
+
+- Annex E method 2 with the ANB (table E.9 ANB, Ka = Ka,max Kv, kp (E.17) corrected), delta_s 0.020,
+  Sc 6.9, for the bending mode with only some guides in contact:
+  guide 1 only 1.35 Hz, vcrit 6.9 m/s, y_max 63 mm at the top, 43 mm at guide 3, N 2.3e8;
+  guide 2 only 1.90 Hz, 9.6 m/s, 64 mm, 38 mm at guide 3, N 1.8e8;
+  guide 3 only 3.13 Hz, 15.9 m/s, 60 mm at 13.9 m, 59 / 56 mm at guides 1 / 2, N 1.9e6;
+  guides 1+2 2.49 Hz, 12.6 m/s, 99 mm, 55 mm at guide 3, N 6.6e7.
+  Guides 1+3, 2+3 and all three: vcrit 39.6 / 45.3 / 49.1 m/s above 1.25 vm (37.8): no excitation.
+- The free amplitudes are 10 to 100 times any play of 1 to 5 mm, so a guide with play would be hit every
+  cycle in common winds. Annex E is linear and gives no amplitude for the impacting system, and an energy
+  bound on the impact force does not depend on the play: no allowable play follows from it.
+- Conclusion (Claude, about 6/10): vortex excitation is excluded only if at least guide 3 and one of
+  guides 1 or 2 hold the pipe without play (for example spring-preloaded guides that follow the 0.8 mm
+  thermal growth). Guides 2+3 give the larger margin (0.83).
