@@ -2,6 +2,14 @@
 
 Newest first. One entry per session or run: date, what was done, what it gave, where it is written up.
 
+## 2026-12-09, C1 R1 and R2 rerun with the elbow radius
+
+- Elbow centreline radius 1087 mm (Jan, from 700-001) instead of the assumed 1000 mm: elbow and outlet
+  321 kg, centroid 741 mm above and 480 mm off the top flange. Total mass 5 581 kg.
+- R1 (M0): free top 10.16 Hz (x) and 10.20 Hz (y); other modes within 0.5 % of the first run.
+- R2 (M1): x within 0.5 % of M0 (MAC > 0.999); y mode 1 at **10.04 Hz**, 1.6 % below M0 (torsion
+  coupling, as before). Design f1 of the free top: **10.04 Hz** (M1). 8 tests pass.
+
 ## 2026-12-09, C1 runs R1 and R2 (modes)
 
 - Standards checked (Jan's copies, not in git): D5 settled by NBN EN 1991-1-4 ANB E.1.5.1 (approach 2

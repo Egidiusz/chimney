@@ -96,9 +96,9 @@ z = 29029.0
 mass = 83.0
 
 [elbow]                            # 90 degree bend and conical outlet on top of z_top; geometry assumed
-radius = 1000.0                    # centreline radius, assumed
+radius = 1087.0                    # centreline radius (Jan, from 700-001: 1087 mm to the outlet centreline)
 outlet_mass = 40.0                 # conical outlet, assumed
-outlet_offset = 1075.0             # outlet face from the axis (700-001)
+outlet_offset = 1075.0             # end of the bend from the axis (700-001); bevelled outlet beyond it
 direction = "x"                    # the elbow turns towards +x
 
 [[station]]
