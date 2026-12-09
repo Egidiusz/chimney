@@ -145,7 +145,10 @@ but it has to be stated.
 
 ## Case C1
 
-### D13. Tower in scope (open)
+### D13. Tower in scope (decided 2026-12-09, Jan)
+
+**Decision:** pipe now, tower later: the pipe is checked first with the tower as stiffness at the
+guides; the tower is taken up afterwards as its own block of work.
 
 C1 is carried by a lattice tower (drawing 37348-038-002, not supplied). Options: (a) the pipe only,
 with the tower as given lateral stiffness and imposed displacements at the guides; (b) the tower too
