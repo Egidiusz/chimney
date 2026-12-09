@@ -222,3 +222,19 @@ Newest first. One entry per session or run: date, what was done, what it gave, w
   not apply to a radial force.
 - Lift over 6 b: no contact in either orientation.
 - Same caveat as the four-guide run: harmonic lift, not calibrated against Annex E method 2.
+
+## 2026-12-09 C1 vortex time-history with calibrated random lift (scripts/vortex_rand.py; sensitivity)
+
+- Calibration: narrow-band random lift (bandwidth 0.2) fully correlated, alpha 0.83 makes the linear case
+  "guides 1 and 2 rigid, guide 3 open" at vcrit 12.6 m/s give sigma_y 29.3 mm at the top (Annex E method 2:
+  29.9 mm). Then the gaps back, 300 s per speed, 5-20 m/s.
+- Calibrated lift at every speed: all layouts rattle at all speeds. Two guides 5 mm: up to 7.5 mm at guide 3,
+  pair peaks to 36 kN (tangential) / 63 kN (radial); four guides 0.5 / 1 / 2 mm: peaks 14 / 17 / 24 kN.
+  Miner (lug bending, cat 36) 200 to 5800.
+- Calibrated lift only at lock-in, code lift (c_lat / sqrt 2 over 6 b) elsewhere (--off-lock): mostly quiet,
+  with tapping at 5-7 m/s for small play and isolated bursts (two guides 5 mm at 11 and 18 m/s, peaks 13 and
+  19 kN; four guides 2 mm at 20 m/s, 21 kN). Miner 1.4 / 7 / 14 (four, 0.5 / 1 / 2 mm), 48 (two, 5 mm).
+- Not robust: the bursts depend on the lock-in detection (response frequency from zero crossings of a
+  piecewise-linear system) and on the random seed. The calibration is one linear case. The study does not
+  give an allowable play; it shows that with play the outcome is sensitive and can include impacts of the
+  size of the lug resistance. Zero-play guides (linear, E.1.2 (2) met at 0.77) avoid the question.
