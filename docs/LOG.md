@@ -211,3 +211,14 @@ Newest first. One entry per session or run: date, what was done, what it gave, w
 - Not conclusive: the harmonic lift is not the narrow-band random lift behind method 2 (Cc term), which
   drives the large Annex E amplitudes when Sc is close to 4 pi Ka. The model has not been calibrated
   against Annex E on a linear case (rigid guides), which should come first. Gravity (lean on B-B) left out.
+
+## 2026-12-09 C1 vortex time-history, original two guides per level, 5 mm play (Jan)
+
+- Same script, --kx/--ky: radial pair 2 x 23.6 kN/mm, tangential pair 2 x 3.5 kN/mm (M3 without pad).
+  Two orientations: vortex across the tangential direction, and across the radial direction.
+- Full-height lift: amplitudes at the guides up to 2.6 mm (16 m/s, near the 3.23 Hz guides-open mode) and
+  2.1 mm at 5 m/s; contact only at guide 1 around 16 m/s (pair force range 1.6 kN tangential, 5.9 kN radial).
+  Miner (tangential, lug bending, cat 36) 0.09. The radial figure of the script (11) uses lug bending and does
+  not apply to a radial force.
+- Lift over 6 b: no contact in either orientation.
+- Same caveat as the four-guide run: harmonic lift, not calibrated against Annex E method 2.

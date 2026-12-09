@@ -5,9 +5,9 @@ python scripts/vortex_th.py cases/C1.toml [play_mm ...] [--seconds 60] [--out ru
 Model (Claude, 2026-12-09; not calibrated, no reference):
 - M0 with only the fixed support B-B; modal basis of that model up to 150 Hz (the two rigid rotations about
   B-B included), structural damping delta_s from the case on the flexible modes.
-- Guides: at every guide level a gap spring in x and in y (the tangential faces of a pair of guides), total
+- Guides (default, four per level): at every guide level a gap spring in x and in y (the tangential faces of a pair of guides), total
   play p, pipe centred, pair stiffness 2 k_lug (k_lug from the M3 pad run), contact damping 5 % of critical
-  on 0.3 t. Coulomb friction mu on the faces pressed by the other direction (regularised).
+  on 0.3 t; --kx, --ky set other stiffnesses (two guides per level: x radial, y tangential). Coulomb friction mu on the faces pressed by the other direction (regularised).
 - Wind uniform over the height at v (the speed at the top: conservative below): mean along-wind force
   0.5 rho v^2 cf b per length in x; harmonic cross-wind lift 0.5 rho v^2 b c_lat sin(2 pi fs t) in y,
   fs = St v / b, c_lat,0 from EN 1991-1-4 table E.2 / figure E.2 (as read: 0.7 up to Re 3e5, 0.2 at 5e5 to
@@ -83,7 +83,7 @@ def build(case):
     return bare, phi, w2[keep]
 
 
-def simulate(case, plays, speeds, seconds=60.0, record=15.0, corr=None):
+def simulate(case, plays, speeds, seconds=60.0, record=15.0, corr=None, kx=2 * K_LUG, ky=2 * K_LUG):
     bare, phi, w2 = build(case)
     z = bare.z
     n_nodes = len(z)
@@ -103,8 +103,8 @@ def simulate(case, plays, speeds, seconds=60.0, record=15.0, corr=None):
     w = np.sqrt(w2)
     r4 = json.load(open("runs/C1-R4.json"))
     cf = r4["cf"]
-    kc = 2 * K_LUG
-    cc = 2 * 0.05 * math.sqrt(kc * 0.3)
+    kc = max(kx, ky)
+    cx, cy = (2 * 0.05 * math.sqrt(k * 0.3) for k in (kx, ky))
     wmax = math.sqrt(w2.max() + kc * 2 * np.max(np.sum(gx ** 2 + gy ** 2, axis=1)))
     dt = 0.5 / wmax
     steps = int(seconds / dt)
@@ -138,8 +138,8 @@ def simulate(case, plays, speeds, seconds=60.0, record=15.0, corr=None):
             x_g, y_g = q @ gx.T, q @ gy.T          # (nv, levels) mm
             vx_g, vy_g = qd @ gx.T, qd @ gy.T
             # gap contacts
-            fx = np.where(x_g > h, -kc * (x_g - h) - cc * vx_g, np.where(x_g < -h, -kc * (x_g + h) - cc * vx_g, 0.0))
-            fy = np.where(y_g > h, -kc * (y_g - h) - cc * vy_g, np.where(y_g < -h, -kc * (y_g + h) - cc * vy_g, 0.0))
+            fx = np.where(x_g > h, -kx * (x_g - h) - cx * vx_g, np.where(x_g < -h, -kx * (x_g + h) - cx * vx_g, 0.0))
+            fy = np.where(y_g > h, -ky * (y_g - h) - cy * vy_g, np.where(y_g < -h, -ky * (y_g + h) - cy * vy_g, 0.0))
             fx = np.where(np.abs(x_g) > h, np.where(np.sign(fx) == -np.sign(x_g), fx, 0.0), 0.0)
             fy = np.where(np.abs(y_g) > h, np.where(np.sign(fy) == -np.sign(y_g), fy, 0.0), 0.0)
             ffy = -MU * np.abs(fx) * np.tanh(vy_g / 0.5)
@@ -213,11 +213,13 @@ if __name__ == "__main__":
     ap.add_argument("--vmax", type=float, default=20.0)
     ap.add_argument("--dv", type=float, default=1.0)
     ap.add_argument("--corr", type=float, help="correlation length in diameters (default: full height)")
+    ap.add_argument("--kx", type=float, default=2 * K_LUG, help="N/mm, guide stiffness per level along the wind")
+    ap.add_argument("--ky", type=float, default=2 * K_LUG, help="N/mm, guide stiffness per level across the wind")
     ap.add_argument("--out")
     a = ap.parse_args()
     case = load(a.case)
     speeds = np.arange(a.vmin, a.vmax + 1e-9, a.dv)
-    res, dt = simulate(case, a.plays, speeds, a.seconds, corr=a.corr)
+    res, dt = simulate(case, a.plays, speeds, a.seconds, corr=a.corr, kx=a.kx, ky=a.ky)
     fat = fatigue(case, res)
     print(f"dt {dt * 1e3:.3f} ms")
     print("play  v    fs   fdom  y_top  y_g1  y_g2  y_g3   dFy_g1 dFy_g2 dFy_g3 (kN, pair)  impacts/s g3")
