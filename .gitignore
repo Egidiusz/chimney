@@ -1,0 +1,38 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+build/
+dist/
+__marimo__/
+
+# client files and run output stay out of git
+client/
+work/
+runs/
+*.pdf
+*.dwg
+*.dxf
+*.xlsx
+
+# Code_Aster run artefacts
+*.mail
+*.med
+*.rmed
+*.mess
+*.resu
+*.base
+*.export
+
+# Ansys run artefacts
+*.rst
+*.db
+*.dbb
+*.esav
+*.emat
+*.full
+*.err
+*.out
+*.lock
+ds.dat

@@ -1,0 +1,44 @@
+# chimney
+
+Calculation checks for self-supporting steel chimneys: wind actions to EN 1991-1-4 (gust response,
+vortex shedding, ovalling), natural frequencies, shell resistance and buckling (EN 1993-3-2,
+EN 1993-1-6), fatigue (EN 1993-1-9), flange joints, openings and the base plate with anchor bolts,
+with EN 13084-1 and -7 where they govern. The standards basis is in `docs/DECISIONS.md`.
+
+Hand checks run on a beam model; openings, the base detail and other local shell checks run as FEA in
+Code_Aster, built so that the same case can be rebuilt and compared in Ansys.
+
+Nothing is calculated yet. The proposal for the checks, the models and the first runs is in
+`docs/PLAN.md` and waits for agreement.
+
+## Layout
+
+- `src/chimney/`: the package (inputs as data classes, every check a pure function).
+- `tests/`: regression tests against reference values.
+- `cases/`: case files by their parameters only, no client documents.
+- `docs/HANDOVER.md`: state of the work, for the next session.
+- `docs/DECISIONS.md`: standards basis and decisions, with what is still open.
+- `docs/CASES.md`: the cases, by document number and parameters.
+- `docs/PLAN.md`: problem statement, checks, models and run list (proposed).
+- `docs/LOG.md`: dated log of sessions and runs.
+
+## Shared packages
+
+From [Egidiusz/tools](https://github.com/Egidiusz/tools): `shell-buckling` (EN 1993-1-6 formulas),
+`aster-run` (Code_Aster 18.1.11 environment and launcher) and `ansys-readers` (`ds.dat`, `file.rst`).
+
+```
+pip install -e ".[dev]"          # installs the three packages from Egidiusz/tools
+micromamba create -f <tools>/aster-run/environment.yml
+export CODE_ASTER_RUN=$(micromamba run -n code-aster which run_aster)
+pytest
+```
+
+## Conventions
+
+- Units N, mm, MPa; density kg/m3; levels in m above the top of the foundation where a level is
+  quoted in prose, mm in the package.
+- z upwards along the chimney axis, origin at the underside of the base plate.
+- Angles in degrees about the axis, measured from the windward meridian (0) towards +y; the case file
+  gives the angle of every opening and attachment in the same system.
+- Shell segments are listed from the bottom up.
