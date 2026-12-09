@@ -1,7 +1,7 @@
 # Decisions
 
-The standards basis and the decisions taken, with their date and who took them. Nothing below is
-decided yet: every item is **open** until Jan has chosen. The recommendation is Claude's and is marked
+The standards basis and the decisions taken, with their date and who took them. Items are open
+until Jan has chosen; decided items carry the date. The recommendation is Claude's and is marked
 as such. Values quoted from memory are marked and must be checked against the standard before use.
 
 ## Standards basis
@@ -163,8 +163,9 @@ Full exposure of the pipe inside the lattice (conservative), or a shielding fact
 solidity. Recommendation: full exposure for the first runs, since the lattice is open (solidity
 small) and the effect on the free top, which governs, is nil.
 
-### D15. Spoilers (open)
+### D15. Spoilers (decided 2026-12-09, Jan)
 
-The vortex spoilers on the free top are short staggered vertical plates, not continuous helical
-strakes. EN 1991-1-4 gives no reduction for this type. Recommendation: check vortex shedding without
-any credit for the spoilers, and treat their effect as unquantified unless the supplier has test data.
+**Decision:** the vortex spoilers on 37348-700-001 were carried over from another project and sit
+inside the insulation, so they have no aerodynamic effect. They are left out of C1 entirely (no
+credit, no mass, no drag; 24 plates of about 1.2 kg). The vortex check is for a bare cylinder at the
+cladding diameter.

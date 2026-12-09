@@ -15,4 +15,6 @@ Newest first. One entry per session or run: date, what was done, what it gave, w
   against beam theory within 1 %).
 - Drawings 37348-700-001 and 37348-038-001 read into `docs/CASES.md` as case C1: a flue pipe carried
   in a lattice tower. Design data not supplied yet.
+- Decisions D1 to D15 taken with Jan and recorded in `docs/DECISIONS.md`; the vortex spoilers are
+  left out of C1.
 - No calculation run. The proposal in `docs/PLAN.md` waits for Jan's agreement.

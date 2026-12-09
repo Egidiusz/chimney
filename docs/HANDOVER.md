@@ -18,7 +18,9 @@ Code_Aster for openings and local details, built so each case can be checked in 
 - `docs/PLAN.md` holds the proposal: problem statement, load cases, checks (hand or FEA), case
   parameters, models M0 to M5, the Code_Aster/Ansys correspondence, run lists, and shared code for
   Egidiusz/tools. **Not agreed yet.**
-- `docs/DECISIONS.md` lists the standards choices D1 to D15. **All open.**
+- `docs/DECISIONS.md`: choices D1 to D15 decided with Jan on 2026-12-09 (D9 only for C1; the base
+  rule for self-supporting chimneys stays open). To verify: ANB on the vortex method (D5), the table
+  F.2 damping value (D6), the class 2 partial factors (D4).
 - First case C1 read from drawings 37348-700-001 and 37348-038-001 (`docs/CASES.md`). It is a flue pipe
   carried in a lattice tower, not a self-supporting chimney.
 - No code beyond an environment test; no calculation run.
@@ -34,9 +36,9 @@ Code_Aster for openings and local details, built so each case can be checked in 
 
 Needed from Jan:
 
-- agreement on `docs/PLAN.md` and choices D1 to D15;
+- agreement on `docs/PLAN.md` (checks and run list);
 - the design data for C1 (site and wind, flue gas temperature and pressure, insulation, design life,
-  reliability class), the tower drawing 37348-038-002 if the tower is in scope, the guide levels on
+  corrosion allowance, site seismic zone), the tower drawing 37348-038-002 if the tower is in scope, the guide levels on
   one datum, and whether the guides allow vertical sliding.
 
 Next steps once agreed: case file format and C1 case file, M0 beam engine with its tests, then the runs

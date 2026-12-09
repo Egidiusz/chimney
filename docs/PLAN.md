@@ -214,7 +214,7 @@ brackets and guides take their place.
 | Id | Action | Note |
 |---|---|---|
 | G | self-weight of pipe, insulation, cladding, spoilers, elbow, door | the pipe hangs 5 m below the support and stands about 20 m above it: compression above, tension below |
-| W-along | wind on the free top (4.3 m + elbow, with spoilers) and on the pipe inside the tower | how much wind reaches the pipe inside the tower is a choice: full exposure (conservative) or shielding by the lattice (EN 1991-1-4 7.11 / EN 1993-3-1 Annex B) |
+| W-along | wind on the free top (4.3 m + elbow) and on the pipe inside the tower | how much wind reaches the pipe inside the tower is a choice: full exposure (conservative) or shielding by the lattice (EN 1991-1-4 7.11 / EN 1993-3-1 Annex B) |
 | W-elbow | wind on the elbow and outlet: horizontal force and torsion from the 1075 mm offset | |
 | W-vort | vortex shedding of the free top (cantilever) and of the spans between guides | spans between guides have a much higher frequency; the free top with the elbow mass governs |
 | W-ovl | ovalling of the free top | Ø711 x 8 is stiff in ovalling; quick hand check |
@@ -229,14 +229,14 @@ brackets and guides take their place.
 |---|---|---|
 | K1 | frequencies: free top as a cantilever on the top guide, pipe as a continuous beam on guides, with and without tower flexibility | hand (M0) and Code_Aster beam (M1) |
 | K2 | deflection of the free top | hand |
-| K3 | vortex shedding of the free top: critical speed, Scruton number, amplitude; effect of the spoilers (they are short staggered plates, not helical strakes, so the reduction EN 1991-1-4 allows for strakes does not apply as such) | hand |
+| K3 | vortex shedding of the free top: critical speed, Scruton number, amplitude, as a bare cylinder at the cladding diameter (spoilers left out, D15) | hand |
 | K4 | section resistance at the top guide (largest moment), at the fixed support and below it | hand |
 | K5 | shell buckling (meridional + hoop) at the top guide and above the fixed support | hand, `shell-buckling`; D/t = 89, so not critical, but it is checked |
 | K7 | inlet branch and door opening: stresses, buckling of the weakened shell, fatigue hot spots | FEA (M2) |
 | K8 | DN700 PN10 flanged joints (24 x M27 A2-70): bolt tension with prying, flange bending | hand |
 | K9' | fixed support B-B: bracket plates and welds, local shell stresses under the bracket pads (radial and vertical load) | FEA (M3'); a hand check by local-load formulae as a cross-check |
 | K9'' | guides C-C: plates, M12 bolts, welds, local shell stress under the guide plate | hand, with M3' covering the shell side if the hand check is close |
-| K10 | fatigue from vortex shedding at the top guide (shell, guide weld), at the spoiler and stiffener welds, at the flange bolts above the tower | hand on beam stresses; FEA hot spot at the guide weld if needed |
+| K10 | fatigue from vortex shedding at the top guide (shell, guide weld), at the stiffener welds, at the flange bolts above the tower | hand on beam stresses; FEA hot spot at the guide weld if needed |
 | K12 | lifting lugs (detail G) for erection, elbow and outlet attachment | hand |
 
 ### Beam model for C1 (M0 and M1)
@@ -272,6 +272,6 @@ variants: (a) rigid guides, (b) guides on springs from the tower. Corroded and n
 | C1-R7 | M5 | linear static, vortex inertia load | guide region and fatigue hot spot |
 
 Result stations for C1 (names shared with Ansys): `BOTTOM`, `INLET`, `DOOR`, `SUPPORT_B`,
-`FLANGE_1`, `FLANGE_2`, `GUIDE_1` ... `GUIDE_n`, `TOWER_TOP`, `SPOILER_LOW`, `ELBOW_FLANGE`, `OUTLET`,
+`FLANGE_1`, `FLANGE_2`, `GUIDE_1` ... `GUIDE_n`, `TOWER_TOP`, `ELBOW_FLANGE`, `OUTLET`,
 plus the corner groups of the inlet and the door (`INLET_C1` ... `DOOR_C4`) and the bracket welds
 (`SUPB_W1`, `SUPB_W2`).

@@ -44,8 +44,9 @@ plate (1.4307).
 
 **Attachments.** Insulation with cladding over the full height (thickness not dimensioned),
 insulation support rings at 2500 mm centres, lightning conductor (detail D), lifting lugs at the
-flanges (detail G), vortex spoilers on the top 2.9 m: 24 vertical plates 60 x 5 x 490 mm in three
-staggered rows (V1, V2, V3 at 30 degree offsets), and top stiffeners added in rev 00.
+flanges (detail G) and top stiffeners added in rev 00. The vortex spoilers shown on the top 2.9 m
+(24 plates 60 x 5 x 490 mm, rows V1 to V3) are left out: carried over from another project and inside
+the insulation (D15).
 
 **Masses.** Chimney 6312.6 kg according to the bill of materials on 700-001 (6319.3 kg on 038-001),
 tower 5971.9 kg; insulation and cladding not included (?).
