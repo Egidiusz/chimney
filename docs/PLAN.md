@@ -214,20 +214,19 @@ brackets and guides take their place.
 | Id | Action | Note |
 |---|---|---|
 | G | self-weight of pipe, insulation, cladding, elbow, door | the pipe hangs 2.5 m below the support and stands 26.5 m above it: compression above, tension below |
-| W-along | wind on the free top (4.3 m + elbow) and on the pipe inside the tower | how much wind reaches the pipe inside the tower is a choice: full exposure (conservative) or shielding by the lattice (EN 1991-1-4 7.11 / EN 1993-3-1 Annex B) |
+| W-along | wind on the free top (4.3 m + elbow) and on the pipe inside the tower | full exposure inside the tower (D14) |
 | W-elbow | wind on the elbow and outlet: horizontal force and torsion from the 1075 mm offset | |
 | W-vort | vortex shedding of the free top (cantilever) and of the spans between guides | spans between guides have a much higher frequency; the free top with the elbow mass governs |
 | W-ovl | ovalling of the free top | Ø711 x 8 is stiff in ovalling; quick hand check |
 | T | flue gas 170 °C: material properties (D7); about 51 mm vertical growth, free at the sliding guides (friction at the guides as a vertical load) | |
-| P | flue gas pressure or suction | |
-| Tower | horizontal displacement of the tower at the guide levels under wind, imposed on the pipe | from the tower model or a stiffness per level |
+| Tower | horizontal displacement of the tower at the guide levels under wind, imposed on the pipe | deferred with the spring variant (D9) |
 | Inlet | duct load on the inlet branch | none for now (Jan, 2026-12-09) |
 
 ### Checks for C1: hand or FEA
 
 | # | Check | Method |
 |---|---|---|
-| K1 | frequencies: free top as a cantilever on the top guide, pipe as a continuous beam on guides, with and without tower flexibility | hand (M0) and Code_Aster beam (M1) |
+| K1 | frequencies: free top as a cantilever on the top guide, pipe as a continuous beam on rigid guides (tower flexibility deferred) | hand (M0) and Code_Aster beam (M1) |
 | K2 | deflection of the free top | hand |
 | K3 | vortex shedding of the free top: critical speed, Scruton number, amplitude, as a bare cylinder at the cladding diameter (spoilers left out, D15) | hand |
 | K4 | section resistance at the top guide (largest moment), at the fixed support and below it | hand |
@@ -236,7 +235,7 @@ brackets and guides take their place.
 | K8 | DN700 PN10 flanged joints (24 x M27 A2-70): bolt tension with prying, flange bending | hand |
 | K9' | fixed support B-B: bracket plates and welds, local shell stresses under the bracket pads (radial and vertical load) | FEA (M3'); a hand check by local-load formulae as a cross-check |
 | K9'' | guides C-C: plates, M12 bolts, welds, local shell stress under the guide plate | hand, with M3' covering the shell side if the hand check is close |
-| K10 | fatigue from vortex shedding at the top guide (shell, guide weld), at the stiffener welds, at the flange bolts above the tower | hand on beam stresses; FEA hot spot at the guide weld if needed |
+| K10 | fatigue from vortex shedding at the top guide (shell, guide weld), at the stiffener welds, and at the two flanged joints (bolts not preloaded, D11) | hand on beam stresses; FEA hot spot at the guide weld if needed |
 | K12 | lifting lugs (detail G) for erection, elbow and outlet attachment | hand |
 | K13 | steel toughness against brittle fracture at -18 °C (EN 1993-1-10) for P235GH, P265GH and S235JR parts | hand |
 | K14 | seismic screening (D12): lateral force from the spectrum against the wind forces at the supports | hand |
