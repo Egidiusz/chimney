@@ -56,7 +56,10 @@ Options:
 - (b) EN 13084 as the governing basis where it is stricter, check by check.
 - (c) Eurocodes only, EN 13084 not used.
 
-### D4. Reliability class and partial factors (open)
+### D4. Reliability class and partial factors (decided 2026-12-09, Jan)
+
+**Decision:** reliability class 2 for C1. The class definitions and the partial factors that follow
+are to be checked in EN 1993-3-2 Annex A and the Belgian annex before use.
 
 EN 1993-3-2 Annex A sets reliability classes 1 to 3 for chimneys by height and consequence, and the
 partial factors on actions follow from the class (national annex may change them). Needed from Jan:
