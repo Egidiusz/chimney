@@ -38,7 +38,10 @@ Belgium (NBN EN ... ANB) or the Netherlands (NEN-EN ... NB). The wind map, terra
 partial factors and some vortex-shedding parameters follow from it. tankjack already holds the Belgian
 and Dutch wind parameters (to be moved to shared code, see `docs/PLAN.md`).
 
-### D3. Role of EN 13084 (open)
+### D3. Role of EN 13084 (decided 2026-12-09, Jan)
+
+**Decision:** option (a), gap-filler only: the Eurocodes govern; EN 13084-1 and -7 are used for
+temperature, corrosion, flue gas pressure and tolerances.
 
 EN 1993-3-2 covers the steel design of chimneys and refers to EN 13084-1 for general requirements.
 EN 13084-1 (general requirements) and EN 13084-7 (product specification for cylindrical steel
