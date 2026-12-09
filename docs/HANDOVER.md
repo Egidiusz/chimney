@@ -23,9 +23,9 @@ Code_Aster for openings and local details, built so each case can be checked in 
   F.2 damping value (D6), the class 2 partial factors (D4).
 - First case C1 read from drawings 37348-700-001 and 37348-038-001 (`docs/CASES.md`). It is a flue pipe
   carried in a lattice tower, not a self-supporting chimney.
-- C1 case file, M0 (`chimney.beam`) and M1 (`chimney.aster`) written and tested; runs R1 and R2 done
-  (`docs/LOG.md`): f1 of the free top 9.69 Hz (M1, elbow radius 1087 mm, insulation 140 kg/m3). M0 is planar and misses the torsion coupling of the
-  eccentric elbow (1.35 % in the y plane).
+- C1 case file, M0 (`chimney.beam`, 3D) and M1 (`chimney.aster`) written and tested; runs R1, R2 and R4
+  done (`docs/LOG.md`): f1 = 9.69 Hz; every global check far below 1 (largest: vortex criterion 0.77,
+  fatigue cut-off 0.46). Working assumptions of R4 are listed at the end of `docs/DECISIONS.md`.
 
 ## Environment notes
 
@@ -42,6 +42,5 @@ Needed from Jan:
 - for C1 (preliminary data are in `docs/CASES.md`): final design data. The spring variant (D9,
   C1-R3) is deferred; it will need the tower drawing 37348-038-002.
 
-Next steps: make M0 a 3D beam (torsion and axial) or take frequencies from M1; then R4 (static load cases
-and hand checks: wind actions to EN 1991-1-4 with the Belgian annex, vortex approach 2, section, buckling,
-flanges, guides, fatigue, toughness, seismic screening), then R5 and R6 (M2 shell model).
+Next steps: guides C-C hand check (needs the load path), toughness (needs EN 1993-1-10), then R5 and R6:
+the M2 shell model of the bottom part (inlet, door, fixed support B-B), loaded with the R4 section forces.

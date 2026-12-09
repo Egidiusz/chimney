@@ -87,3 +87,22 @@ def test_cantilever_static_section_forces():
     assert r.V[0] == pytest.approx(P, rel=1e-6)
     assert r.reactions[0, 0] == pytest.approx(-P, rel=1e-6)
 
+
+
+def test_c1_loads_add_up():
+    from chimney import loads, wind
+    c = load(CASES / "C1.toml")
+    model = beam.build(c)
+    g = loads.self_weight(c, model)
+    assert -g[:, 2].sum() == pytest.approx(model.total_mass * 9.81, rel=1e-9)
+    r = beam.solve(model, g)
+    assert r.reactions[:, 2].sum() == pytest.approx(model.total_mass * 9.81, rel=1e-9)
+    site = wind.Site(25.0, "II")
+    w = loads.wind_along(c, model, site, 0.0, 1.0, 1.0)
+    # pipe: integral of qp b over the height, by the trapezoidal sum at element tops
+    pipe = sum(site.qp(model.z[i + 1] / 1000) * 0.9126 * (model.z[i + 1] - model.z[i]) / 1000
+               for i in range(len(model.z) - 1))
+    elbow = site.qp((c.z_top + model.elbow[1][2]) / 1000) * (1.087 + 0.9126 / 2) * 0.9126
+    assert w[:, 0].sum() == pytest.approx(pipe + elbow, rel=1e-9)
+    rw = beam.solve(model, w)
+    assert -rw.reactions[:, 0].sum() == pytest.approx(w[:, 0].sum(), rel=1e-9)

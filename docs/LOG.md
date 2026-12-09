@@ -2,6 +2,25 @@
 
 Newest first. One entry per session or run: date, what was done, what it gave, where it is written up.
 
+## 2026-12-09, M0 in 3D and C1 run R4 (static load cases and hand checks)
+
+- M0 is now a 3D beam (6 dof per node, eccentric elbow as a rigid mass, static solver). R2 repeated: all 15
+  C1 modes below 100 Hz within 0.35 % of M1, MAC > 0.999, including the coupled modes at 25.0 Hz (y-bending
+  with torsion) and 37.9 Hz (x-bending with axial). Design f1 = 9.69 Hz (both models).
+- Wind module (`chimney.wind`): qp checked against NBN EN 1991-1-4 ANB table 4.8 for all four terrain
+  categories to 1 Pa. C1: qp(29 m) = 1199 Pa, vm = 30.2 m/s, Re = 2.7e6, cf,0 = 0.79 (k = 0.2 mm),
+  psi_lambda = 1, cs cd by Annex B = 0.97 (delta 0.027), **cs cd = 1.0 used** (conservative).
+- R4 (`scripts/r4.py`), ULS 1.1 G + 1.4 (W + guide friction 0.3), wind from 0/90/180/270 degrees:
+  - largest moment 22.1 kNm at guide 3 (wind in the elbow plane); N at the support -67 kN; torsion 1.0 kNm;
+  - characteristic reactions: support B-B V = 59.4 kN, H = 3.4 kN; guides H = 6.8, 1.3 and 10.4 kN;
+    friction 5.5 kN in all into B-B;
+  - checks (utilisation): vortex E.1.2 criterion 0.77 (vcrit 49 m/s against 1.25 vm = 38 m/s: not to be
+    investigated), ovalling 0.36, section stress 0.047, meridional buckling 2007 0.056, top deflection
+    0.8 mm (reported), seismic screening 0.22 (wind governs), flange bolts never in tension (joint stays
+    closed; G at 1.0, friction reversed), along-wind fatigue below the cut-off of class 36 (0.46).
+- Not done in R4: guides C-C (geometry and load path to confirm), toughness (EN 1993-1-10 not in hand),
+  local shell at B-B and the inlet (FEA, R5/R6). 20 tests pass.
+
 ## 2026-12-09, C1 R1 and R2 rerun with insulation at 140 kg/m3
 
 - Insulation density 140 kg/m3 (Jan: drawing value; it explains about 1 120 kg of the 1 470 kg BOM gap,

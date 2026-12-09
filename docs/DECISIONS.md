@@ -181,3 +181,17 @@ small) and the effect on the free top, which governs, is nil.
 inside the insulation, so they have no aerodynamic effect. They are left out of C1 entirely (no
 credit, no mass, no drag; 24 plates of about 1.2 kg). The vortex check is for a bare cylinder at the
 cladding diameter.
+
+## Working assumptions in R4 (Claude, 2026-12-09; open to change by Jan)
+
+- cs cd = 1.0, although Annex B gives 0.97 for C1: the pipe does not have the shape of figure 6.1 and the
+  free top dominates, so the reduction is not taken.
+- cf = cf,0 with psi_lambda = 1 (end effect ignored; table 7.16 ANB not read); roughness k = 0.2 mm for the
+  aluminium cladding (galvanised steel in table 7.13). The cf,0 expressions of figure 7.28 are written from
+  memory of EN 1991-1-4/A1 and must be checked.
+- Ground level at the bottom of the pipe (z_ground = 0) for qp; cdir = 1 for every direction.
+- gamma_M0 = 1.0, gamma_M1 = 1.1, gamma_M2 = 1.25, gamma_Mf = 1.35 (recommended values; NBN EN 1993-3-2 ANB
+  not in hand).
+- Meridional buckling by EN 1993-1-6:2007 with Cx = 0.6 (long cylinder, Cxb = 1); the 2025 comparison is not
+  possible yet because shell-buckling covers medium-length cylinders only.
+- DN700 PN10 bolt circle 840 mm, 24 x M27 (EN 1092-1, from memory).
