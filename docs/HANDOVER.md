@@ -37,8 +37,8 @@ Code_Aster for openings and local details, built so each case can be checked in 
 Needed from Jan:
 
 - agreement on `docs/PLAN.md` (checks and run list);
-- for C1 (preliminary data are in `docs/CASES.md`): the tower drawing 37348-038-002 for the guide
-  stiffness estimate (D9), and final design data.
+- for C1 (preliminary data are in `docs/CASES.md`): final design data. The spring variant (D9,
+  C1-R3) is deferred; it will need the tower drawing 37348-038-002.
 
 Next steps once agreed: case file format and C1 case file, M0 beam engine with its tests, then the runs
 of `docs/PLAN.md` section 7 in order.
