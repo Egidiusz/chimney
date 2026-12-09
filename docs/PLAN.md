@@ -213,7 +213,7 @@ brackets and guides take their place.
 
 | Id | Action | Note |
 |---|---|---|
-| G | self-weight of pipe, insulation, cladding, spoilers, elbow, door | the pipe hangs 5 m below the support and stands about 20 m above it: compression above, tension below |
+| G | self-weight of pipe, insulation, cladding, elbow, door | the pipe hangs 5 m below the support and stands about 20 m above it: compression above, tension below |
 | W-along | wind on the free top (4.3 m + elbow) and on the pipe inside the tower | how much wind reaches the pipe inside the tower is a choice: full exposure (conservative) or shielding by the lattice (EN 1991-1-4 7.11 / EN 1993-3-1 Annex B) |
 | W-elbow | wind on the elbow and outlet: horizontal force and torsion from the 1075 mm offset | |
 | W-vort | vortex shedding of the free top (cantilever) and of the spans between guides | spans between guides have a much higher frequency; the free top with the elbow mass governs |
@@ -243,7 +243,7 @@ brackets and guides take their place.
 
 A vertical beam of Ø711.2 x 8 from z = 0 (bottom plate) to the elbow flange, the elbow as a curved
 beam (or as a rigid offset with its mass and the outlet), nodes at every guide, the fixed support,
-the flanges, the inlet, the spoiler rows and the result stations. Supports: vertical and lateral at
+the flanges, the inlet and the result stations. Supports: vertical and lateral at
 B-B; lateral only at each guide (springs with the tower stiffness, or rigid as the first run). Masses:
 steel from the bill of materials, insulation and cladding per metre from the design data. Two
 variants: (a) rigid guides, (b) guides on springs from the tower. Corroded and new thickness (D8).
