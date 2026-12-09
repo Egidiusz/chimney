@@ -1,0 +1,126 @@
+# Decisions
+
+The standards basis and the decisions taken, with their date and who took them. Nothing below is
+decided yet: every item is **open** until Jan has chosen. The recommendation is Claude's and is marked
+as such. Values quoted from memory are marked and must be checked against the standard before use.
+
+## Standards basis
+
+### D1. Eurocode generation (open)
+
+Two consistent sets exist at the end of 2026, and they should not be mixed within one check:
+
+- **First generation**: EN 1991-1-4:2005+A1:2010, EN 1993-3-2:2006, EN 1993-1-6:2007+A1:2017,
+  EN 1993-1-9:2005, EN 1993-1-8:2005, each with its national annex.
+- **Second generation**: EN 1993-1-6:2025 and EN 1993-1-9:2025 are published; a second-generation
+  EN 1993-3 (towers, masts and chimneys) and EN 1991-1-4 appear on the national standards bodies'
+  lists but their editions and national annexes still have to be confirmed. Until the first
+  generation is withdrawn (expected around 2028) either set can be used, if the national annexes
+  allow it.
+
+`shell-buckling` implements EN 1993-1-6:2025 and also carries the 2007 imperfection amplitudes, so
+either choice can be served; a first-generation basis needs the 2007 stress-design formulas added to
+the package.
+
+Recommendation: first generation with the Belgian national annexes for design, because the
+second-generation parts that govern here (EN 1993-3, EN 1991-1-4) and their annexes are not settled;
+EN 1993-1-6:2025 alongside as a comparison for buckling. Confidence 6/10: it depends on what the
+client's specification asks for and on the national annex status, which I have not verified.
+
+### D2. Country and national annexes (open)
+
+Belgium (NBN EN ... ANB) or the Netherlands (NEN-EN ... NB). The wind map, terrain categories,
+partial factors and some vortex-shedding parameters follow from it. tankjack already holds the Belgian
+and Dutch wind parameters (to be moved to shared code, see `docs/PLAN.md`).
+
+### D3. Role of EN 13084 (open)
+
+EN 1993-3-2 covers the steel design of chimneys and refers to EN 13084-1 for general requirements.
+EN 13084-1 (general requirements) and EN 13084-7 (product specification for cylindrical steel
+fabrications used in single-wall chimneys and liners) add requirements the Eurocodes do not cover:
+flue gas temperature and its effect on material properties, internal pressure, corrosion allowance,
+foundation rotation, construction tolerances and deflection limits.
+
+Options:
+
+- (a) Eurocodes only, with EN 13084-1 and -7 used only for what the Eurocodes leave out (temperature,
+  corrosion, flue gas pressure). Recommended.
+- (b) EN 13084 as the governing basis where it is stricter, check by check.
+- (c) Eurocodes only, EN 13084 not used.
+
+### D4. Reliability class and partial factors (open)
+
+EN 1993-3-2 Annex A sets reliability classes 1 to 3 for chimneys by height and consequence, and the
+partial factors on actions follow from the class (national annex may change them). Needed from Jan:
+the class, or the client's specification that sets it.
+
+### D5. Vortex shedding method (open)
+
+EN 1991-1-4 Annex E gives two methods for the cross-wind amplitude: approach 1 (E.1.5.2) and approach 2
+(E.1.5.3). The national annex may select one. Approach 2 is the usual one for steel chimneys with a low
+Scruton number; approach 1 is often conservative at low Scruton number and unconservative at high.
+Recommendation: approach 2 for design with approach 1 reported alongside, unless the annex fixes the
+choice. Confidence 6/10 on what the Belgian annex says on this.
+
+### D6. Structural damping (open)
+
+Logarithmic decrement from EN 1991-1-4 Annex F table F.2 for the chimney type (welded or bolted, with or
+without lining, insulation, liners). From memory and to be checked: about 0.012 for an unlined welded
+steel stack, 0.020 with one liner, 0.030 with two or more liners. The value has a large effect on the
+vortex-shedding amplitude and on fatigue; a damper or strakes change it. Needed: the chimney type from
+the drawing, and whether a damper is fitted.
+
+### D7. Temperature (open)
+
+Reduction of yield strength and modulus at the design shell temperature. Options: EN 13084-7 tables,
+or EN 1993-1-2 table 3.1 (meant for fire, conservative at service temperatures). Needed: the flue gas
+temperature, insulation and liner from the design data.
+
+### D8. Corrosion allowance (open)
+
+Proposed: strength, buckling and fatigue checks on the corroded thickness; natural frequencies and
+vortex response on both the new and the corroded thickness (the frequency moves, and with it the
+critical wind speed); masses on the new thickness.
+
+### D9. Foundation (open)
+
+Proposed: the beam model gets a rotational spring at the base when the foundation stiffness is given
+(EN 13084-1 asks for foundation rotation to be considered), otherwise a fixed base and a sensitivity
+run with a spring. The anchorage of the bolts in the concrete (EN 1992-4) is out of scope unless Jan
+wants it in: the tool gives the bolt forces and the bearing pressure on the grout.
+
+### D10. Shell fabrication quality class (open)
+
+EN 1993-1-6 quality class A, B or C for the buckling checks. Needed: the class in the specification;
+class B is a common default for welded chimneys (assumption, not checked).
+
+### D11. Flange joints (open)
+
+Ring flanges with preloaded bolts: segment model (Petersen, Seidel) as hand check, with an FEA segment
+as calibration if Jan wants one. Fatigue of the bolts on the bolt force including prying.
+
+### D12. Seismic actions (open)
+
+In or out of scope. In Belgium the seismic action on a light steel chimney rarely governs over wind,
+but it has to be stated.
+
+## Case C1
+
+### D13. Tower in scope (open)
+
+C1 is carried by a lattice tower (drawing 37348-038-002, not supplied). Options: (a) the pipe only,
+with the tower as given lateral stiffness and imposed displacements at the guides; (b) the tower too
+(EN 1993-3-1, lattice wind loads, members, connections, base and anchors). The topic of this project
+is the chimney; (b) is a separate block of work.
+
+### D14. Wind on the pipe inside the tower (open)
+
+Full exposure of the pipe inside the lattice (conservative), or a shielding factor from the lattice
+solidity. Recommendation: full exposure for the first runs, since the lattice is open (solidity
+small) and the effect on the free top, which governs, is nil.
+
+### D15. Spoilers (open)
+
+The vortex spoilers on the free top are short staggered vertical plates, not continuous helical
+strakes. EN 1991-1-4 gives no reduction for this type. Recommendation: check vortex shedding without
+any credit for the spoilers, and treat their effect as unquantified unless the supplier has test data.

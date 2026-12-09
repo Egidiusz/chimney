@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chimney"
+version = "0.0.1"
+description = "Calculation checks for self-supporting steel chimneys"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "shell-buckling @ git+https://github.com/Egidiusz/tools#subdirectory=shell-buckling",
+    "aster-run @ git+https://github.com/Egidiusz/tools#subdirectory=aster-run",
+    "ansys-readers @ git+https://github.com/Egidiusz/tools#subdirectory=ansys-readers",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+rst = ["ansys-readers[rst] @ git+https://github.com/Egidiusz/tools#subdirectory=ansys-readers"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
