@@ -37,8 +37,8 @@ Code_Aster for openings and local details, built so each case can be checked in 
 Needed from Jan:
 
 - agreement on `docs/PLAN.md` (checks and run list);
-- the design data for C1 (site and wind, flue gas temperature and pressure, insulation, design life,
-  corrosion allowance, site seismic zone), the tower drawing 37348-038-002 if the tower is in scope, the guide levels on
+- for C1 (preliminary site and process data are in `docs/CASES.md`): design life, Seveso status,
+  ground type C or D, inlet duct loads, the tower drawing 37348-038-002 if the tower is in scope, the guide levels on
   one datum, and whether the guides allow vertical sliding.
 
 Next steps once agreed: case file format and C1 case file, M0 beam engine with its tests, then the runs

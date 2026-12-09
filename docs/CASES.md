@@ -54,7 +54,25 @@ tower 5971.9 kg; insulation and cladding not included (?).
 **Fabrication.** EN ISO 13920 class C/G, ISO 5817 quality level C, weld throat a = 0.7 x the thinnest
 plate unless shown.
 
-**Not on the drawings (needed):** site and wind data, flue gas temperature and pressure, insulation
-thickness and density, design life and reliability class, the tower drawing 37348-038-002 with its
-foundation, the guide levels on one datum, and whether the guides let the pipe slide vertically
-(thermal expansion).
+**Design data (preliminary, from Jan and the project's site information, 2026-12-09).**
+
+| Item | Value |
+|---|---|
+| Country, annexes | Belgium, NBN EN ... ANB (D2) |
+| Reference level | ±0.000 at 28 m above sea level |
+| Wind | vb,0 = 25 m/s, terrain category II, prevailing wind from south-west |
+| Ambient temperature | minimum -18 °C, maximum +38 °C (average winter 0 °C, summer 20 °C) |
+| Seismic | zone 2, ag = 0.06 g, ground type C or D (soil report), ductility class low, q = 1.5, importance factor 1.0 / 1.4 / 1.6 depending on Seveso status |
+| Spectrum (elastic, 5 %) | ground C: S = 1.15, TB = 0.2 s, TC = 0.6 s, TD = 2.0 s; ground D: S = 1.35, TB = 0.2 s, TC = 0.8 s, TD = 2.0 s |
+| Flue gas | 170 °C; pressure negligible |
+| Corrosion allowance | none |
+| Insulation | 100 mm at 80 kg/m3 (20.4 kg/m on Ø711.2) |
+| Cladding | aluminium 0.7 mm (5.4 kg/m); outer diameter 912.6 mm, used as the aerodynamic diameter |
+| Steel pipe | 138.7 kg/m (Ø711.2 x 8, 7850 kg/m3) |
+
+Snow and rain from the same site information do not act on the pipe (only on the elbow outlet, negligible).
+
+**Still needed:** design life; Seveso status (importance factor) and ground type C or D for the seismic
+screening (D envelope used until then); the guide levels on one datum and whether the guides let the pipe
+slide vertically (thermal expansion at 170 °C); the inlet duct loads; the tower drawing 37348-038-002 for
+the stiffness estimate (D9).

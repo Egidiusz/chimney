@@ -17,4 +17,6 @@ Newest first. One entry per session or run: date, what was done, what it gave, w
   in a lattice tower. Design data not supplied yet.
 - Decisions D1 to D15 taken with Jan and recorded in `docs/DECISIONS.md`; the vortex spoilers are
   left out of C1.
+- Preliminary C1 design data entered in `docs/CASES.md` (wind, seismic, temperatures, insulation,
+  flue gas, no corrosion allowance). Checks K13 (toughness) and K14 (seismic screening) added.
 - No calculation run. The proposal in `docs/PLAN.md` waits for Jan's agreement.

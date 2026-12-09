@@ -238,6 +238,8 @@ brackets and guides take their place.
 | K9'' | guides C-C: plates, M12 bolts, welds, local shell stress under the guide plate | hand, with M3' covering the shell side if the hand check is close |
 | K10 | fatigue from vortex shedding at the top guide (shell, guide weld), at the stiffener welds, at the flange bolts above the tower | hand on beam stresses; FEA hot spot at the guide weld if needed |
 | K12 | lifting lugs (detail G) for erection, elbow and outlet attachment | hand |
+| K13 | steel toughness against brittle fracture at -18 °C (EN 1993-1-10) for P235GH, P265GH and S235JR parts | hand |
+| K14 | seismic screening (D12): lateral force from the spectrum against the wind forces at the supports | hand |
 
 ### Beam model for C1 (M0 and M1)
 
@@ -263,7 +265,7 @@ variants: (a) rigid guides, (b) guides on springs from the tower. Corroded and n
 
 | Run | Model | What | Gives |
 |---|---|---|---|
-| C1-R1 | M0 | modal, rigid guides, new and corroded | f1 of the free top and of the spans |
+| C1-R1 | M0 | modal, rigid guides (one thickness: no corrosion allowance) | f1 of the free top and of the spans |
 | C1-R2 | M1 | same as R1 | cross-check (target 1 %) |
 | C1-R3 | M0 / M1 | modal with tower springs | sensitivity of f1 |
 | C1-R4 | M0 | static G, W-along, W-elbow, W-vort, T, Tower | section forces and support reactions at every station; hand checks K2 to K5, K8, K9'', K10 |

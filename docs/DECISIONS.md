@@ -100,7 +100,8 @@ temperature, insulation and liner from the design data.
 
 ### D8. Corrosion allowance (decided 2026-12-09, Jan)
 
-**Decision:** as proposed below. The allowance for C1 (inside and outside) is still needed.
+**Decision:** as proposed below. For C1 the allowance is zero (preliminary data), so new and corroded
+thickness coincide and one set of runs covers both.
 
 Proposed: strength, buckling and fatigue checks on the corroded thickness; natural frequencies and
 vortex response on both the new and the corroded thickness (the frequency moves, and with it the
@@ -137,8 +138,8 @@ as calibration if Jan wants one. Fatigue of the bolts on the bolt force includin
 ### D12. Seismic actions (decided 2026-12-09, Jan)
 
 **Decision for C1:** screening check: a simple seismic lateral force to NBN EN 1998-1 ANB for the site
-zone, compared with the wind forces at the supports; a full check only if it comes close. Needs the
-site zone.
+zone, compared with the wind forces at the supports; a full check only if it comes close. C1: zone 2, ag = 0.06 g; ground type D
+envelope until the soil report settles C or D; importance factor depends on Seveso status (open).
 
 In or out of scope. In Belgium the seismic action on a light steel chimney rarely governs over wind,
 but it has to be stated.
