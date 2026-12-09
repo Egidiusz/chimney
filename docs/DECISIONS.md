@@ -106,7 +106,11 @@ Proposed: strength, buckling and fatigue checks on the corroded thickness; natur
 vortex response on both the new and the corroded thickness (the frequency moves, and with it the
 critical wind speed); masses on the new thickness.
 
-### D9. Foundation (open)
+### D9. Foundation (C1 decided 2026-12-09, Jan; general rule open)
+
+**Decision for C1:** first runs with rigid guides and fixed support; a second variant with lateral
+springs at each guide level from a simple estimate of the tower stiffness. The rule below for
+self-supporting chimneys stays open until such a case comes up.
 
 Proposed: the beam model gets a rotational spring at the base when the foundation stiffness is given
 (EN 13084-1 asks for foundation rotation to be considered), otherwise a fixed base and a sensitivity
