@@ -182,3 +182,16 @@ Newest first. One entry per session or run: date, what was done, what it gave, w
 - Pad 10 x 300 x 400 with lug 20 mm: factor about 1.3 on F_Ed 20.4 kN (2.6 mm at 1.2, 52 mm at 1.4). Passes.
 - With zero-play guides the design force is the R4 value 14.5 kN, for which the pad with the 15 mm lug
   passes (0.87 x 20.4 = 17.7 kN).
+
+## 2026-12-09 C1 four guides per level (Jan's proposal), beam only
+
+- Layout: guides at 0, 90, 180, 270 deg; each lateral direction held by the tangential faces of one pair,
+  radial play left free. R4c (scripts/r4c.py) with the tangential play as the gap:
+  play 0 / 1 / 2 mm: largest level force (char) 10.4 / 11.1 / 11.5 kN at guide 3; M_Ed (1.4 W) 21 / 21 / 24 kNm.
+- Lug tangential design resistance (R5b MNA, fy 169): no pad 10.6 kN; pad 10x300x400 with 15 mm lug 17.7 kN;
+  with 20 mm lug about 26.5 kN. One lug taking the whole level force at 2 mm play (16.1 kN): no pad 1.52,
+  pad + 15 mm lug 0.91, pad + 20 mm lug 0.61. Shared by the pair (play difference 1 mm, lug about 3.5 kN/mm):
+  about 9.8 kN, no pad 0.93.
+- Vortex: zero play meets E.1.2 (2) (0.77). For 1 to 2 mm the response inside the gap is not settled by
+  Annex E (time-history proposed, not run). Tangential growth of the 100 mm head at 170 C is about 0.2 mm,
+  so the cold tangential play should not be below about 0.3 mm.
