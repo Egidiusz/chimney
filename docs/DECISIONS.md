@@ -117,7 +117,10 @@ Proposed: the beam model gets a rotational spring at the base when the foundatio
 run with a spring. The anchorage of the bolts in the concrete (EN 1992-4) is out of scope unless Jan
 wants it in: the tool gives the bolt forces and the bearing pressure on the grout.
 
-### D10. Shell fabrication quality class (open)
+### D10. Shell fabrication quality class (decided 2026-12-09, Jan)
+
+**Decision:** quality class B. The C1 drawing specifies only EN ISO 13920 C/G and ISO 5817 C, so the
+report has to state that the class B shell tolerances of EN 1993-1-6 (EN 1090-2) are required.
 
 EN 1993-1-6 quality class A, B or C for the buckling checks. Needed: the class in the specification;
 class B is a common default for welded chimneys (assumption, not checked).
