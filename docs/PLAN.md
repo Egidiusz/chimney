@@ -227,15 +227,16 @@ brackets and guides take their place.
 | # | Check | Method |
 |---|---|---|
 | K1 | frequencies: free top as a cantilever on the top guide, pipe as a continuous beam on rigid guides (tower flexibility deferred) | hand (M0) and Code_Aster beam (M1) |
-| K2 | deflection of the free top | hand |
+| K2 | deflection of the free top: reported, no limit (Jan, 2026-12-09) | hand |
 | K3 | vortex shedding of the free top: critical speed, Scruton number, amplitude, as a bare cylinder at the cladding diameter (spoilers left out, D15) | hand |
 | K4 | section resistance at the top guide (largest moment), at the fixed support and below it | hand |
 | K5 | shell buckling (meridional + hoop) at the top guide and above the fixed support | hand, `shell-buckling`; D/t = 89, so not critical, but it is checked |
 | K7 | inlet branch and door opening: stresses, buckling of the weakened shell, fatigue hot spots | FEA (M2) |
 | K8 | DN700 PN10 flanged joints (24 x M27 A2-70): bolt tension with prying, flange bending | hand |
-| K9' | fixed support B-B: bracket plates and welds, local shell stresses under the bracket pads (radial and vertical load) | FEA (M3'); a hand check by local-load formulae as a cross-check |
-| K9'' | guides C-C: plates, M12 bolts, welds, local shell stress under the guide plate | hand, with M3' covering the shell side if the hand check is close |
-| K10 | fatigue from vortex shedding at the top guide (shell, guide weld), at the stiffener welds, and at the two flanged joints (bolts not preloaded, D11) | hand on beam stresses; FEA hot spot at the guide weld if needed |
+| K9' | fixed support B-B: bracket plates and welds, local shell stresses under the bracket pads (radial and vertical load) | FEA (M2, which contains B-B); a hand check by local-load formulae as a cross-check |
+| K9'' | guides C-C: plates, M12 bolts, welds, local shell stress under the guide plate | hand, with an FEA model of the guide region (M5) if the hand check is close |
+| K10 | fatigue from vortex shedding at the top guide (shell, guide weld), at the stiffener welds, and at the two flanged joints (bolts not preloaded, D11) | hand on beam stresses, with the EN 1993-1-9 detail categories as tabulated; the report flags that they assume better weld execution than ISO 5817 C on the drawing, so the weld quality must be raised if fatigue comes close (Jan, 2026-12-09); FEA hot spot at the guide weld if needed |
+| K11 | ovalling of the free top | hand |
 | K12 | lifting lugs (detail G) for erection, elbow and outlet attachment | hand; lifting postponed (Jan, 2026-12-09) |
 | K13 | steel toughness against brittle fracture at -18 °C (EN 1993-1-10) for P235GH, P265GH and S235JR parts | hand |
 | K14 | seismic screening (D12): lateral force from the spectrum against the wind forces at the supports | hand |
