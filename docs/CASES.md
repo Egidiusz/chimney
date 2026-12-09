@@ -18,18 +18,20 @@ been supplied.
 lattice tower of 2000 x 2000 mm (tower drawing 37348-038-002, 5972 kg, not supplied). The tower is
 built in two sections of about 12.0 m (12003 and 12000 mm). The pipe rests on a fixed support
 ("vast afsteunpunt", detail B-B, two brackets) on a frame low in the tower, is guided laterally by
-brackets ("crochet", detail C-C, six sets) at higher levels, hangs about 5.0 m below the support
-frame with the inlet and the maintenance door, and stands free above the tower top for about 4.26 m
-plus a 90 degree elbow with a conical outlet (1087 mm high, outlet 1075 mm off the axis).
+brackets ("crochet", detail C-C, two per level) at three higher levels, hangs 2.48 m below the support
+with the inlet and the maintenance door, and stands free above the top guide for 4.26 m plus a 90
+degree elbow with a conical outlet (about 1.56 m high above the top flange, outlet 1075 mm off the
+axis).
 
 **Shell.** Welded tube Ø711.2 x 8 mm, EN 10217-2 P235GH, four lengths of 5985 mm plus a bottom part
 (4999 mm with the inlet branch, and 1024 mm) and the elbow. Total height 30 580 mm. Butt-welded
 splices (detail E) except at the flanged joints.
 
 **Flanges.** EN 1092-1 type 01A, DN700 PN10, P265GH, five flanges and two gaskets (3 mm), studs M27
-A2-70 (48) with nuts: two bolted joints in the stack (?) and one single flange (?).
+A2-70 (48) with nuts: two bolted joints, at z = 5.02 m and about 17.07 m, and one flange at the top
+(elbow, ?). The other shell joints are butt welds.
 
-**Openings.** Inclined inlet branch near the bottom (centre about 2.48 m above the bottom (?));
+**Openings.** Inclined inlet branch below the fixed support (between about 1.0 and 2.4 m (?));
 maintenance door (drawing 37348-700-050, 35 kg) at about 1.0 m; bottom closed by a 12 mm stainless
 plate (1.4307).
 
@@ -39,8 +41,20 @@ plate (1.4307).
   about z = 5.02 m above the bottom; 520 mm from the axis to the bearing face.
 - Guides C-C: 15 mm plate (pos 21, 22) welded on the shell, 145 mm stand-off, clamped between 25 and
   10 mm plates (pos 25, 26) with 4 x M12 to an 8 mm angle plate (pos 23); six sets.
-- Levels of the guides (?): at the tower splices and near the tower top; the 038-001 dimensions
-  (2553, 10145, 3979, 12152, 4259 mm) still have to be tied to one datum.
+- Levels, z from the bottom of the pipe (from 700-001 and 038-001 dimensions, checked against the
+  drawing scale to about 0.1 m; Jan: "guide levels as on the drawing", 2026-12-09):
+
+  | Support | z (m) | Restrains | Source |
+  |---|---|---|---|
+  | B-B fixed support | 2.482 | vertical and lateral | 700-001 (2482) |
+  | guide 1 | 12.627 | lateral, slides vertically | 038-001 (+10145) |
+  | guide 2 | 16.606 | lateral, slides vertically | 038-001 (+3979) |
+  | guide 3 (tower top) | 24.770 | lateral, slides vertically | 700-001 top flange 29.029 - 4259 |
+  | top flange (elbow) | 29.029 | free | 700-001 (5017 + 33 + 4 x 5985 + 33) |
+  | top of elbow | 30.580 | free | 700-001 |
+
+  Spans 10.15, 3.98 and 8.16 m; free top 4.26 m plus the elbow. Thermal growth from the fixed support
+  to the top flange at 170 °C is about 51 mm, taken up by the sliding guides.
 
 **Attachments.** Insulation with cladding over the full height (thickness not dimensioned),
 insulation support rings at 2500 mm centres, lightning conductor (detail D), lifting lugs at the
@@ -49,7 +63,7 @@ flanges (detail G) and top stiffeners added in rev 00. The vortex spoilers shown
 the insulation (D15).
 
 **Masses.** Chimney 6312.6 kg according to the bill of materials on 700-001 (6319.3 kg on 038-001),
-tower 5971.9 kg; insulation and cladding not included (?).
+tower 5971.9 kg; insulation (20.4 kg/m) and cladding (5.4 kg/m) come on top.
 
 **Fabrication.** EN ISO 13920 class C/G, ISO 5817 quality level C, weld throat a = 0.7 x the thinnest
 plate unless shown.
@@ -62,17 +76,17 @@ plate unless shown.
 | Reference level | ±0.000 at 28 m above sea level |
 | Wind | vb,0 = 25 m/s, terrain category II, prevailing wind from south-west |
 | Ambient temperature | minimum -18 °C, maximum +38 °C (average winter 0 °C, summer 20 °C) |
-| Seismic | zone 2, ag = 0.06 g, ground type C or D (soil report), ductility class low, q = 1.5, importance factor 1.0 / 1.4 / 1.6 depending on Seveso status |
+| Seismic | zone 2, ag = 0.06 g, ground type C, ductility class low, q = 1.5, importance factor 1.4 (Jan) |
 | Spectrum (elastic, 5 %) | ground C: S = 1.15, TB = 0.2 s, TC = 0.6 s, TD = 2.0 s; ground D: S = 1.35, TB = 0.2 s, TC = 0.8 s, TD = 2.0 s |
 | Flue gas | 170 °C; pressure negligible |
 | Corrosion allowance | none |
+| Design life | 50 years (EN 1990 working life category 4) |
+| Inlet duct loads | none for now |
 | Insulation | 100 mm at 80 kg/m3 (20.4 kg/m on Ø711.2) |
 | Cladding | aluminium 0.7 mm (5.4 kg/m); outer diameter 912.6 mm, used as the aerodynamic diameter |
 | Steel pipe | 138.7 kg/m (Ø711.2 x 8, 7850 kg/m3) |
 
 Snow and rain from the same site information do not act on the pipe (only on the elbow outlet, negligible).
 
-**Still needed:** design life; Seveso status (importance factor) and ground type C or D for the seismic
-screening (D envelope used until then); the guide levels on one datum and whether the guides let the pipe
-slide vertically (thermal expansion at 170 °C); the inlet duct loads; the tower drawing 37348-038-002 for
-the stiffness estimate (D9).
+**Still needed:** the tower drawing 37348-038-002 for the stiffness estimate (D9), and final design
+data to replace the preliminary values.

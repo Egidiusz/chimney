@@ -138,8 +138,8 @@ as calibration if Jan wants one. Fatigue of the bolts on the bolt force includin
 ### D12. Seismic actions (decided 2026-12-09, Jan)
 
 **Decision for C1:** screening check: a simple seismic lateral force to NBN EN 1998-1 ANB for the site
-zone, compared with the wind forces at the supports; a full check only if it comes close. C1: zone 2, ag = 0.06 g; ground type D
-envelope until the soil report settles C or D; importance factor depends on Seveso status (open).
+zone, compared with the wind forces at the supports; a full check only if it comes close. C1: zone 2, ag = 0.06 g, ground type C,
+importance factor 1.4 (Jan, 2026-12-09).
 
 In or out of scope. In Belgium the seismic action on a light steel chimney rarely governs over wind,
 but it has to be stated.

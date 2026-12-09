@@ -213,15 +213,15 @@ brackets and guides take their place.
 
 | Id | Action | Note |
 |---|---|---|
-| G | self-weight of pipe, insulation, cladding, elbow, door | the pipe hangs 5 m below the support and stands about 20 m above it: compression above, tension below |
+| G | self-weight of pipe, insulation, cladding, elbow, door | the pipe hangs 2.5 m below the support and stands 26.5 m above it: compression above, tension below |
 | W-along | wind on the free top (4.3 m + elbow) and on the pipe inside the tower | how much wind reaches the pipe inside the tower is a choice: full exposure (conservative) or shielding by the lattice (EN 1991-1-4 7.11 / EN 1993-3-1 Annex B) |
 | W-elbow | wind on the elbow and outlet: horizontal force and torsion from the 1075 mm offset | |
 | W-vort | vortex shedding of the free top (cantilever) and of the spans between guides | spans between guides have a much higher frequency; the free top with the elbow mass governs |
 | W-ovl | ovalling of the free top | Ø711 x 8 is stiff in ovalling; quick hand check |
-| T | flue gas temperature: material properties; vertical expansion between the fixed support and the guides | needs the temperature and whether the guides slide |
+| T | flue gas 170 °C: material properties (D7); about 51 mm vertical growth, free at the sliding guides (friction at the guides as a vertical load) | |
 | P | flue gas pressure or suction | |
 | Tower | horizontal displacement of the tower at the guide levels under wind, imposed on the pipe | from the tower model or a stiffness per level |
-| Inlet | duct load on the inlet branch (weight, thermal movement of the duct) | needs the duct connection data |
+| Inlet | duct load on the inlet branch | none for now (Jan, 2026-12-09) |
 
 ### Checks for C1: hand or FEA
 
@@ -246,14 +246,14 @@ brackets and guides take their place.
 A vertical beam of Ø711.2 x 8 from z = 0 (bottom plate) to the elbow flange, the elbow as a curved
 beam (or as a rigid offset with its mass and the outlet), nodes at every guide, the fixed support,
 the flanges, the inlet and the result stations. Supports: vertical and lateral at
-B-B; lateral only at each guide (springs with the tower stiffness, or rigid as the first run). Masses:
+B-B (z = 2.482 m); lateral only at the guides (z = 12.627, 16.606, 24.770 m) (springs with the tower stiffness, or rigid as the first run). Masses:
 steel from the bill of materials, insulation and cladding per metre from the design data. Two
 variants: (a) rigid guides, (b) guides on springs from the tower. Corroded and new thickness (D8).
 
 ### Code_Aster models for C1
 
 - **M1** beam as above (`POU_D_T`, `CERCLE`, `DIS_T` springs at the guides): modal and static.
-- **M2** shell model of the bottom part, z = 0 to about 2 m above the fixed support: inlet branch and
+- **M2** shell model of the bottom part, z = 0 to about 2 m above the fixed support (to z = 4.5 m): inlet branch and
   door opening with their frames, bottom plate, the brackets of B-B. Loads: G, the duct load, and the
   section forces of M0 at the top edge through a rigid tie. Linear static and LBA. This model also
   covers K9' (it contains the fixed support), so M3' is the same model.
