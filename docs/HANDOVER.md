@@ -49,5 +49,8 @@ Not checked digit for digit: table 2.1 is not in the repository's sources (the J
 its background but does not reproduce it). Recheck with table 2.1 if a part thicker than about 30 mm or
 a JR grade in tension appears.
 
-Next steps: guides C-C hand check (needs the load path), then R5 and R6:
+K9'' guides: screened (lug 0.66 at guide 3, see LOG); local shell at the lug root and the play
+(up to 10 mm) on load sharing between levels are open.
+
+Next steps: R5 and R6:
 the M2 shell model of the bottom part (inlet, door, fixed support B-B), loaded with the R4 section forces.

@@ -95,3 +95,13 @@ Newest first. One entry per session or run: date, what was done, what it gave, w
   the method and the stress range 0.25 fy to 0.75 fy of table 2.1, not the table itself.
 - Result: nominal stress below 0.05 fy at -18 °C for all parts of C1, so K13 does not govern. Recorded
   as a screening, not a table 2.1 check.
+
+## 2026-12-09 K9'' guides C-C screening (scripts/k9_guides.py)
+
+- Detail from 700-001 (docs/CASES.md). Play: up to 10 mm radially and tangentially (Jan), so one guide
+  per level is taken to carry the full lateral load, in the worst direction (tangential, lug bent out
+  of plane). Load: R4 characteristic guide reaction x 1.4.
+- Guide 3 (governs): F_Ed 14.5 kN; lug 21 bending 0.66, shell-lug welds (a 5.6) 0.36, bolts 0.11.
+  Guides 1 and 2 lower (0.43 and 0.08 for the lug).
+- Open: local shell stress at the lug root (8 mm shell), and the effect of the play on how the load
+  divides between guide levels (R4 assumes rigid guides).
