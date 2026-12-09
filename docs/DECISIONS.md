@@ -182,6 +182,17 @@ inside the insulation, so they have no aerodynamic effect. They are left out of 
 credit, no mass, no drag; 24 plates of about 1.2 kg). The vortex check is for a bare cylinder at the
 cladding diameter.
 
+### D16. Guide play (decided 2026-12-09, Jan)
+
+**Decision:** total play at every guide C-C at most 5 mm, radially and tangentially, with at least
+1 mm radial clearance outward when cold (the head moves out about 0.8 mm at 170 C). Guide 2 stays.
+
+With the drawn play (25 mm slot, 15 mm head: 10 mm) one guide can carry the load of its neighbours
+(R4b, R4c): lug 21 out of plane at 1.76. At 5 mm total play R4c gives 14.6 kN (char) at guide 2 and
+lug 21 at 0.92. Removing guide 2 was considered (lug 0.90 with 10 mm play) but drops f1 to 7.8 Hz and
+brings the vortex criterion to 0.95. Open: local shell stress at the lug root (C1-R5) and tower
+flexibility (C1-R3).
+
 ## Working assumptions in R4 (Claude, 2026-12-09; open to change by Jan)
 
 - cs cd = 1.0, although Annex B gives 0.97 for C1: the pipe does not have the shape of figure 6.1 and the

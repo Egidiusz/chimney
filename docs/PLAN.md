@@ -270,6 +270,7 @@ variants: (a) rigid guides, (b) guides on springs from the tower. Corroded and n
 | C1-R3 | M0 / M1 | modal with tower springs (deferred, Jan 2026-12-09) | sensitivity of f1 |
 | C1-R4 | M0 | static G, W-along, W-elbow, W-vort, W-ovl, T, E | section forces and support reactions at every station; hand checks K2 to K5, K8, K9'', K10, K11, K13, K14 |
 | C1-R5 | M2 | linear static, governing combinations | inlet, door and B-B stresses, hot spots |
+| C1-R5b | M3 | linear static, guide load 1.4 x 14.6 kN radial and tangential (D16) | shell and weld stresses at the lug 21 root |
 | C1-R6 | M2 | LBA | buckling of the weakened bottom part |
 | C1-R7 | M5 | linear static, vortex inertia load; only if K9'' or K10 at the top guide is close | guide region and fatigue hot spot |
 
