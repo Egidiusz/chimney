@@ -218,7 +218,7 @@ brackets and guides take their place.
 | W-elbow | wind on the elbow and outlet: horizontal force and torsion from the 1075 mm offset | |
 | W-vort | vortex shedding of the free top (cantilever) and of the spans between guides | spans between guides have a much higher frequency; the free top with the elbow mass governs |
 | W-ovl | ovalling of the free top | Ø711 x 8 is stiff in ovalling; quick hand check |
-| T | flue gas 170 °C: material properties (D7); about 51 mm vertical growth, free at the sliding guides (friction at the guides as a vertical load) | |
+| T | flue gas 170 °C: material properties (D7); about 51 mm vertical growth, free at the sliding guides; guide friction coefficient 0.3 (steel on steel) as a vertical load at each guide | Jan, 2026-12-09 |
 | Tower | horizontal displacement of the tower at the guide levels under wind, imposed on the pipe | deferred with the spring variant (D9) |
 | Inlet | duct load on the inlet branch | none for now (Jan, 2026-12-09) |
 
@@ -236,7 +236,7 @@ brackets and guides take their place.
 | K9' | fixed support B-B: bracket plates and welds, local shell stresses under the bracket pads (radial and vertical load) | FEA (M3'); a hand check by local-load formulae as a cross-check |
 | K9'' | guides C-C: plates, M12 bolts, welds, local shell stress under the guide plate | hand, with M3' covering the shell side if the hand check is close |
 | K10 | fatigue from vortex shedding at the top guide (shell, guide weld), at the stiffener welds, and at the two flanged joints (bolts not preloaded, D11) | hand on beam stresses; FEA hot spot at the guide weld if needed |
-| K12 | lifting lugs (detail G) for erection, elbow and outlet attachment | hand |
+| K12 | lifting lugs (detail G) for erection, elbow and outlet attachment | hand; lifting postponed (Jan, 2026-12-09) |
 | K13 | steel toughness against brittle fracture at -18 °C (EN 1993-1-10) for P235GH, P265GH and S235JR parts | hand |
 | K14 | seismic screening (D12): lateral force from the spectrum against the wind forces at the supports | hand |
 
