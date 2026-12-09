@@ -51,8 +51,8 @@ a JR grade in tension appears.
 
 K9'' guides: D16 (play at most 5 mm) and D17 (two guides per level, no PTFE, pad under lug 21). R5b done:
 without pad the shell at the lug root fails (0.52); pad 10 x 300 x 400 with a 20 mm lug passes (1.3).
-Vortex inside the play: settled by friction on the lean faces (see LOG, time-history entries). To confirm
-with Jan: lug thickness 20 mm; fatigue detail categories at the lug root.
+Vortex inside the play: settled by friction on the lean faces (see LOG, time-history entries). Lug 21 20 mm
+(Jan). To confirm with Jan: fatigue detail categories at the lug root.
 
 Next steps: R5 and R6:
 the M2 shell model of the bottom part (inlet, door, fixed support B-B), loaded with the R4 section forces.

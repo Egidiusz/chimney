@@ -204,8 +204,8 @@ pad with a 20 mm lug gives 1.3 at 5 mm play (pad with the 15 mm lug 0.87). Vorte
 (scripts/vortex_rand.py, vortex_seeds.py; calibrated on one Annex E method 2 case, table E.5 correlation):
 with two guides and 5 mm play the cross-wind restraint is friction on the faces loaded by the along-wind
 lean. Friction 0.3 or 0.15: quiet (fatigue at most 0.02); friction 0: impacts up to 48 kN and fatigue up
-to 11. Four guides per level with small tangential play was considered and set aside. Open: lug thickness
-(20 mm recommended), fatigue detail categories at the lug root (36* and 63 assumed), sizes on the drawing.
+to 11. Four guides per level with small tangential play was considered and set aside. Lug 21 thickness 20 mm
+(Jan, 2026-12-09). Open: fatigue detail categories at the lug root (36* and 63 assumed), sizes on the drawing.
 
 ## Working assumptions in R4 (Claude, 2026-12-09; open to change by Jan)
 
