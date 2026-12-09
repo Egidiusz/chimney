@@ -15,6 +15,8 @@ Model (Claude, 2026-12-09; sensitivity, calibrated on one linear case only):
   (E.13 to E.17, table E.9 ANB, Ka = Ka,max Kv). With --off-lock the calibrated lift acts only while fs is
   within 15 % of the response frequency; elsewhere the lift is c_lat / sqrt 2 (table E.2) over 6 b
   (E.1.5.2.3), applied as an equivalent fully correlated lift sqrt(6 b / H).
+- With --corr-e5 the lift (calibration and runs alike) acts only over the correlation length of table E.5
+  (6 b below y/b 0.1, 4.8 b + 12 y up to 12 b) below the top, y = sqrt 2 times the running sigma at the top.
 - Negative aerodynamic damping 2 Ka rho b^2 w (1 - (sigma_top / (aL b))^2) dy/dt per length (Vickery-Basu, the
   model behind E.14), sigma_top a running value (5 s), active while fs is within 15 % of the response frequency.
 - Fatigue: every contact event is one cycle of its peak force; Rayleigh mean-speed distribution (E.10 note 2,
@@ -36,7 +38,7 @@ from chimney.case import load  # noqa: E402
 
 RHO, ST, AL, BW = 1.25, 0.18, 0.4, 0.2
 K_RAD, K_TAN, K_TAN_PAD = 23600.0, 3520.0, 6700.0  # N/mm per lug, from M3 (R5b)
-TARGET_SIGMA = None  # set from vortex_free at run time
+CAL = {False: "runs/C1-VR-calibration.json", True: "runs/C1-VR-calibration-e5.json"}
 
 
 def lift_signal(fs, seed, n=80):
@@ -49,7 +51,7 @@ def lift_signal(fs, seed, n=80):
     return f, a, ph
 
 
-def simulate(case, speeds, levels, alpha, seconds=300.0, skip=60.0, seed=1, off_lock=False):
+def simulate(case, speeds, levels, alpha, seconds=300.0, skip=60.0, seed=1, off_lock=False, corr_e5=False):
     """levels: per guide level (kx, ky, gap) or None for an open level."""
     bare, phi, w2 = VT.build(case)
     z = bare.z
@@ -127,6 +129,12 @@ def simulate(case, speeds, levels, alpha, seconds=300.0, skip=60.0, seed=1, off_
         fac = np.clip(1 - s2 / (AL * bmax * 1000) ** 2, -1, 1)[:, None]
         f_aero = lock * 2 * ka[:, None] * RHO * b ** 2 * (2 * math.pi * fs[:, None]) * fac * yd * L
         Fl = np.where(lock, F_lift, F_off) if off_lock else F_lift
+        if corr_e5:
+            # correlation length from table E.5 on the running amplitude sqrt(2) sigma at the top, taken below
+            # the top (the point of largest deflection)
+            yb = np.sqrt(2 * s2) / (bmax * 1000)
+            Lc = np.where(yb < 0.1, 6.0, np.where(yb > 0.6, 12.0, 4.8 + 12 * yb)) * bmax * 1000
+            Fl = Fl * (z[None, :] >= z[-1] - Lc[:, None])
         gen = ramp * F_mean @ ux + (ramp * Fl * s[:, None] + f_aero) @ uy + gen_c
         qd = qd + dt * (gen - 2 * zeta * w * qd - w2 * q)
         q = q + dt * qd
@@ -201,6 +209,7 @@ def main():
     ap.add_argument("--alpha", type=float)
     ap.add_argument("--seconds", type=float, default=300.0)
     ap.add_argument("--off-lock", action="store_true", help="calibrated lift only at lock-in, code lift elsewhere")
+    ap.add_argument("--corr-e5", action="store_true", help="lift over the table E.5 correlation length")
     ap.add_argument("--out")
     a = ap.parse_args()
     case = load(a.case)
@@ -212,19 +221,20 @@ def main():
         alpha = a.alpha or 0.1
         lv = [(1e5, 1e5, 0.0), (1e5, 1e5, 0.0), None]
         for it in range(3):
-            r, dt, rec = simulate(case, [ref["vcrit"]], lv, alpha, a.seconds)
+            r, dt, rec = simulate(case, [ref["vcrit"]], lv, alpha, a.seconds, corr_e5=a.corr_e5)
             s = r[0]["sigma_top"]
             print(f"alpha {alpha:.5f}: sigma_top {s:.2f} mm (target {target:.2f}), fdom {r[0]['fdom']:.2f} Hz")
             if abs(s / target - 1) < 0.03:
                 break
             alpha *= target / s
         Path("runs").mkdir(exist_ok=True)
-        json.dump({"alpha": alpha, "sigma": s, "target": target, "vcrit": ref["vcrit"]},
-                  open("runs/C1-VR-calibration.json", "w"), indent=1)
+        json.dump({"alpha": alpha, "sigma": s, "target": target, "vcrit": ref["vcrit"], "corr_e5": a.corr_e5},
+                  open(CAL[a.corr_e5], "w"), indent=1)
         return
-    alpha = a.alpha or json.load(open("runs/C1-VR-calibration.json"))["alpha"]
+    alpha = a.alpha or json.load(open(CAL[a.corr_e5]))["alpha"]
     speeds = np.arange(5.0, 20.01, 1.0)
-    rows, dt, rec = simulate(case, speeds, layout(a.layout, a.play), alpha, a.seconds, off_lock=a.off_lock)
+    rows, dt, rec = simulate(case, speeds, layout(a.layout, a.play), alpha, a.seconds, off_lock=a.off_lock,
+                             corr_e5=a.corr_e5)
     dmg, worst = fatigue(case, rows, rec)
     print(f"{a.layout} play {a.play} mm, alpha {alpha:.4f}, dt {dt * 1e3:.3f} ms")
     print("  v    fs   fdom  sig_top ymax_top  ymax_g1 g2 g3      events/s g1 g2 g3      peak pair force kN g1 g2 g3")

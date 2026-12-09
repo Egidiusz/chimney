@@ -238,3 +238,16 @@ Newest first. One entry per session or run: date, what was done, what it gave, w
   piecewise-linear system) and on the random seed. The calibration is one linear case. The study does not
   give an allowable play; it shows that with play the outcome is sensitive and can include impacts of the
   size of the lug resistance. Zero-play guides (linear, E.1.2 (2) met at 0.77) avoid the question.
+
+## 2026-12-09 C1 vortex time-history with the table E.5 correlation length (Jan)
+
+- The earlier calibration applied the lift over the full height. Recalibrated with the lift only over the
+  table E.5 correlation length below the top (6 b at this amplitude): alpha 1.11, sigma_top 29.1 mm (29.9).
+- Calibrated lift at every speed: all layouts still in contact at every speed (two guides 5 mm: peaks up to
+  37 kN tangential / 48 kN radial; four guides 0.5 / 1 / 2 mm: 11 / 15 / 24 kN). Miner 42 to 5900.
+- Calibrated lift only near lock-in, code lift elsewhere: two guides 5 mm, vortex across the radial direction:
+  no contact; across the tangential faces: contact only at 13 m/s (peak 9.5 kN, 0.34 events/s), Miner 5.8
+  (lug 15 mm without pad, cat 36). Four guides 0.5 / 1 / 2 mm: contact at a few speeds (peaks 10 / 11 / 16 kN),
+  Miner 3.5 / 24 / 4.6.
+- One seed per speed; the near-lock-in variant depends on the lock-in switch. Fatigue rests on detail
+  category 36 at the lug root (assumed) and on a few events.
