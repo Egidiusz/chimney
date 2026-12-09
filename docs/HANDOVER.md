@@ -49,9 +49,10 @@ Not checked digit for digit: table 2.1 is not in the repository's sources (the J
 its background but does not reproduce it). Recheck with table 2.1 if a part thicker than about 30 mm or
 a JR grade in tension appears.
 
-K9'' guides: lug 21 fails out of plane (1.79) if guide 3 has its full 10 mm play and guide 2 takes the
-load (R4b); it passes up to about 5 mm play at guide 3. Jan decided D16: total play at most 5 mm (lug 0.92 in
-R4c). Local shell at the lug root: C1-R5b.
+K9'' guides: D16 (play at most 5 mm) and D17 (two guides per level, no PTFE, pad under lug 21). R5b done:
+without pad the shell at the lug root fails (0.52); pad 10 x 300 x 400 with a 20 mm lug passes (1.3).
+Vortex inside the play: settled by friction on the lean faces (see LOG, time-history entries). To confirm
+with Jan: lug thickness 20 mm; fatigue detail categories at the lug root.
 
-Next steps: R5, R5b (lug root, M3) and R6:
+Next steps: R5 and R6:
 the M2 shell model of the bottom part (inlet, door, fixed support B-B), loaded with the R4 section forces.

@@ -193,6 +193,20 @@ lug 21 at 0.92. Removing guide 2 was considered (lug 0.90 with 10 mm play) but d
 brings the vortex criterion to 0.95. Open: local shell stress at the lug root (C1-R5) and tower
 flexibility (C1-R3).
 
+### D17. Guide layout and contact faces (decided 2026-12-09, Jan)
+
+**Decision:** keep two guides per level (as drawn, 180 deg apart) with a small gap (D16: at most 5 mm
+total), and no PTFE or other low-friction pads on the guide faces. Pad plate under lug 21 (Jan, decision
+card): 10 x 300 x 400 proposed.
+
+Basis: R5b (M3 MNA) shows the 8 mm shell at the lug root fails in tangential load without a pad (0.52); the
+pad with a 20 mm lug gives 1.3 at 5 mm play (pad with the 15 mm lug 0.87). Vortex time-histories
+(scripts/vortex_rand.py, vortex_seeds.py; calibrated on one Annex E method 2 case, table E.5 correlation):
+with two guides and 5 mm play the cross-wind restraint is friction on the faces loaded by the along-wind
+lean. Friction 0.3 or 0.15: quiet (fatigue at most 0.02); friction 0: impacts up to 48 kN and fatigue up
+to 11. Four guides per level with small tangential play was considered and set aside. Open: lug thickness
+(20 mm recommended), fatigue detail categories at the lug root (36* and 63 assumed), sizes on the drawing.
+
 ## Working assumptions in R4 (Claude, 2026-12-09; open to change by Jan)
 
 - cs cd = 1.0, although Annex B gives 0.97 for C1: the pipe does not have the shape of figure 6.1 and the

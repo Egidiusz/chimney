@@ -270,3 +270,7 @@ Newest first. One entry per session or run: date, what was done, what it gave, w
   seeds bursts at 13-20 m/s with peak pair forces 20-48 kN. Miner lug toe 0 to 11, weld root 0 to 2.2.
 - Cross-wind restraint in this layout comes from friction on the faces loaded by the along-wind lean. With
   mu 0.15 or more the layout is quiet; with low-friction faces (PTFE) it is not.
+
+## 2026-12-09 D17 recorded
+
+- Jan: two guides per level with a small gap, no PTFE. Recorded as D17 in DECISIONS.md, CASES.md and HANDOVER.md.
