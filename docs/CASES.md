@@ -39,8 +39,14 @@ plate (1.4307).
 
 - Fixed support B-B: two brackets of 12 mm and 10 mm plate (pos 18, 19) on 5 mm pads (pos 20), at
   about z = 5.02 m above the bottom; 520 mm from the axis to the bearing face.
-- Guides C-C: 15 mm plate (pos 21, 22) welded on the shell, 145 mm stand-off, clamped between 25 and
-  10 mm plates (pos 25, 26) with 4 x M12 to an 8 mm angle plate (pos 23); six sets.
+- Guides C-C ("crochet"), two per level at 180 deg on the X1 plane, three levels (six sets). On the pipe:
+  radial lug pos 21 (15 mm, 145 mm stand-off, about 270 mm along the axis, 4.6 kg) with T-head pos 22
+  (15 mm, 270 x 100). On the tower: 8 mm plate pos 23 (170 wide, 4 x M12x60 8.8 to the tower beam),
+  10 mm gusset pos 24, the head held in a slot of 25 mm spacers pos 25 and 10 mm lips pos 26
+  (4 x M12x40 8.8). All plates S235JR; fillet welds a = 0.7 t_min unless shown (shell-lug a = 5.6 mm);
+  weld quality ISO 5817 C. Radial play assumed 10 mm (25 mm spacer, 15 mm head), tangential play
+  not dimensioned. One guide per level is on a tower cross beam, the other on the frame edge beam
+  (038-001 section C-C); the tower side beyond the M12x60 bolts is part of the tower check (D13).
 - Levels, z from the bottom of the pipe (from 700-001 and 038-001 dimensions, checked against the
   drawing scale to about 0.1 m; Jan: "guide levels as on the drawing", 2026-12-09):
 
