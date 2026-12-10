@@ -287,3 +287,13 @@ Newest first. One entry per session or run: date, what was done, what it gave, w
   r_Rpl > 2.6, LS1 passes.
 - LBA W000: critical factors 13.4, 31.6, 32.9, ...
 - First MNA attempt failed (VMIS assigned to the DIS_TR master node); behaviour now per group.
+
+## 2026-12-10 Lug fatigue categories: reference search (no run)
+
+- Searched Jan's reference folder for EN 1993-1-9 (any edition) and its national annex: not there. The folder
+  holds EN 1993-1-1, -1-5, -1-6, -1-8, -1-14, EN 1090-2:2018 and textbooks; the Stahlbau-Praxis textbook
+  (Band 2, ch. 10) shows only a few example details, none of them a load-carrying lug in bending.
+- Categories 36* (weld root) and 63 (lug toe) stay unverified; damage sums unchanged.
+- EN 1090-2:2018 7.6.2: for detail categories up to 63 the weld acceptance may be set as ISO 5817 level C63
+  (Annex C); above 63, level B90. The drawn level C fits the assumed categories only with the Annex C
+  additions, and a higher category at the lug toe would need level B on the drawing.
