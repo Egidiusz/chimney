@@ -166,8 +166,9 @@ def main(path, out=None):
     k = int(np.argmax([max(worst[d]["M"][kk] for d in worst) for kk in range(len(model.z))]))
     m_wk = max(math.hypot(worst[d]["W"].Mx[k], worst[d]["W"].My[k]) for d in worst)
     dsl = 0.549 * 0.737 * 36.0
-    checks.append(Check("fatigue: wind stress range below cut-off", m_wk / w_el, dsl / 1.35, "MPa",
-                        f"z = {model.z[k] / 1000:.2f} m", "class 36, gamma_Mf 1.35: no damage if ok"))
+    gamma_mf = 1.25  # D18: NBN EN 1993-1-9 ANB table 3.1 ANB, highest value
+    checks.append(Check("fatigue: wind stress range below cut-off", m_wk / w_el, dsl / gamma_mf, "MPa",
+                        f"z = {model.z[k] / 1000:.2f} m", "class 36, gamma_Mf 1.25: no damage if ok"))
 
     print("\nchecks")
     for c in checks:

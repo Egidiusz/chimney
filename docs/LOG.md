@@ -322,3 +322,12 @@ lug stress crosses the welds into the pad (load-carrying Tee joint).
   root 0.20 (1.35), 0.14 (1.25), 0.11 (1.20). The burst was not reproduced in the seed study.
 - EN 1090-2 7.6.2: with category 80 at the toe the weld acceptance becomes ISO 5817 B90 if the category is
   claimed through 7.6.2; with level C (C63) on the drawing, category 63 at the toe stays the safe pairing.
+
+## 2026-12-10 D18 recorded, scripts updated (no run)
+
+- Jan: most conservative assumptions. gamma_Mf 1.25 (table 3.1 ANB maximum), lug root 36 (36*), lug toe 63 with
+  ISO 5817 C. scripts/vortex_th.py (GAMMA_MF, default of sn_damage), vortex_rand.py, vortex_seeds.py and r4.py
+  updated; pytest 19 passed, 1 skipped (scripts not covered by tests).
+- Scaled, not rerun: 13 m/s burst case lug toe 1.40 -> 1.11, root 0.20 -> 0.14. R4 fatigue cut-off 0.46 -> about
+  0.43 (ratio 1.25/1.35). Seed study sums (mu 0.15: toe at most 0.017; mu 0: toe up to 11, root up to 2.2) fall by
+  roughly 20-35 % but need a rerun for exact values, since the stored outputs keep no peak lists.

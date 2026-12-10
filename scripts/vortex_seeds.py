@@ -6,10 +6,11 @@ python scripts/vortex_seeds.py cases/C1.toml SEED [--out F]
 
 Guide stiffness: tangential 10.2 kN/mm per lug (M3 MNA pad and 20 mm lug, elastic part), radial 23.6 kN/mm.
 Fatigue per contact event (one cycle of the peak, half the pair force per lug), EN 1993-1-9 (7.1) curve,
-gamma_Mf 1.35, two details (categories assumed, table 8.5, load-carrying fillet welds at the lug root,
-a = 0.7 x 10 mm pad = 7 mm):
-- weld root, throat stress M / ((t + a) a L), category 36*;
-- lug plate at the weld toe, 6 M / (L t^2), category 63 (taken low for a load-carrying fillet-welded joint).
+gamma_Mf 1.25 (D18), two details (EN 1993-1-9:2005 + AC:2009 table 8.5, load-carrying fillet welds at the lug
+root, a = 0.7 x 10 mm pad = 7 mm; checked 2026-12-10):
+- weld root, throat stress M / ((t + a) a L), detail 3, category 36* (taken as 36, without the * enhancement);
+- lug plate at the weld toe, 6 M / (L t^2), detail 1 gives 80 (l about 30 mm); 63 used (D18) so that ISO 5817
+  level C (C63 per EN 1090-2 7.6.2) on the drawing stays valid.
 Not calibrated beyond the single linear case of vortex_rand.
 """
 import argparse
@@ -28,7 +29,7 @@ from chimney.case import load  # noqa: E402
 
 K_TAN_PAD20 = 10200.0
 T, A, L, ARM = 20.0, 7.0, 255.0, 152.5
-DETAILS = {"weld root (36*)": (ARM / ((T + A) * A * L), 36.0), "lug toe (63)": (6 * ARM / (L * T ** 2), 63.0)}
+DETAILS = {"weld root (36*)": (ARM / ((T + A) * A * L), 36.0), "lug toe (63)": (6 * ARM / (L * T ** 2), 63.0)}  # 63: D18
 
 
 def damage(case, rows, rec, years=50.0):

@@ -21,7 +21,7 @@ Model (Claude, 2026-12-09; sensitivity, calibrated on one linear case only):
   model behind E.14), sigma_top a running value (5 s), active while fs is within 15 % of the response frequency.
 - Fatigue: every contact event is one cycle of its peak force; Rayleigh mean-speed distribution (E.10 note 2,
   v0 = 0.2 vm(top)), 50 years; lug root nominal bending with half the pair force per lug, category 36,
-  gamma_Mf 1.35 (tangential layouts only).
+  gamma_Mf 1.25 (D18) (tangential layouts only).
 """
 import argparse
 import json

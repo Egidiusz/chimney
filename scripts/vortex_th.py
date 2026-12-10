@@ -18,7 +18,8 @@ Model (Claude, 2026-12-09; not calibrated, no reference):
   within +-15 % of the dominant response frequency (eps0 0.15, E.1.5.3 (7)).
 - Fatigue: Rayleigh distribution of the mean speed with v0 = 0.2 vm(top) (E.10, note 2), 50 years; lug root
   nominal bending stress range with half the pair force per lug; EN 1993-1-9 S-N curve for a detail category
-  taken as 36 (load-carrying fillet weld), gamma_Mf 1.35; Miner sum.
+  taken as 36 (load-carrying fillet weld), gamma_Mf 1.25 (NBN EN 1993-1-9 ANB table 3.1 ANB, highest value, D18);
+  Miner sum.
 """
 import argparse
 import dataclasses
@@ -56,7 +57,10 @@ def ka_max(re):
     return 1.0
 
 
-def sn_damage(ranges, cycles, cat=36.0, gamma_mf=1.35):
+GAMMA_MF = 1.25  # D18: NBN EN 1993-1-9 ANB table 3.1 ANB, safe life, not damage-tolerant, poor access
+
+
+def sn_damage(ranges, cycles, cat=36.0, gamma_mf=GAMMA_MF):
     """Miner sum on the EN 1993-1-9 (7.1) curve: m 3 to 5e6, m 5 to 1e8, cut-off."""
     d = 0.0
     sc = cat / gamma_mf

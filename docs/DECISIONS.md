@@ -205,9 +205,19 @@ pad with a 20 mm lug gives 1.3 at 5 mm play (pad with the 15 mm lug 0.87). Vorte
 with two guides and 5 mm play the cross-wind restraint is friction on the faces loaded by the along-wind
 lean. Friction 0.3 or 0.15: quiet (fatigue at most 0.02); friction 0: impacts up to 48 kN and fatigue up
 to 11. Four guides per level with small tangential play was considered and set aside. Lug 21 thickness 20 mm
-(Jan, 2026-12-09). Fatigue categories at the lug root checked 2026-12-10 (LOG): root 36* (table 8.5
-detail 3), toe 80 (table 8.5 detail 1, l about 30 mm); 63 at the toe kept until Jan decides on the weld quality.
+(Jan, 2026-12-09). Fatigue categories and gamma_Mf at the lug root: D18.
 Open: sizes on the drawing.
+
+### D18. Fatigue partial factor and lug root categories (decided 2026-12-10, Jan)
+
+**Decision:** the most conservative choices (Jan): gamma_Mf = 1.25, the highest value of table 3.1 ANB of
+NBN EN 1993-1-9 ANB:2010 (safe life, not damage-tolerant, poor access), for every fatigue check of C1; at the
+guide lug root, category 36* for the weld root (table 8.5 detail 3, used as 36) and 63 for the lug toe,
+although table 8.5 detail 1 gives 80 (l about 30 mm), so that ISO 5817 level C on the drawing stays valid
+(EN 1090-2 7.6.2: up to 63 with C63, above 63 B90).
+
+Basis: LOG 2026-12-10. EN 1993-3-2 9.5 refers gamma_Mf to EN 1993-1-9 table 3.1; 9.3(2) (one category lower
+with a corrosion allowance) does not apply to C1 (D8).
 
 ## Working assumptions in R4 (Claude, 2026-12-09; open to change by Jan)
 
@@ -218,8 +228,7 @@ Open: sizes on the drawing.
   memory of EN 1991-1-4/A1 and must be checked.
 - Ground level at the bottom of the pipe (z_ground = 0) for qp; cdir = 1 for every direction.
 - gamma_M0 = 1.0, gamma_M1 = 1.1, gamma_M2 = 1.25, gamma_Mf = 1.35 (recommended values; NBN EN 1993-3-2 ANB
-  not in hand). gamma_Mf: EN 1993-3-2 9.5 refers to EN 1993-1-9 table 3.1, which the NBN EN 1993-1-9 ANB
-  replaces by table 3.1 ANB (1.00-1.25, safe life); column to choose with Jan (2026-12-10, LOG).
+  not in hand). gamma_Mf superseded by D18 (1.25).
 - Meridional buckling by EN 1993-1-6:2007 with Cx = 0.6 (long cylinder, Cxb = 1); the 2025 comparison is not
   possible yet because shell-buckling covers medium-length cylinders only.
 - DN700 PN10 bolt circle 840 mm, 24 x M27 (EN 1092-1, from memory).
