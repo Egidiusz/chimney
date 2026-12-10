@@ -58,8 +58,8 @@ Vortex inside the play: settled by friction on the lean faces (see LOG, time-his
 gamma_Mf 1.25, root 36, toe 63 with level C; scripts updated. Seed study rerun at mu 0.15 (Jan; mu 0 dropped):
 seeds 1-5 give lug toe Miner 0 to 1.42 (seed 2, burst at 18 m/s), root at most 0.32; the earlier quiet result at
 mu 0.15 is not reproduced (LOG). R4 fatigue cut-off 0.424 with 1.25. D19 (Jan): toe category 80 with lug welds to
-ISO 5817 B90; seeds 1-20 at mu 0.15: toe Miner at most 0.68, root 0.32 (LOG). Open: impact peaks up to 33 kN pair
-(8 of 20 seeds) against the lug/pad static check; B90 to go on the drawing.
+ISO 5817 B90; seeds 1-20 at mu 0.15: toe Miner at most 0.68, root 0.32 (LOG). Impact peaks up to 33 kN pair (16.5 kN per
+lug) checked statically against R5b: 0.87 (0.94 on the MNA lower bound), passes (LOG). Open: B90 to go on the drawing.
 
 R5 and R6 (M2 shell model of the bottom part, z 0-4.5 m, src/chimney/bottom.py): linear static for
 1.1G + 1.4(W + friction) at four wind directions, MNA of W090 (fy 169), LBA of W000. Membrane von Mises at

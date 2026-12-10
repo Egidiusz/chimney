@@ -385,3 +385,14 @@ lug stress crosses the welds into the pad (load-carrying Tee joint).
 - Lug toe (80): mean 0.073, median 0, largest 0.68 (seed 2), none above 1. Weld root: mean 0.031, largest 0.32.
 - 8 of 20 seeds have bursts at 13-20 m/s with pair peaks up to 33 kN (16.5 kN per lug), so the layout is not
   quiet at mu 0.15; the impact peaks are still to be set against the lug and pad static check (R5b).
+
+## 2026-12-10 C1 static check of the guide impact peaks on lug 21 and the pad (Jan; no new run)
+
+- Largest impact in seeds 1-20 at mu 0.15: pair peak 33.0 kN (seed 17, 20 m/s; seeds 2, 14, 16 at 29.6-31.9 kN),
+  half per lug: 16.5 kN characteristic. Design value with gamma_Q 1.4: 23.1 kN (1.5 would give 24.8 kN).
+- Resistance: R5b MNA, pad 10 x 300 x 400 with 20 mm lug, tangential, fy 169 MPa: load factor about 1.3 on
+  20.4 kN = 26.5 kN (converged with 2.6 mm at 1.2, runaway by 1.4; gamma_M0 1.0, R4 assumption). The MNA carried
+  0.3 F friction along the axis, more than the 0.15 here.
+- Utilisation 23.1 / 26.5 = 0.87 (0.94 on the lower bound 1.2 x 20.4 = 24.5 kN; 0.93 with gamma_Q 1.5). Passes.
+- Simplifications: the impact peak is treated as a static force (the time-history already gives the contact
+  force, so no extra dynamic factor); the MNA factor is known only between 1.2 and 1.4.
