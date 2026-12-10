@@ -17,12 +17,15 @@ NAME = S.get("mna_case", "W090")
 
 mesh = CA.Mesh()
 mesh.readAsterFile(os.path.join(HERE, S["mail"]))
-SHELL = ["PIPE", "SUPB_W1", "SUPB_W2", "DOOR", "INLET"]
+SHELL = ["PIPE", "SUPB_W1", "SUPB_W2", "DOOR", "INLET"] + (["PAD", "PAD_EDGE"] if S.get("t_pad") else [])
+PADDED = ["SUPB_W1", "SUPB_W2", "PAD"] if S.get("t_pad") else []
+THIN = [g for g in SHELL if g not in PADDED]
 model = AFFE_MODELE(MAILLAGE=mesh, AFFE=(
     _F(GROUP_MA=SHELL + ["GUSSET", "PLATE"], PHENOMENE="MECANIQUE", MODELISATION="DKT"),
     _F(GROUP_MA="MASTER", PHENOMENE="MECANIQUE", MODELISATION="DIS_TR")))
 cara = AFFE_CARA_ELEM(MODELE=model,
-                      COQUE=(_F(GROUP_MA=SHELL, EPAIS=S["t_pipe"], VECTEUR=(0, 0, 1), COQUE_NCOU=5),
+                      COQUE=(_F(GROUP_MA=THIN, EPAIS=S["t_pipe"], VECTEUR=(0, 0, 1), COQUE_NCOU=5),
+                             *([_F(GROUP_MA=PADDED, EPAIS=S["t_pad"], VECTEUR=(0, 0, 1), COQUE_NCOU=5)] if PADDED else []),
                              _F(GROUP_MA="GUSSET", EPAIS=S["t_gusset"], VECTEUR=(0, 0, 1), COQUE_NCOU=5),
                              _F(GROUP_MA="PLATE", EPAIS=S["t_plate"], VECTEUR=(1, 0, 0), COQUE_NCOU=5)),
                       DISCRET=(_F(GROUP_MA="MASTER", CARA="K_TR_D_N", VALE=(0, 0, 0, 0, 0, 0)),))

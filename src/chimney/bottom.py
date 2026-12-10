@@ -3,14 +3,16 @@ of the case file.
 
 The pipe from its bottom (z = 0) to z_top, mid-surface radius, DKT shells; door and inlet as openings (frame and
 duct not modelled: conservative for the shell); the two brackets of the fixed support B-B (base plate pos 18 and
-two gussets pos 19 each, pad pos 20 left out: conservative) with the bolt nodes of the base plates held. The top
+two gussets pos 19 each, pad pos 20 under them as a thicker shell sqrt(t_pipe^2 + t_pad^2) over its envelope:
+pipe and pad bend separately, the lower bound of their bending resistance, as in M3) with the bolt nodes of the base plates held. The top
 ring is tied rigidly (LIAISON_SOLIDE) to a master node on the axis that carries the section forces of M0 at z_top;
 self-weight (pipe with insulation and cladding as an equivalent density, bottom plate and door as nodal loads) is
 applied in the model; the wind on the modelled length (about 1.5 kN) is left out. theta in degrees from the inlet side (global x, the X1
 plane of drawing 700-001). Units N, mm, t, MPa.
 
 Named groups, shared with Ansys: PIPE (shell elsewhere), SUPB_W1 and SUPB_W2 (shell elements along the gusset roots
-of the brackets at theta 0 and 180), GUSSET, PLATE, DOOR and INLET (shell elements along the opening edges),
+of the brackets at theta 0 and 180, inside the pad), PAD (rest of the pad), PAD_EDGE (pipe elements along the pad
+edge), GUSSET, PLATE, DOOR and INLET (shell elements along the opening edges),
 TOP_RING, MASTER, BOLTS, BOTTOM_RING.
 
 Not calibrated: no reference result; geometry of the openings measured from the drawing (CASES.md).
@@ -45,6 +47,10 @@ def _lines(a, b, h, special):
     return np.array(out)
 
 
+def ang0(a):
+    return ((a + 180) % 360) - 180
+
+
 def mesh(case: Case) -> tuple[Mesh, dict]:
     B = case.raw["bottom"]
     seg = case.segments[0]
@@ -62,9 +68,17 @@ def mesh(case: Case) -> tuple[Mesh, dict]:
     dw = math.degrees(door["width"] / 2 / R)
     spec_t += [((door["theta"] + d + 180) % 360) - 180 for d in (-dw, dw)]
     spec_t += [-90.0, 90.0]
+    pad = br.get("pad")
+    if pad:
+        dpt = math.degrees(math.asin(pad["chord"] / 2 / R))
+        for tb in br["thetas"]:
+            spec_t += [ang0(tb + d) for d in (-dpt, dpt)]
     s = _lines(-math.pi * R, math.pi * R, h, [math.radians(t) * R for t in spec_t])
     th = s[:-1] / R if abs(s[-1] - math.pi * R) < 1e-6 and abs(s[0] + math.pi * R) < 1e-6 else s / R
-    zs = _lines(0.0, B["z_top"], h, [zp, zp + hg, door["z0"], door["z1"], inlet["z0"]])
+    zsp = [zp, zp + hg, door["z0"], door["z1"], inlet["z0"]]
+    if pad:
+        zsp += [pad["z0"], pad["z0"] + pad["length"]]
+    zs = _lines(0.0, B["z_top"], h, zsp)
     nt, nz = len(th), len(zs)
     m = Mesh()
     node = np.empty((nt, nz), dtype=int)
@@ -100,7 +114,16 @@ def mesh(case: Case) -> tuple[Mesh, dict]:
             if in_door(tc, zc) or in_inlet(tc, zc):
                 continue
             cells[(i, j)] = m.add_cell("QUAD4", (node[i, j], node[ii, j], node[ii, j + 1], node[i, j + 1]))
-    groups = {g: [] for g in ("PIPE", "SUPB_W1", "SUPB_W2", "DOOR", "INLET")}
+    def in_pad(t, z):
+        return bool(pad) and pad["z0"] < z < pad["z0"] + pad["length"] and any(
+            abs(ang(math.degrees(t) - tb)) < dpt for tb in br["thetas"])
+
+    def centre(i, j):
+        ii = (i + 1) % nt
+        return th[i] + (((th[ii] - th[i]) % (2 * math.pi)) / 2), (zs[j] + zs[j + 1]) / 2
+
+    names = ("PIPE", "SUPB_W1", "SUPB_W2", "DOOR", "INLET") + (("PAD", "PAD_EDGE") if pad else ())
+    groups = {g: [] for g in names}
     for (i, j), c in cells.items():
         g = "PIPE"
         for k in range(len(br["thetas"])):
@@ -115,6 +138,12 @@ def mesh(case: Case) -> tuple[Mesh, dict]:
                 tm = th[missing[0][0]]
                 zm = zs[missing[0][1]]
                 g = "DOOR" if abs(ang(math.degrees(tm) - door["theta"])) < 90 and zm < door["z1"] + h else "INLET"
+        if pad and g == "PIPE":
+            if in_pad(*centre(i, j)):
+                g = "PAD"
+            elif any(in_pad(*centre((i + di) % nt, j + dj)) for di in (-1, 0, 1) for dj in (-1, 0, 1)
+                     if 0 <= j + dj < nz - 1):
+                g = "PAD_EDGE"
         groups[g].append(("QUAD4", c))
     # brackets
     groups["GUSSET"], groups["PLATE"] = [], []
@@ -236,7 +265,8 @@ def settings(case: Case, info: dict) -> dict:
             "t_plate": B["bracket"]["t_plate"], "t_gusset": B["bracket"]["t_gusset"], "rho": rho,
             "rho_steel": case.material.density * 1e-12, "plate_mass": B["plate_mass"], "door_mass": B["door"]["mass"],
             "fy": case.material.fy, "top": top_forces(case, info["z_top"]), "wind_rings": w, "zs": info["zs"],
-            "groups": B["result_groups"]}
+            "groups": B["result_groups"],
+            "t_pad": math.hypot(seg.t, B["bracket"]["pad"]["t"]) if B["bracket"].get("pad") else None}
 
 
 def solve(case: Case, folder: str | Path) -> dict:
