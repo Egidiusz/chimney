@@ -230,8 +230,8 @@ The seed study at mu 0.15 is extended to seeds 1-20 (LOG 2026-12-10).
 
 **Decision:** the M2 shell model (R5, R6) keeps three geometry assumptions, agreed by Jan: door opening
 400 x 600 mm (taken from the 520 x 720 cover), inlet outline measured from drawing 37348-700-001, duct and
-door frame not modelled. Still open: pad pos 20 under the B-B brackets is left out (BOM 152 x 130 against
-about 280 mm in the plan view).
+door frame not modelled. Pad pos 20 under the B-B brackets: envelope 322 mm high by 276 mm chord, at
+least the pipe thickness, 8 mm (Jan, 2026-12-10; the BOM 152 x 130 is superseded).
 
 ## Working assumptions in R4 (Claude, 2026-12-09; open to change by Jan)
 

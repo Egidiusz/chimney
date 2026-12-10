@@ -401,3 +401,13 @@ lug stress crosses the welds into the pad (load-carrying Tee joint).
 
 - Jan agreed the M2 door opening 400 x 600, the measured inlet outline and the unmodelled duct and door
   frame. Recorded as D20; pad pos 20 still open.
+
+## 2026-12-10 C1 R5 and R6 rerun with pad pos 20 (src/chimney/bottom.py)
+
+- Pad pos 20 per Jan: envelope 322 x 276 (chord), 8 mm; modelled as shell sqrt(8^2 + 8^2) = 11.3 mm over the
+  envelope (groups PAD, SUPB_W1/2 inside it, PAD_EDGE around it); vertical position assumed z 2452-2774.
+- Linear static, four directions: pipe outside the pad 74 MPa surface, 35 membrane (PAD_EDGE); pad at the
+  gusset roots 181-200 surface, 61-82 membrane; door and inlet 23-25; gusset and plate corners 357-443
+  surface (singular). Bolt Z reactions -2.4 to +21.3 kN.
+- MNA W090: converged to load factor 2.2 and beyond (stopped there for time); LS1 passes.
+- LBA W000: 18.1, 39.6, 39.8, ... (13.4 without the pad).

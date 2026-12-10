@@ -62,13 +62,13 @@ ISO 5817 B90; seeds 1-20 at mu 0.15: toe Miner at most 0.68, root 0.32 (LOG). Im
 lug) checked statically against R5b: 0.87 (0.94 on the MNA lower bound), passes (LOG). Open: B90 to go on the drawing.
 
 R5 and R6 (M2 shell model of the bottom part, z 0-4.5 m, src/chimney/bottom.py): linear static for
-1.1G + 1.4(W + friction) at four wind directions, MNA of W090 (fy 169), LBA of W000. Membrane von Mises at
-most 116 MPa (pipe at the gusset roots), door and inlet edges about 22 MPa surface. Surface peaks of
-330-470 MPa sit at the gusset and plate corners (singular). MNA converged beyond load factor 2.6 (needs
-1.0), so LS1 passes. LBA lowest critical factor 13.4. Geometry per D20 (door opening
-400 x 600, inlet outline measured, duct and door frame not modelled, agreed by Jan); still open: pad
-pos 20 left out (BOM 152 x 130 against about 280 in plan). Bolts held at single nodes;
-largest bolt tension about 4.3 kN (outer bolts), inner bolts bear about 23 kN.
+1.1G + 1.4(W + friction) at four wind directions, MNA of W090 (fy 169), LBA of W000. Geometry per D20, with
+pad pos 20 (envelope 322 x 276, 8 mm = t_pipe, Jan 2026-12-10; vertical position assumed 36 mm below the
+plate) as a thicker shell sqrt(8^2 + 8^2). With the pad: pipe outside the pad at most 74 MPa surface
+(35 membrane) at the pad edge; pad at the gusset roots about 200 MPa surface, 80 membrane; door and inlet
+edges about 24 MPa; surface peaks 360-440 MPa only at the gusset and plate corners (singular). MNA
+converged beyond load factor 2.2 (needs 1.0; stopped there), LS1 passes. LBA lowest factor 18.1 (13.4
+without pad). Bolts held at single nodes: tension at most 2.4 kN (outer), inner bolts bear about 21 kN.
 
-Next steps: Jan to confirm leaving out pad pos 20 (D20); then the
-bolt and weld checks at B-B (EN 1993-1-8) from the M2 reactions, R3 spring variant, the tower.
+Next steps: the bolt and weld checks at B-B (EN 1993-1-8) from the M2 reactions, fatigue screening of the
+door, inlet and B-B details, R3 spring variant, the tower.
