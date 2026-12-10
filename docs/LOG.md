@@ -331,3 +331,23 @@ lug stress crosses the welds into the pad (load-carrying Tee joint).
 - Scaled, not rerun: 13 m/s burst case lug toe 1.40 -> 1.11, root 0.20 -> 0.14. R4 fatigue cut-off 0.46 -> about
   0.43 (ratio 1.25/1.35). Seed study sums (mu 0.15: toe at most 0.017; mu 0: toe up to 11, root up to 2.2) fall by
   roughly 20-35 % but need a rerun for exact values, since the stored outputs keep no peak lists.
+
+## 2026-12-10 C1 seed study rerun with D18 (gamma_Mf 1.25, root 36, toe 63), mu 0.15 (Jan)
+
+- Fresh container: R4 rerun first (runs/C1-R4.json; fatigue cut-off now 0.424 with gamma_Mf 1.25, other checks
+  unchanged), calibration --corr-e5 from alpha 1.11: sigma_top 29.06 mm (target 29.88), alpha kept 1.11.
+- vortex_seeds.py seeds 1-5, mu 0.15, 300 s per speed, 5-20 m/s:
+
+  | seed | max at guides (mm) | contacts (v m/s, peak pair kN, events/s) | Miner root (36) | Miner toe (63) |
+  |---|---|---|---|---|
+  | 1 | 3.21 | 5: 0.2; 13: 14.5, 0.3; 18: 6.5 | 0.116 | 0.669 |
+  | 2 | 4.06 | 5: 4.5, 0.28; 18: 31.9, 8.3 | 0.315 | 1.42 |
+  | 3 | 2.82 | 5: 6.6, 0.09 | 0 | 0.129 |
+  | 4 | 2.04 | none | 0 | 0 |
+  | 5 | 2.76 | 5: 5.3, 0.14 | 0 | 0.031 |
+
+- Check run, mu 0.3, seeds 1-5: no contact, max at guides 1.94-2.46 mm (2026-12-09: 2.16-2.42). Not digit for
+  digit the same as the 2026-12-09 runs, so the seeds of those runs were probably other numbers (not recorded).
+- The 2026-12-09 mu 0.15 set (toe at most 0.017, taps at 5 m/s only) is not reproduced: with these seeds two of
+  five show bursts at 13 and 18 m/s, and the lug toe reaches 1.42 (> 1) at category 63, gamma_Mf 1.25. The
+  outcome at mu 0.15 depends on the seed; five seeds do not settle it. The weld root stays below 0.32.

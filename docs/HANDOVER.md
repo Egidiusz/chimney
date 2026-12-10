@@ -55,9 +55,10 @@ Vortex inside the play: settled by friction on the lean faces (see LOG, time-his
 (Jan). To confirm with Jan: fatigue detail categories at the lug root. Categories checked 2026-12-10 against EN 1993-1-9
 + AC:2009 and the NBN ANB (LOG): root 36* confirmed (table 8.5 detail 3); lug toe table 8.5 detail 1, l about
 30 mm, category 80 (63 was low). ANB table 3.1 ANB gives gamma_Mf 1.00-1.25, not 1.35. D18 (Jan, most conservative):
-gamma_Mf 1.25, root 36, toe 63 with level C; scripts updated. Lug Miner sums at 1.25 are scaled, not rerun;
-rerunning the seed study (vortex_seeds.py, mu 0.15 and 0) is proposed to Jan. R4 cut-off check now uses 1.25 too
-(0.46 becomes about 0.43, not rerun).
+gamma_Mf 1.25, root 36, toe 63 with level C; scripts updated. Seed study rerun at mu 0.15 (Jan; mu 0 dropped):
+seeds 1-5 give lug toe Miner 0 to 1.42 (seed 2, burst at 18 m/s), root at most 0.32; the earlier quiet result at
+mu 0.15 is not reproduced (LOG). R4 fatigue cut-off 0.424 with 1.25. To decide with Jan: more seeds, toe
+category 80 with level B90, or a stiffer/zero-play guide.
 
 R5 and R6 (M2 shell model of the bottom part, z 0-4.5 m, src/chimney/bottom.py): linear static for
 1.1G + 1.4(W + friction) at four wind directions, MNA of W090 (fy 169), LBA of W000. Membrane von Mises at
