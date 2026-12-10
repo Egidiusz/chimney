@@ -219,6 +219,13 @@ although table 8.5 detail 1 gives 80 (l about 30 mm), so that ISO 5817 level C o
 Basis: LOG 2026-12-10. EN 1993-3-2 9.5 refers gamma_Mf to EN 1993-1-9 table 3.1; 9.3(2) (one category lower
 with a corrosion allowance) does not apply to C1 (D8).
 
+### D19. Lug toe category 80 with weld quality B90 (decided 2026-12-10, Jan)
+
+**Decision:** replaces the toe part of D18. The lug 21 toe is checked on category 80 (EN 1993-1-9 table 8.5
+detail 1, l about 30 mm), and the lug-to-pad fillet welds are specified to ISO 5817 level B90 on the drawing
+(EN 1090-2 7.6.2, categories above 63 up to 90). gamma_Mf 1.25 and the weld root on 36 (36*) stay as in D18.
+The seed study at mu 0.15 is extended to seeds 1-20 (LOG 2026-12-10).
+
 ## Working assumptions in R4 (Claude, 2026-12-09; open to change by Jan)
 
 - cs cd = 1.0, although Annex B gives 0.97 for C1: the pipe does not have the shape of figure 6.1 and the

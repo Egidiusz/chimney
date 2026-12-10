@@ -351,3 +351,37 @@ lug stress crosses the welds into the pad (load-carrying Tee joint).
 - The 2026-12-09 mu 0.15 set (toe at most 0.017, taps at 5 m/s only) is not reproduced: with these seeds two of
   five show bursts at 13 and 18 m/s, and the lug toe reaches 1.42 (> 1) at category 63, gamma_Mf 1.25. The
   outcome at mu 0.15 depends on the seed; five seeds do not settle it. The weld root stays below 0.32.
+
+## 2026-12-10 D19 recorded; seed study mu 0.15, seeds 1-20, toe category 80 (Jan)
+
+- vortex_seeds.py: lug toe on category 80 (D19); the --out file now keeps the contact peaks (runs/, not in git).
+- Command: `python scripts/vortex_seeds.py cases/C1.toml SEED --mu 0.15 --out runs/seeds-mu015-sSEED.json`,
+  SEED 1 to 20 (rng seed 100 x SEED); 300 s per speed, 5-20 m/s; gamma_Mf 1.25. Seeds 1-5 repeat the previous
+  entry exactly (same contacts and amplitudes).
+
+  | seed | max at guides (mm) | contacts (v m/s: peak pair kN, events/s if >= 0.01) | Miner root (36) | Miner toe (80) |
+  |---|---|---|---|---|
+  | 1 | 3.21 | 5: 0.2; 13: 14.5, 0.3; 18: 6.5 | 0.116 | 0.298 |
+  | 2 | 4.06 | 5: 4.5, 0.28; 18: 31.9, 8.28 | 0.315 | 0.683 |
+  | 3 | 2.82 | 5: 6.6, 0.09 | 0 | 0.0389 |
+  | 4 | 2.04 | none | 0 | 0 |
+  | 5 | 2.76 | 5: 5.3, 0.14 | 0 | 0 |
+  | 6 | 2.46 | none | 0 | 0 |
+  | 7 | 2.22 | none | 0 | 0 |
+  | 8 | 2.61 | 6: 2.2, 0.02 | 0 | 0 |
+  | 9 | 2.31 | none | 0 | 0 |
+  | 10 | 2.32 | none | 0 | 0 |
+  | 11 | 3.05 | 5: 0.1; 13: 11.2, 0.29; 18: 0.0, 0.02 | 0.0245 | 0.0941 |
+  | 12 | 2.45 | none | 0 | 0 |
+  | 13 | 2.34 | none | 0 | 0 |
+  | 14 | 4.05 | 18: 31.6, 1.9 | 0.0668 | 0.145 |
+  | 15 | 2.17 | none | 0 | 0 |
+  | 16 | 3.95 | 18: 29.6, 2.28 | 0.0838 | 0.182 |
+  | 17 | 4.12 | 5: 4.0, 0.05; 20: 33.0, 1.0 | 0.00799 | 0.0171 |
+  | 18 | 1.91 | none | 0 | 0 |
+  | 19 | 2.30 | none | 0 | 0 |
+  | 20 | 3.12 | 18: 12.7, 0.05 | 0.00023 | 0.000639 |
+
+- Lug toe (80): mean 0.073, median 0, largest 0.68 (seed 2), none above 1. Weld root: mean 0.031, largest 0.32.
+- 8 of 20 seeds have bursts at 13-20 m/s with pair peaks up to 33 kN (16.5 kN per lug), so the layout is not
+  quiet at mu 0.15; the impact peaks are still to be set against the lug and pad static check (R5b).

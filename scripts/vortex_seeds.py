@@ -9,8 +9,9 @@ Fatigue per contact event (one cycle of the peak, half the pair force per lug), 
 gamma_Mf 1.25 (D18), two details (EN 1993-1-9:2005 + AC:2009 table 8.5, load-carrying fillet welds at the lug
 root, a = 0.7 x 10 mm pad = 7 mm; checked 2026-12-10):
 - weld root, throat stress M / ((t + a) a L), detail 3, category 36* (taken as 36, without the * enhancement);
-- lug plate at the weld toe, 6 M / (L t^2), detail 1 gives 80 (l about 30 mm); 63 used (D18) so that ISO 5817
-  level C (C63 per EN 1090-2 7.6.2) on the drawing stays valid.
+- lug plate at the weld toe, 6 M / (L t^2), detail 1, category 80 (l about 30 mm); D19: the lug-to-pad welds are
+  specified to ISO 5817 level B90 (EN 1090-2 7.6.2).
+The --out file keeps the contact peaks per speed, so the damage can be recomputed without a rerun.
 Not calibrated beyond the single linear case of vortex_rand.
 """
 import argparse
@@ -29,7 +30,7 @@ from chimney.case import load  # noqa: E402
 
 K_TAN_PAD20 = 10200.0
 T, A, L, ARM = 20.0, 7.0, 255.0, 152.5
-DETAILS = {"weld root (36*)": (ARM / ((T + A) * A * L), 36.0), "lug toe (63)": (6 * ARM / (L * T ** 2), 63.0)}  # 63: D18
+DETAILS = {"weld root (36*)": (ARM / ((T + A) * A * L), 36.0), "lug toe (80)": (6 * ARM / (L * T ** 2), 80.0)}  # D19
 
 
 def damage(case, rows, rec, years=50.0):
@@ -69,6 +70,5 @@ if __name__ == "__main__":
     print(f"mu {a.mu} seed {a.seed}: max at guides {ymax:.2f} mm; contacts (v, peak pair kN, events/s) {hits}; Miner " +
           ", ".join(f"{k} {v:.3g}" for k, v in dmg.items()))
     if a.out:
-        for r in rows:
-            r.pop("peaks")
-        json.dump({"seed": a.seed, "rows": rows, "damage": dmg, "hits": hits}, open(a.out, "w"), indent=1)
+        json.dump({"seed": a.seed, "rows": rows, "damage": dmg, "hits": hits}, open(a.out, "w"), indent=1,
+                  default=lambda o: o.tolist() if hasattr(o, "tolist") else float(o))

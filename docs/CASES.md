@@ -48,7 +48,7 @@ plate (1.4307).
   not dimensioned. One guide per level is on a tower cross beam, the other on the frame edge beam
   (038-001 section C-C); the tower side beyond the M12x60 bolts is part of the tower check (D13).
   Design changes (D16, D17): total play at most 5 mm, no PTFE on the faces, pad 10 x 300 x 400 under
-  lug 21, lug 21 20 mm thick (Jan).
+  lug 21, lug 21 20 mm thick (Jan); lug-to-pad welds ISO 5817 B90 (D19).
 - Levels, z from the bottom of the pipe (from 700-001 and 038-001 dimensions, checked against the
   drawing scale to about 0.1 m; Jan: "guide levels as on the drawing", 2026-12-09):
 
