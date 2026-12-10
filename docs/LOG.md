@@ -396,3 +396,8 @@ lug stress crosses the welds into the pad (load-carrying Tee joint).
 - Utilisation 23.1 / 26.5 = 0.87 (0.94 on the lower bound 1.2 x 20.4 = 24.5 kN; 0.93 with gamma_Q 1.5). Passes.
 - Simplifications: the impact peak is treated as a static force (the time-history already gives the contact
   force, so no extra dynamic factor); the MNA factor is known only between 1.2 and 1.4.
+
+## 2026-12-10 D20 recorded
+
+- Jan agreed the M2 door opening 400 x 600, the measured inlet outline and the unmodelled duct and door
+  frame. Recorded as D20; pad pos 20 still open.

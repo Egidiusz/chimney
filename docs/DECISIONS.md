@@ -226,6 +226,13 @@ detail 1, l about 30 mm), and the lug-to-pad fillet welds are specified to ISO 5
 (EN 1090-2 7.6.2, categories above 63 up to 90). gamma_Mf 1.25 and the weld root on 36 (36*) stay as in D18.
 The seed study at mu 0.15 is extended to seeds 1-20 (LOG 2026-12-10).
 
+### D20. M2 geometry of the bottom part (decided 2026-12-10, Jan)
+
+**Decision:** the M2 shell model (R5, R6) keeps three geometry assumptions, agreed by Jan: door opening
+400 x 600 mm (taken from the 520 x 720 cover), inlet outline measured from drawing 37348-700-001, duct and
+door frame not modelled. Still open: pad pos 20 under the B-B brackets is left out (BOM 152 x 130 against
+about 280 mm in the plan view).
+
 ## Working assumptions in R4 (Claude, 2026-12-09; open to change by Jan)
 
 - cs cd = 1.0, although Annex B gives 0.97 for C1: the pipe does not have the shape of figure 6.1 and the
