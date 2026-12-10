@@ -63,8 +63,8 @@ lug) checked statically against R5b: 0.87 (0.94 on the MNA lower bound), passes 
 
 R5 and R6 (M2 shell model of the bottom part, z 0-4.5 m, src/chimney/bottom.py): linear static for
 1.1G + 1.4(W + friction) at four wind directions, MNA of W090 (fy 169), LBA of W000. Geometry per D20, with
-pad pos 20 (envelope 322 x 276, 8 mm = t_pipe, Jan 2026-12-10; vertical position assumed 36 mm below the
-plate) as a thicker shell sqrt(8^2 + 8^2). With the pad: pipe outside the pad at most 74 MPa surface
+pad pos 20 (envelope 322 x 276, 8 mm = t_pipe, from 36 mm below the plate to 36 mm above the gusset tops, all Jan 2026-12-10;
+) as a thicker shell sqrt(8^2 + 8^2). With the pad: pipe outside the pad at most 74 MPa surface
 (35 membrane) at the pad edge; pad at the gusset roots about 200 MPa surface, 80 membrane; door and inlet
 edges about 24 MPa; surface peaks 360-440 MPa only at the gusset and plate corners (singular). MNA
 converged beyond load factor 2.2 (needs 1.0; stopped there), LS1 passes. LBA lowest factor 18.1 (13.4

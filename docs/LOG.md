@@ -411,3 +411,7 @@ lug stress crosses the welds into the pad (load-carrying Tee joint).
   surface (singular). Bolt Z reactions -2.4 to +21.3 kN.
 - MNA W090: converged to load factor 2.2 and beyond (stopped there for time); LS1 passes.
 - LBA W000: 18.1, 39.6, 39.8, ... (13.4 without the pad).
+
+## 2026-12-10 Pad pos 20 position confirmed
+
+- Jan confirmed the pad from 36 mm below the base plate to 36 mm above the gusset tops (D20).
