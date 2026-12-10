@@ -297,3 +297,28 @@ Newest first. One entry per session or run: date, what was done, what it gave, w
 - EN 1090-2:2018 7.6.2: for detail categories up to 63 the weld acceptance may be set as ISO 5817 level C63
   (Annex C); above 63, level B90. The drawn level C fits the assumed categories only with the Annex C
   additions, and a higher category at the lug toe would need level B on the drawing.
+
+## 2026-12-10 Lug fatigue categories checked against EN 1993-1-9:2005 + AC:2009 and NBN ANB:2010 (no run)
+
+Source: Jan's reference folder (EN 1993-1-9:2005 scan, AC:2009, NBN EN 1993-1-9 ANB:2010, EN 1993-3-2:2006).
+Lug 21: 20 mm plate, double fillet a = 7 mm to the 10 mm pad, bent by the tangential guide force, so the
+lug stress crosses the welds into the pad (load-carrying Tee joint).
+
+- Weld root: table 8.5 detail 3 (root failure, fillet-welded Tee joint; wording per AC:2009), category 36*
+  on the throat stress. The repository formula M / ((t + a) a L) is the throat stress of the weld couple.
+  Confirmed. The same detail also asks for the weld shear range on category 80: 1.3 MPa per event, below
+  the cut-off, no damage. The script uses 36 without the * enhancement (conservative).
+- Lug toe: table 8.5 detail 1 (toe failure, Tee joint with partial-penetration or fillet welds; requirement 3
+  sends the toe check of a fillet-welded joint there), category by the length l across the intermediate
+  plate and welds: l = 10 + 2 x 7 sqrt 2 = 30 mm (38 mm counting the shell under the pad), below 50 mm, so
+  category 80, not 63. Table 8.4 does not apply (it covers non-load-carrying attachments).
+- EN 1993-3-2 9.3(2): one category lower with a corrosion allowance; C1 has none (D8), so no change.
+  EN 1993-3-2 9.5 sends gamma_Mf to EN 1993-1-9 table 3.1.
+- NBN ANB 3(7): safe life method required; table 3.1 ANB replaces table 3.1, gamma_Mf 1.00 / 1.20
+  (accessible, damage-tolerant / not) and 1.10 / 1.25 (poor access). 1.35 (R4 working assumption) is not
+  among them. ANB 7.1(5): no extra detail categories.
+- Damage, 13 m/s burst case scaled from the logged ranges (lug toe 42.6 MPa, root 15 MPa, about 3.7e6 events
+  in 50 years), no rerun: lug toe 1.40 (63, 1.35) -> 0.65 (80, 1.35), 0.44 (80, 1.25), 0.36 (80, 1.20);
+  root 0.20 (1.35), 0.14 (1.25), 0.11 (1.20). The burst was not reproduced in the seed study.
+- EN 1090-2 7.6.2: with category 80 at the toe the weld acceptance becomes ISO 5817 B90 if the category is
+  claimed through 7.6.2; with level C (C63) on the drawing, category 63 at the toe stays the safe pairing.

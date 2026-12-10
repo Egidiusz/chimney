@@ -52,9 +52,11 @@ a JR grade in tension appears.
 K9'' guides: D16 (play at most 5 mm) and D17 (two guides per level, no PTFE, pad under lug 21). R5b done:
 without pad the shell at the lug root fails (0.52); pad 10 x 300 x 400 with a 20 mm lug passes (1.3).
 Vortex inside the play: settled by friction on the lean faces (see LOG, time-history entries). Lug 21 20 mm
-(Jan). To confirm with Jan: fatigue detail categories at the lug root. EN 1993-1-9 is not in Jan's reference
-folder (checked 2026-12-10): needed to verify 36*/63 against tables 8.4/8.5. With categories up to 63, EN 1090-2
-7.6.2 allows weld acceptance to ISO 5817 C63; above 63 it needs B90.
+(Jan). To confirm with Jan: fatigue detail categories at the lug root. Categories checked 2026-12-10 against EN 1993-1-9
++ AC:2009 and the NBN ANB (LOG): root 36* confirmed (table 8.5 detail 3); lug toe table 8.5 detail 1, l about
+30 mm, category 80 (63 was low). ANB table 3.1 ANB gives gamma_Mf 1.00-1.25, not 1.35. To decide with Jan: the
+gamma_Mf column (damage-tolerant, access), and whether to claim 80 at the toe (EN 1090-2 7.6.2 then asks B90 for
+the weld) or keep 63 with level C. Scripts still use 63 and 1.35.
 
 R5 and R6 (M2 shell model of the bottom part, z 0-4.5 m, src/chimney/bottom.py): linear static for
 1.1G + 1.4(W + friction) at four wind directions, MNA of W090 (fy 169), LBA of W000. Membrane von Mises at
