@@ -769,3 +769,22 @@ C7-S1 (`scripts/selfsupporting.py cases/C7.toml runs/C7-S1.json`, M0 with rigid 
 2026-12-11: C7-S1 with terrain III (Jan's question, temporary case copy): 1.25 vm(30 m) 31.0 m/s, Kv lower (Ka 0.38).
 Top 80 kg: y_max 59 mm; without rib credit buckling 1.63 (amplitude 0.97, Miner 0.95); with ribs 0.55. Top 55 kg:
 vcrit 31.3 m/s just above 1.25 vm, so E.1.2 (2) asks no vortex check (margin 1 %).
+
+## 2026-12-11 Vortex approaches 1 and 2 against 28 measured chimneys (validation, agreed by Jan)
+
+- Sources: Lupi, Niemann & Hoeffer, JWEIA 171 (2017), table 1 (27 chimneys: h, d, me, delta_s, Sc, f1, measured
+  ymax/d); Galemann & Ruscheweyh, JWEIA 41-44 (1992), table 1 (Aachen test stack, delta 0.012, Sc 2.1, y/d 0.14),
+  carried as row 18G beside Lupi's row 18 (delta 0.015, Sc 2.56). Lupi row 16 (Pirna): printed ymax 0.049 m
+  contradicts ymax/d 0.28; ymax/d used. All Scruton numbers recompute within 0.3 % (rho 1.25).
+- New `src/chimney/vortex.py` (approach_1, approach_2, pure functions, not calibrated), `tests/test_vortex.py`
+  (approach 2 reproduces the logged C2 1368 mm and C5 974 mm within 0.5 %), `scripts/validate_vortex.py`,
+  `validation/vortex_fullscale.csv`, output `validation/vortex_fullscale_results.md`.
+- Assumptions, same for all: cantilever (z/h)^2, K 0.13, gamma_c 2.24, St 0.18, constant d, approach 1 with full
+  clat,0, approach 2 with Iv 0 and 0.15 (site turbulence not published).
+- Predicted / measured, 23 measured chimneys (by-eye 11-14 and row 18 excluded), geometric mean (range):
+  approach 1 1.31 (0.18-6.88), 7 below 1; approach 2 Iv 0 3.55 (0.47-28.95), 1 below 1 (RWTH Aachen 2, Sc 8.6);
+  Iv 0.15 2.43 (0.37-24.64), 4 below 1. For Sc < 5 (15 chimneys) approach 2 gives 3.8 (Iv 0) and 3.3 (Iv 0.15).
+- Reading: approach 2 with the ANB changes over-predicts low-Scruton steel stacks about 3 to 4 times, the same
+  order as the C2 yardstick (method 2 / 3 still 3 to 5 times too high in terrain II). The ANB rib factor 3 does
+  not enter here. Approach 1 is close on average but unsafe for a third of the cases, in line with Lupi.
+  Nykøbing (Sc 4.4, measured y/d 0.016) is the outlier at 25-29 times.

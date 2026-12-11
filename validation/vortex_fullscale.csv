@@ -1,0 +1,35 @@
+# Full-scale steel chimneys with measured cross-wind amplitude.
+# Rows 1-27: Lupi, Niemann & Hoeffer, JWEIA 171 (2017) 353-365, table 1 (h, d, me, delta_s, Sc, f1, ymax/d as printed).
+# eye = 1: amplitude observed by eye, not measured (Lupi footnote). Row 16: printed ymax 0.049 m contradicts
+# ymax/d 0.28 x 2 m; ymax/d is used. Row 18G: Aachen stack from the primary source, Galemann & Ruscheweyh,
+# JWEIA 41-44 (1992) 241-252, table 1 (d 0.91, f 1.7, delta 0.012, Sc 2.1; me back-calculated from Sc with rho 1.25)
+# and the measured y/d 0.14; Lupi row 18 has delta 0.015, Sc 2.56, ymax 0.140 m for the same stack.
+id,name,h,d,me,delta_s,Sc,f1,ymax_d,eye
+1,Mitzuschima,90,5.1,2090,0.0314,4.04,0.75,0.062,0
+2,Chiba,91.5,5.13,2010,0.0280,3.42,0.68,0.057,0
+3,Wakayama,83,4.1,1360,0.0377,4.88,1.15,0.063,0
+4,TNO,60,1.58,233,0.0150,2.24,0.5,0.250,0
+5,TNO mod,60,1,148,0.0130,3.08,1.375,0.400,0
+6,UK,55,2.14,323,0.0150,1.69,1.12,0.180,0
+7,Himmelev,45,1.26,341,0.0480,16.50,0.642,0.013,0
+8,Nykobing,50,2.2,945,0.0140,4.37,0.919,0.016,0
+9,Skjern,45,1.1,258,0.0340,11.60,0.629,0.025,0
+10,Brovst,54,2.2,834,0.0590,16.27,0.61,0.012,0
+11,Thyboron,64,2.8,1085,0.0140,3.10,0.578,0.357,1
+12,Aarhus,56,2.2,593,0.0300,5.88,0.62,0.227,1
+13,Odense,75,2.4,490,0.0300,4.08,0.37,0.417,1
+14,Herning,56,1.8,386,0.0250,4.77,0.49,0.278,1
+15,Distillation column,80,3.96,5090,0.0160,8.31,0.53,0.174,0
+16,Pirna,60,2,340,0.0120,1.63,0.802,0.280,0
+17,Pirna with damper,60,2,344,0.1250,17.20,0.77,0.025,0
+18,RWTH Aachen (Lupi),28,0.914,89,0.0150,2.56,1.72,0.153,0
+18G,RWTH Aachen (Galemann),28,0.91,90.6,0.0120,2.10,1.7,0.140,0
+19,Recklinghausen,38,1.016,230,0.0300,10.71,0.68,0.073,0
+20,Ruscheweyh 95 ex. 1,52,2,340,0.0120,1.63,0.75,0.250,0
+21,Thyssen,120,4.9,2418,0.0180,2.90,0.49,0.122,0
+22,Ruscheweyh 95 ex. 3,99,4.25,3057,0.0120,3.25,0.425,0.089,0
+23,RWTH Aachen 2,29,1.016,328,0.0170,8.65,1.3,0.070,0
+24,Duisburg,140,6,1440,0.0300,1.92,0.51,0.200,0
+25,Pittsburg,76.2,2.62,535,0.0150,1.87,0.55,0.290,0
+26,Cypern,100,6,1639,0.0420,3.06,0.61,0.133,0
+27,Varberg,35,0.728,155,0.0300,14.00,0.52,0.124,0
