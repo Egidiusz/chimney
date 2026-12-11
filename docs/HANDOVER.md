@@ -90,3 +90,7 @@ welded, gussets welded to it over their length. With A every hot spot passes und
 0.24 with the bracket springs), wind is below the cut-off, static peaks drop by about two thirds, LBA 27.6.
 Jan adopted A with a double fillet a = 8 (D21, Miner 0.38 at the root); in the case file. MNA with the closed
 bracket passes (beyond 2.5); bolts and welds at most 0.12. B-B is closed.
+
+Review of a third-party note (2026-12-11, LOG): 75 m stack, LB-1500-1-0003 rev 1. Not a case; verdict not OK as it
+stands because the vortex amplitude (50 mm, from an outside document) is about 20 x below a method 1 screening.
+Waiting for Jan: the vortex document, and whether to open it as a case with a C5-S1 style screening.
