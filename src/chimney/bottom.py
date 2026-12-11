@@ -284,7 +284,8 @@ def ranges(case: Case, folder: str | Path):
     """Linear runs without gravity for fatigue (C1 K10 at B-B): characteristic wind on the upper part at the
     four directions, (design W - design G) / 1.4, and a unit horizontal force of 1 kN at the B-B level in x and in y
     (applied at the top with the moment that cancels it at B-B, as the pinned B-B of M0 gives for the vortex
-    response: shear at B-B, no moment)."""
+    response: shear at B-B, no moment), and a unit moment of 1 kNm about x and y at the top (MX1, MY1), whose
+    master rotation gives the rotational stiffness of the support."""
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
     m, info = mesh(case)
@@ -295,6 +296,8 @@ def ranges(case: Case, folder: str | Path):
     dz = info["z_top"] - case.raw["bottom"]["bracket"]["z_plate"]
     top["HX1"] = [1e3, 0, 0, 0, -1e3 * dz, 0]
     top["HY1"] = [0, 1e3, 0, 1e3 * dz, 0, 0]
+    top["MX1"] = [0, 0, 0, 1e6, 0, 0]
+    top["MY1"] = [0, 0, 0, 0, 1e6, 0]
     st.update(top=top, cases=list(top), gravity=False, lba=False)
     (folder / "settings.json").write_text(json.dumps(st))
     shutil.copy(COMMAND, folder / "bottom.py")

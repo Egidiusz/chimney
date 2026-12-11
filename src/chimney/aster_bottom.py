@@ -65,6 +65,8 @@ for name in NAMES:
             k = max(range(len(v["VMIS"])), key=lambda i: v["VMIS"][i])
             row.setdefault(g, {})[level] = [v["VMIS"][k], v["COOR_X"][k], v["COOR_Y"][k], v["COOR_Z"][k]]
     reac = CREA_TABLE(RESU=_F(RESULTAT=res, NOM_CHAM="REAC_NODA", GROUP_NO="BOLTS", NOM_CMP=("DX", "DY", "DZ"))).EXTR_TABLE().values()
+    dm = res.getField("DEPL", res.getIndexes()[-1]).getValuesWithDescription(["DX", "DY", "DZ", "DRX", "DRY", "DRZ"], ["MASTER"])[0]
+    row["master"] = list(dm)
     row["bolts"] = [[reac["COOR_X"][i], reac["COOR_Y"][i], reac["DX"][i], reac["DY"][i], reac["DZ"][i]] for i in range(len(reac["DX"]))]
     out["cases"][name] = row
     results[name] = res
