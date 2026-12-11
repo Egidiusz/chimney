@@ -722,3 +722,7 @@ C7-S1 (`scripts/selfsupporting.py cases/C7.toml runs/C7-S1.json`, M0 with rigid 
   the amplitude changes fast; the top mass and the damping decide.
 - Not covered: guide play (with play at the top guide the free length becomes 12 m, 2.8 Hz, vcrit 9.5 m/s per
   `vortex_free.py`), the guide and lug details, flange A at the middle guide level, the base anchors in detail.
+
+2026-12-11: C7-S1 with terrain III (Jan's question, temporary case copy): 1.25 vm(30 m) 31.0 m/s, Kv lower (Ka 0.38).
+Top 80 kg: y_max 59 mm; without rib credit buckling 1.63 (amplitude 0.97, Miner 0.95); with ribs 0.55. Top 55 kg:
+vcrit 31.3 m/s just above 1.25 vm, so E.1.2 (2) asks no vortex check (margin 1 %).
