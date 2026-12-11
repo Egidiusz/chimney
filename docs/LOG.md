@@ -422,3 +422,5 @@ lug stress crosses the welds into the pad (load-carrying Tee joint).
   Moment at z 0.8 m 0.08 kNm, at 1.69 m 0.34 kNm, at 2.49 m 0.74 kNm; W = pi R^2 t = 3.1e6 mm3; ranges with an
   opening factor 4 at most 0.95 MPa against the class 36 cut-off 11.7 MPa (gamma_Mf 1.25). Door and inlet
   screened out; duct loads on the inlet not known (Jan: door below the supports, no fatigue expected).
+
+- 2026-12-11: Jan: no cyclic duct loads to consider; inlet closed. Only the B-B details remain for K10.
