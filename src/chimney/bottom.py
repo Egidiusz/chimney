@@ -12,7 +12,7 @@ plane of drawing 700-001). Units N, mm, t, MPa.
 
 Named groups, shared with Ansys: PIPE (shell elsewhere), SUPB_W1 and SUPB_W2 (shell elements along the gusset roots
 of the brackets at theta 0 and 180, inside the pad), PAD (rest of the pad), PAD_EDGE (pipe elements along the pad
-edge), GUSSET, PLATE, DOOR and INLET (shell elements along the opening edges),
+edge, within 20 mm of it), GUSSET, PLATE, DOOR and INLET (shell elements along the opening edges),
 TOP_RING, MASTER, BOLTS, BOTTOM_RING.
 
 Not calibrated: no reference result; geometry of the openings measured from the drawing (CASES.md).
@@ -33,13 +33,26 @@ from chimney.case import Case
 COMMAND = Path(__file__).with_name("aster_bottom.py")
 
 
-def _lines(a, b, h, special):
-    n = max(1, round((b - a) / h))
-    pts = list(np.linspace(a, b, n + 1)) + [s for s in special if a <= s <= b]
+def _lines(a, b, h, special, zones=(), hf=None):
+    """Grid lines from a to b at spacing h, at spacing hf inside the zones [(lo, hi), ...], through the special
+    points (a line closer than 0.35 x the local spacing to a special point is moved onto it)."""
+    cuts = sorted({a, b, *[min(max(c, a), b) for z in zones for c in z]})
+    pts = []
+    for lo, hi in zip(cuts[:-1], cuts[1:]):
+        if hi - lo < 1e-9:
+            continue
+        mid = (lo + hi) / 2
+        sp = hf if hf and any(z0 <= mid <= z1 for z0, z1 in zones) else h
+        pts += list(np.linspace(lo, hi, max(1, round((hi - lo) / sp)) + 1))
+
+    def local(p):
+        return hf if hf and any(z0 <= p <= z1 for z0, z1 in zones) else h
+
+    pts += [s for s in special if a <= s <= b]
     pts = np.unique(np.round(pts, 6))
     out = [pts[0]]
     for p in pts[1:]:
-        if p - out[-1] < 0.35 * h:
+        if p - out[-1] < 0.35 * min(local(p), local(out[-1])):
             if any(abs(p - s) < 1e-6 for s in special):
                 out[-1] = p
             continue
@@ -73,12 +86,21 @@ def mesh(case: Case) -> tuple[Mesh, dict]:
         dpt = math.degrees(math.asin(pad["chord"] / 2 / R))
         for tb in br["thetas"]:
             spec_t += [ang0(tb + d) for d in (-dpt, dpt)]
-    s = _lines(-math.pi * R, math.pi * R, h, [math.radians(t) * R for t in spec_t])
+    hf = B.get("mesh_fine")
+    zone = B.get("fine_zone", {"dtheta": 30.0, "z": [2400.0, 2850.0]})
+    sz = []
+    for tb in br["thetas"]:
+        c, d = math.radians(ang0(tb)) * R, math.radians(zone["dtheta"]) * R
+        for lo, hi in ((c - d, c + d), (c - d - 2 * math.pi * R, c + d - 2 * math.pi * R),
+                       (c - d + 2 * math.pi * R, c + d + 2 * math.pi * R)):
+            if hi > -math.pi * R and lo < math.pi * R:
+                sz.append((lo, hi))
+    s = _lines(-math.pi * R, math.pi * R, h, [math.radians(t) * R for t in spec_t], sz if hf else (), hf)
     th = s[:-1] / R if abs(s[-1] - math.pi * R) < 1e-6 and abs(s[0] + math.pi * R) < 1e-6 else s / R
     zsp = [zp, zp + hg, door["z0"], door["z1"], inlet["z0"]]
     if pad:
         zsp += [pad["z0"], pad["z0"] + pad["length"]]
-    zs = _lines(0.0, B["z_top"], h, zsp)
+    zs = _lines(0.0, B["z_top"], h, zsp, [tuple(zone["z"])] if hf else (), hf)
     nt, nz = len(th), len(zs)
     m = Mesh()
     node = np.empty((nt, nz), dtype=int)
@@ -114,9 +136,10 @@ def mesh(case: Case) -> tuple[Mesh, dict]:
             if in_door(tc, zc) or in_inlet(tc, zc):
                 continue
             cells[(i, j)] = m.add_cell("QUAD4", (node[i, j], node[ii, j], node[ii, j + 1], node[i, j + 1]))
-    def in_pad(t, z):
-        return bool(pad) and pad["z0"] < z < pad["z0"] + pad["length"] and any(
-            abs(ang(math.degrees(t) - tb)) < dpt for tb in br["thetas"])
+    def in_pad(t, z, margin=0.0):
+        dm = math.degrees(margin / R)
+        return bool(pad) and pad["z0"] - margin < z < pad["z0"] + pad["length"] + margin and any(
+            abs(ang(math.degrees(t) - tb)) < dpt + dm for tb in br["thetas"])
 
     def centre(i, j):
         ii = (i + 1) % nt
@@ -141,8 +164,7 @@ def mesh(case: Case) -> tuple[Mesh, dict]:
         if pad and g == "PIPE":
             if in_pad(*centre(i, j)):
                 g = "PAD"
-            elif any(in_pad(*centre((i + di) % nt, j + dj)) for di in (-1, 0, 1) for dj in (-1, 0, 1)
-                     if 0 <= j + dj < nz - 1):
+            elif in_pad(*centre(i, j), margin=20.0):
                 g = "PAD_EDGE"
         groups[g].append(("QUAD4", c))
     # brackets
@@ -153,8 +175,9 @@ def mesh(case: Case) -> tuple[Mesh, dict]:
         et = np.array([-er[1], er[0], 0.0])
         rs = math.sqrt(R ** 2 - br["y_gusset"] ** 2)
         r0, r1 = br["r_plate"]
-        rr = _lines(rs, r1, h, [r0, *[b[0] for b in br["bolts"]]])
-        tt = _lines(-br["w_plate"] / 2, br["w_plate"] / 2, h, [-br["y_gusset"], br["y_gusset"], *[b[1] for b in br["bolts"]]])
+        hb = hf or h
+        rr = _lines(rs, r1, hb, [r0, *[b[0] for b in br["bolts"]]])
+        tt = _lines(-br["w_plate"] / 2, br["w_plate"] / 2, hb, [-br["y_gusset"], br["y_gusset"], *[b[1] for b in br["bolts"]]])
         rp = rr[rr >= r0 - 1e-6]
         pnode = {}
         for a, r in enumerate(rp):
@@ -280,14 +303,18 @@ def solve(case: Case, folder: str | Path) -> dict:
     return run(folder / "bottom.py", timeout=3000)
 
 
-def ranges(case: Case, folder: str | Path):
+def ranges(case: Case, folder: str | Path, fine: float | None = None, dump: tuple = ()):
     """Linear runs without gravity for fatigue (C1 K10 at B-B): characteristic wind on the upper part at the
     four directions, (design W - design G) / 1.4, and a unit horizontal force of 1 kN at the B-B level in x and in y
     (applied at the top with the moment that cancels it at B-B, as the pinned B-B of M0 gives for the vortex
     response: shear at B-B, no moment), and a unit moment of 1 kNm about x and y at the top (MX1, MY1), whose
-    master rotation gives the rotational stiffness of the support."""
+    master rotation gives the rotational stiffness of the support. fine: element size in the zone around the
+    brackets (mesh_fine); dump: cases whose surface stresses (local axes SIXX, SIYY, SIXY) in the bracket groups
+    are written to sig_<case>.npz for the hot-spot read-out (scripts/bb_hotspot.py)."""
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
+    if fine:
+        case.raw["bottom"]["mesh_fine"] = fine
     m, info = mesh(case)
     write_mail(m, folder / "bottom.mail")
     st = settings(case, info)
@@ -298,10 +325,11 @@ def ranges(case: Case, folder: str | Path):
     top["HY1"] = [0, 1e3, 0, 1e3 * dz, 0, 0]
     top["MX1"] = [0, 0, 0, 1e6, 0, 0]
     top["MY1"] = [0, 0, 0, 0, 1e6, 0]
-    st.update(top=top, cases=list(top), gravity=False, lba=False)
+    st.update(top=top, cases=list(top), gravity=False, lba=False, dump_cases=list(dump), no_singular_check=bool(fine),
+              dump_groups=["PAD", "SUPB_W1", "SUPB_W2", "PAD_EDGE", "GUSSET", "PLATE"])
     (folder / "settings.json").write_text(json.dumps(st))
     shutil.copy(COMMAND, folder / "bottom.py")
-    return run(folder / "bottom.py", timeout=3000)
+    return run(folder / "bottom.py", timeout=6000)
 
 
 COMMAND_MNA = Path(__file__).with_name("aster_bottom_mna.py")

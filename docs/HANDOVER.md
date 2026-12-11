@@ -83,5 +83,7 @@ B-B support (2026-12-11, LOG): bolts M16 8.8 and fillet welds pass by a wide mar
 passes with the EN 1991-1-4 B.3 gust spectrum. Vortex fatigue at the gusset ends is open: guide impacts in
 bursts at 16-18 m/s give B-B force ranges of 28-38 kN, and the M2 peaks at the gusset corners are singular.
 Sensitivity (LOG 2026-12-11): the bursts appear with modes to 150 Hz and stiff contact, and more often with the
-bracket rotational stiffness at B-B; without the modes above 50 Hz they vanish. The model cannot decide whether
-impacts occur; next step to agree with Jan.
+bracket rotational stiffness at B-B; without the modes above 50 Hz they vanish. Hot spots on the refined M2
+(Jan chose to design B-B for the bursts): the brackets fail in fatigue under any guide contact (Miner 18 for
+taps at 5 m/s, up to 3300 with bursts), at the gusset free edge and base plate inner edge, because they bend
+out of plane under tangential force. Next: a design change at B-B, to agree with Jan.

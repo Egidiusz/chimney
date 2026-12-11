@@ -53,7 +53,11 @@ NAMES = S.get("cases", ["W000", "W090", "W180", "W270"])
 for name in NAMES:
     ex = [_F(CHARGE=bc), _F(CHARGE=comb(name))] + ([_F(CHARGE=gload)] if S.get("gravity", True) else [])
     # wind on the modelled length (about 1.5 kN in all) is left out: it is small against the top forces
-    res = MECA_STATIQUE(MODELE=model, CHAM_MATER=mater, CARA_ELEM=cara, EXCIT=ex)
+    # fine mesh (thin columns next to 4 mm ones, 600k dofs): MUMPS flags a near-singular pivot and a residual of
+    # 1.04e-6; the singularity detection is switched off, RESI_RELA 1e-5, and equilibrium is checked on the bolt
+    # reactions afterwards
+    kws = {"SOLVEUR": _F(METHODE="MUMPS", NPREC=-1, RESI_RELA=1e-5)} if S.get("no_singular_check") else {}
+    res = MECA_STATIQUE(MODELE=model, CHAM_MATER=mater, CARA_ELEM=cara, EXCIT=ex, **kws)
     res = CALC_CHAMP(reuse=res, RESULTAT=res, CONTRAINTE="SIGM_ELNO", FORCE="REAC_NODA")
     row = {}
     for level in ("SUP", "INF", "MOY"):
@@ -70,6 +74,17 @@ for name in NAMES:
     row["bolts"] = [[reac["COOR_X"][i], reac["COOR_Y"][i], reac["DX"][i], reac["DY"][i], reac["DZ"][i]] for i in range(len(reac["DX"]))]
     out["cases"][name] = row
     results[name] = res
+    if name in S.get("dump_cases", []):
+        import numpy as np
+        dump = {}
+        for level in ("SUP", "INF"):
+            lay = POST_CHAMP(RESULTAT=res, EXTR_COQUE=_F(NOM_CHAM="SIGM_ELNO", NUME_COUCHE=1, NIVE_COUCHE=level))
+            for g in S["dump_groups"]:
+                v = CREA_TABLE(RESU=_F(RESULTAT=lay, NOM_CHAM="SIGM_ELNO", GROUP_MA=g,
+                                       NOM_CMP=("SIXX", "SIYY", "SIXY"))).EXTR_TABLE().values()
+                dump[f"{g}_{level}"] = np.array([v[k] for k in ("COOR_X", "COOR_Y", "COOR_Z", "SIXX", "SIYY", "SIXY")],
+                                                dtype=np.float32)
+        np.savez_compressed(os.path.join(HERE, f"sig_{name}.npz"), **dump)
 json.dump(out, open(os.environ["ASTER_RUN_RESULTS"], "w"))
 
 # LBA on the combination with the largest compression at the top (all similar): W000

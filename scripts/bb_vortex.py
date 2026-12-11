@@ -63,6 +63,7 @@ if __name__ == "__main__":
                     help="rotational springs at B-B about x and y, kNm/rad (0 0: pinned)")
     ap.add_argument("--fmax", type=float, default=None, help="highest mode kept, Hz (default vortex_th.FMAX)")
     ap.add_argument("--kscale", type=float, default=1.0, help="factor on the guide contact stiffnesses")
+    ap.add_argument("--series", help="npz file for the sampled Hx, Hy, Mx, My at B-B per speed (float32)")
     ap.add_argument("--out")
     a = ap.parse_args()
     VT.MU = a.mu
@@ -72,6 +73,9 @@ if __name__ == "__main__":
     rows, dt, rec = VR.simulate(case, np.arange(5.0, 20.01, 1.0), [lv, lv, lv], alpha, a.seconds,
                                 seed=a.seed * 100, off_lock=True, corr_e5=True, bb_dt=0.002,
                                 k_rot=(a.krot[0] * 1e6, a.krot[1] * 1e6), fmax=a.fmax)
+    if a.series:
+        np.savez_compressed(a.series, v=np.array([r["v"] for r in rows]), dt_sample=0.002,
+                            **{f"v{int(r['v'])}": r["m_bb"].astype(np.float32) for r in rows})
     site = wind.Site(case.raw["site"]["vb0"], case.raw["site"]["terrain"])
     sig = 0.2 * site.vm(case.z_top / 1000.0) / math.sqrt(2)
     Ty = 3.2e7 * 50.0

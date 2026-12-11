@@ -458,3 +458,20 @@ lug stress crosses the welds into the pad (load-carrying Tee joint).
 - The bursts depend on the modes between 50 and 150 Hz and on the contact stiffness; with the narrow margin
   inside the 5 mm play (2.1-2.7 mm amplitude against 2.5 mm), whether impacts occur is not decided by this model.
 - Moments in the rotational springs were not recorded in these runs (fixed afterwards: k_rot times rotation).
+
+## 2026-12-11 C1 B-B hot spots under the vortex bursts (scripts/bb_hotspot.py, bottom.ranges fine=4)
+
+- M2 refined to 4 mm in theta +-30 deg around each bracket and z 2400-2850 (600k dof); MUMPS singularity check
+  off and RESI_RELA 1e-5 (residual 1.04e-6); bolt reactions balance the unit loads exactly. B-B stiffness: 1 kN
+  tangential (HY1) moves the top 0.049 mm (about 20 kN/mm); 1 kNm about x rotates 0.00115 rad.
+- Hot-spot stress per unit load (type a 1.5 s(0.5t) - 0.5 s(1.5t); type b 3 s4 - 3 s8 + s12): largest at the base
+  plate inner edge beside the gusset (64 MPa/kNm about x, 35 MPa/kN tangential), gusset free bottom edge at the
+  plate end (38 MPa/kN tangential), pad beyond the gusset ends (27 MPa/kNm), pipe at the pad edge (13 MPa/kNm).
+  The brackets are weak against tangential force and moment about x: the gussets and plate bend out of plane.
+- Fatigue, category 90 (table B.1, assumed for every hot spot), gamma_Mf 1.25, five seeds each:
+  pinned B-B: Miner 0 (seed without contact), 18 (taps of 3-5 kN at 5 m/s), 50-240 (bursts); with the bracket
+  rotational springs: 1500-3300 (contacts at 5-10 m/s in every seed). Largest at the gusset free edge GUS_EDGE.
+- Wind on the fine model: hot spot 104 MPa characteristic (K090, gusset free edge) above the cut-off of 90
+  (29.2 MPa), Miner 0.004 on the EN 1991-1-4 B.3 gust spectrum.
+- Result: the B-B brackets do not survive guide impacts of any size that the model produces; they pass only if
+  the pipe never touches the guides. Hot-spot ranges of the bursts exceed 2 fy, so the numbers only rank.
