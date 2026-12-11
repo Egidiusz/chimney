@@ -2,6 +2,14 @@
 
 Newest first. One entry per session or run: date, what was done, what it gave, where it is written up.
 
+
+## 2026-12-11 C3 set up (no runs)
+
+Case C3 read from an elevation sketch and Jan's design data (CASES C3). Check list and run list proposed
+(PLAN section 9), open choices D28-D35. Branch claude/project-thread-vemunj from claude/project-thread-v7abpw (C2),
+because C3 uses the cantilever and Annex B code from C2. Note: D21 has two meanings across branches (main: B-B
+support; C2 branch: material).
+
 ## 2026-12-09, M0 in 3D and C1 run R4 (static load cases and hand checks)
 
 - M0 is now a 3D beam (6 dof per node, eccentric elbow as a rigid mass, static solver). R2 repeated: all 15

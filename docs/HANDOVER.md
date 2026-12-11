@@ -94,3 +94,8 @@ section 8, D21-D27). R1-R3 done (LOG 2026-12-11): f1 1.146 Hz; strength passes w
 shell model) puts the fatigue hot spot at the top-ring weld toe on the shell, over the gussets: SCF 1.6-2.4 on the
 base nominal stress, governing or close to it (LOG). The stack collapsed by fatigue at the base (crack not found; Jan thinks the ring upper toe). Open: crack location to confirm, time to collapse (rib calibration), rib credit, ovalling,
 flange plates. Work on branch claude/project-thread-v7abpw (not merged to main).
+
+C3 (2026-12-11, thread "Check lined 36 m stack"): self-supporting refractory-lined stack, ID 1780, 36.15 m, P265GH,
+two parts with a bolted flange, helical strakes on the top 5.67 m (raised part). Case read (`docs/CASES.md`), checks
+and runs proposed (PLAN section 9, D28-D35), not agreed. Waiting for Jan: blind or not, shell thicknesses, lining,
+flange, base, strakes, inlet. Work on branch claude/project-thread-vemunj, started from the C2 branch (v7abpw).

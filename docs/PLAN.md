@@ -320,3 +320,42 @@ K13 (toughness) is not needed for austenitic 1.4307. K7 has no opening to check.
 
 Result stations (shared with Ansys): `BASE`, `T15_12`, `T12_10`, `FLANGE_12`, `T10_8`, `T8_6`,
 `FLANGE_23`, `T6_5`, `RIBS_BOTTOM`, `FLANGE_34`, `TOP`.
+
+## 9. Case C3 (self-supporting lined stack, inside diameter 1780, 36.15 m; proposed 2026-12-11, not agreed)
+
+Data in `docs/CASES.md` (C3), open choices D28 to D35 in `docs/DECISIONS.md`. Whether C3 is a blind
+validation with a known outcome is asked of Jan.
+
+### Load cases for C3
+
+G (shell, lining, flanges, ladder, strakes); W-along by Annex B (D25), with the ladder (D34); W-vort mode 1 and 2;
+ovalling; P (12.5 kPa, D32); Imp; T only as the shell at -20/+60 C for material and toughness; E left out as for C2.
+
+### Checks for C3
+
+| # | Check | Method |
+|---|---|---|
+| K1 | f1, f2, fixed base (and a foundation spring if given); ovalling frequency; new and corroded thickness | M0, cross-check M1 |
+| K2 | top deflection against h/50 | M0 |
+| K3 | vortex mode 1 and 2, approach 2, limit 0.10 d; damping per D29 with the unlined bound | hand |
+| K4 | section resistance at each thickness step, the flange and the inlet level | hand |
+| K5 | meridional buckling with wind hoop stress, every course, corroded | `shell-buckling` (2007), 2025 alongside |
+| K6 | hoop stress from 12.5 kPa with the joint factor 0.85 | hand (D32) |
+| K7 | inlet opening (and door): shell around the cut-out under G + W | hand screening; FEA M2 only if close |
+| K8 | flange joint: bolts with prying, flange, welds | hand (segment model) |
+| K9 | base: anchors, plate or chair, shell above | hand; M3 only if close |
+| K10 | fatigue (vortex and gust): girth welds, flange, base, inlet corners, ladder bracket welds | hand on beam stresses |
+| K11 | ovalling: ring frequency against the vortex frequency | hand |
+| K13 | toughness at -20 C (D35) | screening |
+
+### Run list for C3 (after agreement and after the missing data are in)
+
+| Run | Model | What | Gives |
+|---|---|---|---|
+| C3-R1 | M0 | modal, fixed base, new and corroded | f1, f2, mode shapes |
+| C3-R2 | M1 | same as R1 | cross-check (target 1 %) |
+| C3-R3 | M0 | static G, W-along, W-vort, P, Imp; hand checks | K2 to K6, K8 to K11, K13 |
+| C3-R4 | M2 | inlet zone shell model, only if K7 is within 15 % | stresses and hot spots at the opening |
+
+Result stations (shared with Ansys): `BASE`, `DOOR`, `FLANGE`, `INLET`, thickness steps by name once known,
+`STRAKES_BOTTOM`, `TOP`.
