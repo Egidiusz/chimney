@@ -1,0 +1,144 @@
+# Case C5: self-supporting stack, inside diameter 2000, 48 m, S235JRG2 (RSt 37-2), unlined and uninsulated as drawn.
+# Source: general arrangement drawing RF 19344 AA rev 1 (2003-01-06), no design data. Units N, mm, MPa, kg; z in mm
+# from the underside of the base plate. Values marked "assumed" are not on the drawing (D41-D47).
+[case]
+id = "C5"
+documents = ["RF 19344 AA rev 1"]
+arrangement = "self-supporting"
+status = "read from the drawing 2026-12-11; screening only"
+
+[basis]                            # docs/DECISIONS.md
+generation = "first"               # D1
+annex = "BE"                       # D2
+reliability_class = 2              # D4
+vortex_method = 2                  # D5
+delta_s = 0.012                    # D43, table F.2: welded steel stack without lining or insulation
+quality_class = "B"                # D10
+design_life = 50                   # years
+gamma_mf = 1.25                    # D18
+
+[site]
+vb0 = 26.0                         # m/s, assumed (D42): upper end of the Belgian map, as C2
+terrain = "II"                     # assumed (D42)
+z_ground = 0.0                     # base at grade, assumed (D42)
+
+[process]
+flue_gas_temperature = 20.0        # unknown (D44); a water outlet at 3482 suggests wet gas
+corrosion_allowance = 0.0          # unknown (D44)
+
+[material.pipe]                    # S235JRG2 (BOM; shell plates are not in the BOM, assumed the same), t <= 16
+grade = "S235JRG2"
+fy = 235.0
+e = 210000.0
+e_cold = 210000.0
+nu = 0.3
+density = 7850.0
+alpha = 12.0e-6
+
+[cladding]                         # none drawn
+insulation = { thickness = 0.0, density = 0.0 }
+sheet = { thickness = 0.0, density = 0.0 }
+
+[[support]]
+name = "BASE"
+z = 0.0
+restrains = ["lateral", "vertical", "rotation"]   # chair on an existing base plate on concrete, taken rigid
+
+[[flange]]                         # section C-C: pair of 25 mm rings 2024/2324, 36 x M24 8.8 on 2174
+name = "FLANGE_CC"
+z = 15010.0
+bolts = 36
+size = "M24"
+bolt_circle = 2174.0
+grade = "8.8"
+
+[[flange]]                         # section B-B: pair of 25 mm rings 2020/2320, 24 x M24 8.8 on 2170
+name = "FLANGE_BB"
+z = 31030.0
+bolts = 24
+size = "M24"
+bolt_circle = 2170.0
+grade = "8.8"
+
+[base]                             # detail D; only the 36 new chemical anchors are counted here (D45)
+anchors = 36
+size = "M30"
+bolt_circle = 2750.0
+grade = "S235"                     # threaded rod DIN 975 S235JRG2 (BOM pos 18)
+base_plate = 25.0
+top_ring = 15.0                    # flat 100 x 15 (pos 12) on top of the gussets
+gussets = 36                       # pos 9 + pos 10, 15 x 310 outside; 48 x pos 11 (15 x 300) inside
+gusset_t = 15.0
+
+[[station]]
+name = "TOP"
+z = 48000.0
+
+[[point_mass]]                     # flange pair + 72 gussets 450 x 150 x 15 + bolts (computed 2026-12-11)
+name = "FLANGE_CC"
+z = 15010.0
+mass = 704.0
+[[point_mass]]                     # flange pair + 48 gussets + bolts
+name = "FLANGE_BB"
+z = 31030.0
+mass = 603.0
+[[point_mass]]                     # stiffening ring flat 80 x 8
+name = "RING_1"
+z = 22020.0
+mass = 30.0
+[[point_mass]]
+name = "RING_2"
+z = 38040.0
+mass = 30.0
+[[point_mass]]                     # top ring flat 100 x 15 and lifting lugs (assumed 30 kg)
+name = "TOP_RING"
+z = 48000.0
+mass = 124.0
+
+[[segment]]
+z_bottom = 0.0
+z_top = 800.0
+d_outer = 2500.7
+t = 15.0
+
+[[segment]]
+z_bottom = 800.0
+z_top = 1600.0
+d_outer = 2366.2
+t = 15.0
+
+[[segment]]
+z_bottom = 1600.0
+z_top = 2400.0
+d_outer = 2231.7
+t = 15.0
+
+[[segment]]
+z_bottom = 2400.0
+z_top = 3200.0
+d_outer = 2097.2
+t = 15.0
+
+[[segment]]
+z_bottom = 3200.0
+z_top = 15010.0
+d_outer = 2020.0
+t = 10.0
+
+[[segment]]
+z_bottom = 15010.0
+z_top = 17010.0
+d_outer = 2020.0
+t = 10.0
+
+[[segment]]
+z_bottom = 17010.0
+z_top = 31030.0
+d_outer = 2016.0
+t = 8.0
+
+[[segment]]
+z_bottom = 31030.0
+z_top = 48000.0
+d_outer = 2016.0
+t = 8.0

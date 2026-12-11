@@ -32,8 +32,8 @@ from chimney.result import Check
 GAMMA_G, GAMMA_Q = 1.1, 1.4  # EN 1993-3-2 table A.2, class 2
 K_ROUGH = 0.05  # mm, table 7.13 "bright steel"; pickled stainless sheet taken as such (assumption)
 ST, NU_AIR = 0.18, 15e-6
-AS = {"M24": 353.0, "M27": 459.0, "M36": 817.0, "M48": 1473.0}  # mm2, tensile stress area (ISO 898-1)
-FUB = {"A2-70": 700.0, "8.8": 800.0}
+AS = {"M24": 353.0, "M27": 459.0, "M30": 561.0, "M36": 817.0, "M48": 1473.0}  # mm2, tensile stress area (ISO 898-1)
+FUB = {"A2-70": 700.0, "8.8": 800.0, "S235": 360.0}  # S235: threaded rod in S235JRG2 (fu 360)
 # fatigue detail categories (EN 1993-1-9, recalled, to check against the tables; EN 1993-3-2 table C.1 points to them)
 DETAILS = {
     "girth butt weld": 71.0,  # table 8.3, double-sided transverse butt weld, not ground, visual inspection only

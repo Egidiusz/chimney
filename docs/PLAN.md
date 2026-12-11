@@ -320,3 +320,16 @@ K13 (toughness) is not needed for austenitic 1.4307. K7 has no opening to check.
 
 Result stations (shared with Ansys): `BASE`, `T15_12`, `T12_10`, `FLANGE_12`, `T10_8`, `T8_6`,
 `FLANGE_23`, `T6_5`, `RIBS_BOTTOM`, `FLANGE_34`, `TOP`.
+
+## 10. Case C5 (self-supporting stack ID 2000, 48 m; screening done 2026-12-11, runs proposed, not agreed)
+
+Screening S1 (beam M0 and hand checks, `scripts/selfsupporting.py cases/C5.toml`) answers Jan's first question
+(LOG 2026-12-11). Checks K1-K8 as for C2 (frequency, along-wind strength and buckling, vortex amplitude and
+fatigue, ovalling, flanges, anchors, gust fatigue). Proposed next, once Jan decides the mitigation:
+
+- C5-R2: vortex mitigation sized (helical strakes on the top third, or a tuned mass damper with the target
+  Scruton number), with the drag increase of the strakes in the along-wind checks (strakes raise cf to about 1.2-1.4).
+- C5-R3: rerun of S1 with the mitigation, and ovalling rings sized (spacing and section).
+- C5-R4: M3 base chair model (as C2-R4) for the hot-spot range at the top ring and the cone junction at +3200.
+- C5-R5: M2 shell model of the inlet cut-out (+4.5 to +7 m) for strength, buckling and fatigue, once its size is known.
+- C5-R6: anchors with the concrete (EN 1992-4) once the existing anchors and foundation are known.

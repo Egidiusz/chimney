@@ -287,3 +287,16 @@ Recommendations are Claude's; nothing is decided until Jan answers.
 - **D26. Bolts and chair.** Grades and gusset count are not on the drawing. Needed from Jan, or
   assumed: flange bolts A2-70, anchors 8.8, two gussets per anchor (112).
 - **D27. Seismic.** Left out (not raised by Jan); wind governs a 32 t steel stack in Belgium.
+
+## Case C5 (working assumptions for the screening, Claude 2026-12-11; none confirmed by Jan)
+
+- **D41. Shell material.** S235JRG2 (fy 235, t <= 16), E 210 000, as every BOM item; shell plates are not in the BOM.
+- **D42. Site.** Belgium, NBN ANB; vb,0 26 m/s, terrain II, base at grade (z_ground 0), as C2. Terrain changes the
+  vortex cycle count (E.10) but not the verdict: N 9e6 (IV) to 1.3e8 (0).
+- **D43. Damping.** Table F.2 welded unlined stack, delta_s 0.012; aerodynamic damping (F.18) in the gust factor
+  (D25), no-delta_a run as the bound.
+- **D44. Process.** No temperature or corrosion allowance (not on the drawing); the water outlet suggests a wet flue.
+- **D45. Anchors.** The beam check counts only the 36 new M30 S235 rods; a second hand check adds the 24 existing
+  M36 (rigid plate, linear distribution). Concrete and bond (EN 1992-4) not checked.
+- **D46. Bolted flanges.** Not preloaded (galvanised, spring washers): the full moment range goes into the bolts.
+- **D47. Vortex.** Method 2 with the ANB changes (D5), no reduction (nothing drawn), all cycles in one plane.

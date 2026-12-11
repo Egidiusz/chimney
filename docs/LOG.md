@@ -619,3 +619,24 @@ the oscillation plane spread over directions, the stress at a point scales with 
 every 3.2 deg, so the hot spot follows any direction). Required rib reduction for 24 years, anchors / bedded:
 II: one direction 15 / 10, prevailing (half the cycles within +-30 deg) 13 / 9, uniform 11 / 7.5;
 III: 8 / 5.4, 6.9 / 4.6, 6.0 / 4.0. The R3/R4 design Miner sums are likewise for one direction (conservative).
+
+## 2026-12-11 C5-S1: screening of the 48 m stack RF 19344 AA
+
+`python scripts/selfsupporting.py cases/C5.toml runs/C5-S1.json` (and `--no-delta-a`). M0 23.3 t; bending modes
+1.009, 5.67, 14.7 Hz. Wind (D42): qp(top) 1452 Pa, cf0 0.71, delta_a 0.066, cs cd 1.03 (1.48 without delta_a); base
+moment W 2216 kNm (3183). Along-wind ULS: section 0.38 (0.54), meridional buckling 0.57 (0.81) at the 10 mm course
+above the cone (+3.2 m, chi 0.74); deflection 0.19; flange bolts C-C 0.37 (0.54), B-B 0.15. Anchors: 36 M30 S235
+alone 0.82 (1.20 without delta_a); with the 24 existing M36 on a rigid plate, M30 73 kN (106) against 145 kN, so
+0.50 (0.73); concrete not checked. Gust fatigue: anchors 0.14 (0.42).
+
+Vortex, method 2 (D47): vcrit 11.3 m/s (mode 2 63.5 m/s, out of range), Re 1.5e6, me 424 kg/m, Sc 2.0, Ka 0.56,
+y_max 974 mm = 4.8 x the 0.10 b limit (202 mm). N 8.4e7 in 50 years (terrain II; 9e6 in IV). Buckling under
+1.1 G + 1.4 vortex inertia 2.7. Fatigue Miner (nominal, one plane): flange C-C bolts 3.6e6 (unpreloaded), anchors
+2.3e6, girth weld 15/10 at the cone top 1.8e5 (SCF 1.53), 10/8 4.3e4, C-C gusset ends 2.7e4, base chair 5.6e3-1.1e4.
+Amplitude at which Miner = 1 (constant range, gamma_Mf 1.25): about 25 mm (cone junction), 40-60 mm (chair ring toe
+with the C2-R4 SCF 1.6-2.4), 80 mm (base butt weld nominal): 12 to 40 times below y_max. Method 2 amplitude against
+delta_s: 0.05 -> 290 mm, 0.10 -> 143 mm, 0.15 -> 106 mm (the turbulence term keeps a floor), so damping alone
+needs to reach well above delta 0.15 or be combined with strakes. Ovalling: vcrit,ov 29.4 m/s for the 8 mm shell
+(F.5, unstiffened) against 1.25 vm 42.4: fails; rings 80 x 8 at 16 m spacing do not count.
+Verdict: not acceptable as drawn. Not calibrated: method 2 amplitude (C2 suggests it is of the right order), the
+fatigue categories (recalled), the step SCF.

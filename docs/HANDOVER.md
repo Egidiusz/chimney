@@ -90,8 +90,6 @@ welded, gussets welded to it over their length. With A every hot spot passes und
 0.24 with the bracket springs), wind is below the cut-off, static peaks drop by about two thirds, LBA 27.6.
 Jan adopted A with a double fillet a = 8 (D21, Miner 0.38 at the root); in the case file. MNA with the closed
 bracket passes (beyond 2.5); bolts and welds at most 0.12. B-B is closed.
-bracket rotational stiffness at B-B; without the modes above 50 Hz they vanish. The model cannot decide whether
-impacts occur; next step to agree with Jan.
 
 C2 (2026-12-11): 55 m self-supporting stainless stack Ø2600 (BR 16174 AA), a blind validation case: Jan knows
 the verdict; do not ask for it before the checks are done. Case read, check list and run list agreed (PLAN
@@ -101,3 +99,11 @@ section 8, D21-D27). R1-R3 done (LOG 2026-12-11): f1 1.146 Hz; strength passes w
 shell model) puts the fatigue hot spot at the top-ring weld toe on the shell, over the gussets: SCF 1.6-2.4 on the
 base nominal stress, governing or close to it (LOG). The stack collapsed by fatigue at the base (crack not found; Jan thinks the ring upper toe). Open: crack location to confirm, time to collapse (rib calibration), rib credit, ovalling,
 flange plates. Work on branch claude/project-thread-v7abpw (not merged to main).
+
+C5 (2026-12-11, thread "Assess stack design 19344AA"): 48 m self-supporting S235 stack ID 2000 (RF 19344 AA rev 1,
+2003), 15/10/8 mm, cone base, two bolted flanges, no strakes or damper. Case read (`docs/CASES.md`, `cases/C5.toml`,
+assumptions D41-D47). Screening S1 (LOG): f1 1.01 Hz, vcrit 11.3 m/s, Sc 2.0: vortex amplitude 974 mm against 202
+(4.8x), fatigue Miner 1e3-1e6 at every detail; ovalling fails; along-wind strength passes (buckling 0.57, 0.81
+without delta_a; anchors 0.50-0.73 with both rings). Verdict: not acceptable as drawn; strakes or a damper needed.
+Waiting for Jan: new or existing stack, site, mitigation choice; runs C5-R2 to R6 proposed (PLAN section 10).
+Branch claude/project-thread-qjqgsx (main + C2 branch merged).

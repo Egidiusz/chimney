@@ -8,6 +8,7 @@ goes in `cases/<id>.toml` once the format is agreed. Client drawings are not in 
 |---|---|---|
 | C1 | 37348-700-001 rev 00 (chimney), 37348-038-001 rev 00 (assembly in tower) | geometry read, levels and design data to confirm |
 | C2 | BR 16174 AA rev 4 (layout, 2000; plot 2014) | R1-R3 done; blind verdict (failure) matches the known outcome |
+| C5 | RF 19344 AA rev 1 (general arrangement, 2003; plot 2014) | read 2026-12-11; screening S1 done: fails on vortex shedding |
 
 ## C1: flue stack Ø711 carried in a lattice tower
 
@@ -154,3 +155,34 @@ in the shell, ?).
 global checks. Earthing lug, lifting lug at 54 700, nameplate.
 
 **Fabrication.** Butt welds X or V; visual inspection only, no radiography; pickled and passivated.
+
+## C5: self-supporting stack ID 2000, 48 m, S235 (general arrangement only)
+
+Read from RF 19344 AA rev 1 (2003-01-06) on 2026-12-11. Jan's question: is the design acceptable, and what else
+is needed. No design data; values marked (?) are inferred. Case numbers C3 and C4 are on their own branches.
+
+**Arrangement.** Free-standing cantilever, 48 000 mm from the base to the top, three parts joined by bolted
+flanges at +15 010 (section C-C) and +31 030 (B-B). Base chair (detail D) on an existing base plate on concrete.
+No strakes, ribs, damper, lining or insulation drawn. Bottom 3.2 m is a cone (skirt, "jupe") with a door (F,
++850) and four vent nozzles (E, +3200); a water outlet (C, DN100, +3482) and a floor at about +3200 (?) suggest a
+wet flue. Large inclined existing inlet ("entrée existante", D, +5874, about 30 deg to horizontal; shell cut-out
+roughly 2 m high (?), width not dimensioned) with two bands above and below it (not in the BOM). Analyser nozzles
+A, B DN100 at +17 800.
+
+**Shell.** ID 2000 constant, inside faces aligned at the thickness steps (weld details). Cone 0-3200, 15 mm,
+apex angle 9.61 deg (outside diameter about 2568 at the base); 10 mm from 3200 to 17 010; 8 mm from 17 010
+to the top. Courses of 2000 mm. Rings: flat 80 x 8 at +22 020 and +38 040, flat 100 x 15 at the top. Shell
+plates are not in the BOM; taken as S235JRG2 like every other part.
+
+**Flanges.** Pairs of 25 mm rings, 150 wide (BOM pos 13, 14, segments 1704 x 150), gussets 450 x 150 x 15
+(pos 3, 7, 8) between bolts, fillets 5.5. C-C: 2024/2324, 36 x M24 8.8 on 2174. B-B: 2020/2320,
+24 x M24 8.8 on 2170. Bolts galvanised DIN 931 with spring washers: not preloaded (?).
+
+**Base (detail D).** Base plate 25 mm, 2900 x 2000 ring (pos 15), on the existing base plate. Outside:
+gussets 15 x 310 x 201 (pos 10, 35 + pos 9 30 mm tipping lug), 36 new chemical anchors M30 threaded rod
+DIN 975 S235JRG2 on 2750, 300 embedment. Inside: gussets 15 x 300 x 238 (pos 11, 48), 24 existing anchors M36
+on 2250 (grade unknown). Top ring flat 100 x 15 (pos 12, 9000 long). Fillets 5.5 (gussets) and 10 / 10.5.
+
+**Masses.** M0: 23.3 t (shell, flanges, rings). No total on the drawing.
+
+**Fabrication.** Fillet a = 0.7 t_min; butt welds V 60 deg with 2 mm root; no inspection level stated.
