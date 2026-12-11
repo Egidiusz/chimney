@@ -90,3 +90,9 @@ welded, gussets welded to it over their length. With A every hot spot passes und
 0.24 with the bracket springs), wind is below the cut-off, static peaks drop by about two thirds, LBA 27.6.
 Jan adopted A with a double fillet a = 8 (D21, Miner 0.38 at the root); in the case file. MNA with the closed
 bracket passes (beyond 2.5); bolts and welds at most 0.12. B-B is closed.
+
+Conservatism review (2026-12-11, LOG): the vortex verdicts of C3-C7 and the 75 m note were re-examined against
+their assumptions (report reviews/vortex-conservatism-review.md in the project files). C6 now passes for vortex with
+the rib credit, C7 passes with ribs, the 75 m note is unverified rather than failed; C3, C4, C5 unchanged. Proposed
+to Jan, not agreed: report Rayleigh-amplitude and wind-direction-spread fatigue variants in selfsupporting.py. The
+case branches themselves were not changed.
