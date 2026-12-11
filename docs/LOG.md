@@ -549,3 +549,11 @@ ring upper toe 1485 (ANCHORS) / 442 (BEDDED), ring lower toe 63 / 82, shell to b
 girth weld 15/12 on nominal stress (730), the chair top governs in the ANCHORS bound and comes close in the BEDDED
 bound. No rib credit: ring upper toe 4.0e4 / 1.2e4. Not calibrated: no reference, gusset layout assumed, toe position
 without weld legs, categories recalled.
+
+## 2026-12-11 C2 failure mode (Jan)
+
+The stack collapsed; the fatigue crack was not found beforehand. Jan believes it ran in the shell at the upper
+toe of the top-ring weld of the base chair (to be confirmed), which is the hot spot R4 finds. Best-estimate life
+from R4 (gamma_Mf 1.0, mean S-N taken as 1.4 x characteristic stress, N per E.10): rib factor 3: 0.2-0.6 yr;
+5: 0.8-2.8 yr; 10: 6.7-23 yr (anchors-only / bedded). The time from erection to collapse, if known, calibrates the
+effective rib reduction.
