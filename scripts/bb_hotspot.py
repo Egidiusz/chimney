@@ -18,7 +18,10 @@ Hot spots, stress perpendicular to the weld or along the free edge, nodal values
   GUS_EDGE           gusset free bottom edge at the plate end r = r0, radial stress, type b;
   PLATE_ROOT         base plate beside the gusset, tangential stress, type a (t 12);
   PLATE_EDGE         base plate inner edge r = r0 beside the gusset, tangential stress, type b;
-  PIPE_TOP / PIPE_BOT / PIPE_SIDE  pipe outside the pad edge, stress perpendicular to the edge, type a (t 8).
+  PIPE_TOP / PIPE_BOT / PIPE_SIDE  pipe outside the pad edge, stress perpendicular to the edge, type a (t 8);
+  closed bracket (proposal A, --closed): GUS_EDGE and PLATE_EDGE are welded and dropped; PLATE_PAD plate at the
+  plate-to-pad weld, radial stress, type a (t 12); PAD_ABOVE_PLATE / PAD_BELOW_PLATE pad at that weld, axial
+  stress, type a (t 8).
 The pad is the combined shell sqrt(8^2 + 8^2) of M2: its bending stress equals that of each plate, its membrane
 stress is above that of each plate (conservative).
 
@@ -94,6 +97,7 @@ def hotspots(case, run_dir):
     r0, r1 = br["r_plate"]
     rs = math.sqrt(R ** 2 - yg ** 2)
     pad = br["pad"]
+    closed = br.get("closed", False)
     dpt = math.asin(pad["chord"] / 2 / R)
     data = {u: np.load(Path(run_dir) / f"sig_{u}.npz") for u in UNITS}
     out = {}
@@ -143,21 +147,35 @@ def hotspots(case, run_dir):
                         v = profile(G[0], G[1][:, 1], p0, d, [5 / cosa, 15 / cosa], tol=0.8)
                         if v is not None:
                             add(f"GUS_ROOT {tag} z{zz:.0f}", u, type_a(v))
-                    # gusset free bottom edge at the plate end (type b, radial, towards the shell)
-                    add(f"GUS_EDGE {tag}", u, (lambda v: v if v is None else type_b(v))(
-                        profile(G[0], G[1][:, 1], r0 * er + sg * yg * et + zp * ez, -er, [4, 8, 12])))
+                    # gusset free bottom edge at the plate end (type b, radial, towards the shell); closed bracket: welded
+                    if not closed:
+                        add(f"GUS_EDGE {tag}", u, (lambda v: v if v is None else type_b(v))(
+                            profile(G[0], G[1][:, 1], r0 * er + sg * yg * et + zp * ez, -er, [4, 8, 12])))
                     # plate beside the gusset (type a, tangential) along r, and plate inner edge (type b)
                     rr = np.unique(np.round(L[0][np.abs((L[0] - sg * yg * et) @ et) < 0.6] @ er, 2))
                     for r in rr:
-                        if r < r0 + 1 or r > r1 - 1:
+                        if r < (rs if closed else r0) + 1 or r > r1 - 1:
                             continue
                         for side in (-1, 1):
                             v = profile(L[0], L[1][:, 1], r * er + sg * yg * et + zp * ez, side * et, [6, 18], tol=0.8)
                             if v is not None:
                                 add(f"PLATE_ROOT {tag} r{r:.0f} s{side:+d}", u, type_a(v))
-                    for side in (-1, 1):
+                    for side in (-1, 1) if not closed else ():
                         add(f"PLATE_EDGE {tag} s{side:+d}", u, (lambda v: v if v is None else type_b(v))(
                             profile(L[0], L[1][:, 1], r0 * er + sg * yg * et + zp * ez, side * et, [4, 8, 12])))
+                if closed:
+                    # plate at the plate-to-pad weld (type a, t 12, radial stress = local x) and pad above and below the
+                    # plate line (type a, t 8, axial stress), every 4 mm across the plate width
+                    for t in np.arange(-130.0, 130.1, 5.0):
+                        rin = math.sqrt(R ** 2 - t ** 2)
+                        p0 = rin * er + t * et + zp * ez
+                        v = profile(L[0], L[1][:, 0], p0, er, [6, 18], tol=1.5)
+                        if v is not None:
+                            add(f"PLATE_PAD B{k + 1} {lev} t{t:+.0f}", u, type_a(v))
+                        for sgz, nm in ((1, "PAD_ABOVE_PLATE"), (-1, "PAD_BELOW_PLATE")):
+                            v = profile(P[0], P[1][:, 0], p0, sgz * ez, [4, 12], tol=1.5)
+                            if v is not None:
+                                add(f"{nm} B{k + 1} {lev} t{t:+.0f}", u, type_a(v))
                 # pipe outside the pad edge (type a): top and bottom edges along the pad width, sides along its height
                 c = R * er
                 for zz, sgz, nm in ((pad["z0"] + pad["length"], 1, "PIPE_TOP"), (pad["z0"], -1, "PIPE_BOT")):
@@ -213,9 +231,12 @@ if __name__ == "__main__":
     ap.add_argument("run_dir")
     ap.add_argument("--series", nargs="*", default=[])
     ap.add_argument("--cat", type=float, default=90.0)
+    ap.add_argument("--closed", action="store_true", help="proposal A: base plate extended to the pad and welded")
     ap.add_argument("--out", default="runs/C1-BB-hotspot.json")
     a = ap.parse_args()
     case = load("cases/C1.toml")
+    if a.closed:
+        case.raw["bottom"]["bracket"]["closed"] = True
     coef = hotspots(case, a.run_dir)
     fam = {}
     for n, c in coef.items():

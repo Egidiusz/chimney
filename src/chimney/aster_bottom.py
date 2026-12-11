@@ -54,9 +54,10 @@ for name in NAMES:
     ex = [_F(CHARGE=bc), _F(CHARGE=comb(name))] + ([_F(CHARGE=gload)] if S.get("gravity", True) else [])
     # wind on the modelled length (about 1.5 kN in all) is left out: it is small against the top forces
     # fine mesh (thin columns next to 4 mm ones, 600k dofs): MUMPS flags a near-singular pivot and a residual of
-    # 1.04e-6; the singularity detection is switched off, RESI_RELA 1e-5, and equilibrium is checked on the bolt
+    # 1.04e-6 (5e-5 with the closed bracket); singularity detection off, iterative refinement forced, RESI_RELA
+    # 1e-4, and equilibrium is checked on the bolt
     # reactions afterwards
-    kws = {"SOLVEUR": _F(METHODE="MUMPS", NPREC=-1, RESI_RELA=1e-5)} if S.get("no_singular_check") else {}
+    kws = {"SOLVEUR": _F(METHODE="MUMPS", NPREC=-1, RESI_RELA=1e-4, POSTTRAITEMENTS="FORCE")} if S.get("no_singular_check") else {}
     res = MECA_STATIQUE(MODELE=model, CHAM_MATER=mater, CARA_ELEM=cara, EXCIT=ex, **kws)
     res = CALC_CHAMP(reuse=res, RESULTAT=res, CONTRAINTE="SIGM_ELNO", FORCE="REAC_NODA")
     row = {}

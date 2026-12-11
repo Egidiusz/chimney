@@ -475,3 +475,23 @@ lug stress crosses the welds into the pad (load-carrying Tee joint).
   (29.2 MPa), Miner 0.004 on the EN 1991-1-4 B.3 gust spectrum.
 - Result: the B-B brackets do not survive guide impacts of any size that the model produces; they pass only if
   the pipe never touches the guides. Hot-spot ranges of the bursts exceed 2 fy, so the numbers only rank.
+
+## 2026-12-11 C1 B-B proposal A: base plate extended to the pad and welded (bottom.py [bracket] closed)
+
+- Jan chose proposal A (sketch /mnt/project-files/c1/bb_proposal_A.png, outside git). M2 option bracket.closed:
+  the 12 mm plate runs from the shell (mid-surface) to r 680, its inner edge on the shell nodes at z_plate,
+  gussets welded to it over their full length. Runs with case.raw override closed = true (the case file keeps
+  the drawn bracket until Jan adopts A).
+- Static (coarse, design W000-W270): surface peaks gusset 135-144 MPa (was 357-436), plate 293-310 at the bolt
+  nodes (was 368-443), pad 164-173, pad edge 122-130 (was 69-74), pipe 53-56; bolts tension at most 3.8 kN, shear
+  4.6 kN; LBA 27.6 (was 18.1). MNA not rerun.
+- Fine mesh (MUMPS residual 4.9e-5 on one case: iterative refinement forced, RESI_RELA 1e-4; bolt reactions
+  balance the unit loads). B-B stiffness: 1 kN tangential moves the top 0.0031 mm (was 0.049); rotational
+  1251 kNm/rad about x (was 865), 35 284 about y (was 25 070).
+- Hot spots (category 90, gamma_Mf 1.25): largest per unit load plate beside the gusset near the inner bolt
+  (31 MPa/kNm about x); tangential force at most 4.7 MPa/kN (was 38). Wind: 25.6 MPa characteristic, below the
+  cut-off 29.2 even as a full range. Vortex, five seeds each: pinned B-B Miner at most 0.0009; with the new
+  rotational springs (bursts of 7-37 kN range at B-B) at most 0.24 (PLATE_ROOT next to the inner bolt).
+- New plate-to-pad weld, root (throat) on category 36: double fillet a 5.6 fails with the springs (Miner up to
+  2.4); a 7: 0.74; a 8: 0.38 (throat stress taken as 1.1 x the plate hot-spot stress). Full penetration removes
+  the root as a fatigue site; then the toe (0.24) governs.

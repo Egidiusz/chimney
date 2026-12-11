@@ -81,6 +81,12 @@ def mesh(case: Case) -> tuple[Mesh, dict]:
     dw = math.degrees(door["width"] / 2 / R)
     spec_t += [((door["theta"] + d + 180) % 360) - 180 for d in (-dw, dw)]
     spec_t += [-90.0, 90.0]
+    closed = br.get("closed", False)
+    hf0 = B.get("mesh_fine") or h
+    tt0 = _lines(-br["w_plate"] / 2, br["w_plate"] / 2, hf0, [-br["y_gusset"], br["y_gusset"], *[b[1] for b in br["bolts"]]])
+    if closed:  # shell lines where the inner edge of the extended plate meets the shell
+        for tb in br["thetas"]:
+            spec_t += [ang0(tb + math.degrees(math.asin(t / R))) for t in tt0]
     pad = br.get("pad")
     if pad:
         dpt = math.degrees(math.asin(pad["chord"] / 2 / R))
@@ -177,12 +183,26 @@ def mesh(case: Case) -> tuple[Mesh, dict]:
         r0, r1 = br["r_plate"]
         hb = hf or h
         rr = _lines(rs, r1, hb, [r0, *[b[0] for b in br["bolts"]]])
-        tt = _lines(-br["w_plate"] / 2, br["w_plate"] / 2, hb, [-br["y_gusset"], br["y_gusset"], *[b[1] for b in br["bolts"]]])
-        rp = rr[rr >= r0 - 1e-6]
+        tt = tt0
         pnode = {}
-        for a, r in enumerate(rp):
+        if closed:
+            # proposal A: the plate runs from the shell (mid-surface) to r1 and is welded to the pad; in each
+            # column t the part r < r0 is stretched from rs to the shell radius sqrt(R^2 - t^2)
+            rp = rr
             for b_, t in enumerate(tt):
-                pnode[(a, b_)] = m.add_node(*(r * er + t * et + np.array([0, 0, zp])))
+                rin = math.sqrt(R ** 2 - t ** 2)
+                col = int(np.argmin([abs(ang(math.degrees(x) - (tb + math.degrees(math.asin(t / R))))) for x in th]))
+                for a, r in enumerate(rp):
+                    if a == 0:
+                        pnode[(a, b_)] = node[col, jz0]
+                        continue
+                    rm = r if r >= r0 - 1e-6 else rin + (r - rs) * (r0 - rin) / (r0 - rs)
+                    pnode[(a, b_)] = m.add_node(*(rm * er + t * et + np.array([0, 0, zp])))
+        else:
+            rp = rr[rr >= r0 - 1e-6]
+            for a, r in enumerate(rp):
+                for b_, t in enumerate(tt):
+                    pnode[(a, b_)] = m.add_node(*(r * er + t * et + np.array([0, 0, zp])))
         for a in range(len(rp) - 1):
             for b_ in range(len(tt) - 1):
                 c = m.add_cell("QUAD4", (pnode[(a, b_)], pnode[(a + 1, b_)], pnode[(a + 1, b_ + 1)], pnode[(a, b_ + 1)]))
@@ -202,7 +222,7 @@ def mesh(case: Case) -> tuple[Mesh, dict]:
                 for b_, j in enumerate(rows):
                     if a == 0:
                         gnode[(a, b_)] = node[col, j]
-                    elif b_ == 0 and r >= r0 - 1e-6:
+                    elif b_ == 0 and (closed or r >= r0 - 1e-6):
                         gnode[(a, b_)] = pnode[(int(np.argmin(abs(rp - r))), bt)]
                     elif a == len(rr) - 1:
                         gnode[(a, b_)] = gnode[(a, 0)] if b_ > 0 else m.add_node(*(r * er + ty * et + np.array([0, 0, zp])))

@@ -86,4 +86,8 @@ Sensitivity (LOG 2026-12-11): the bursts appear with modes to 150 Hz and stiff c
 bracket rotational stiffness at B-B; without the modes above 50 Hz they vanish. Hot spots on the refined M2
 (Jan chose to design B-B for the bursts): the brackets fail in fatigue under any guide contact (Miner 18 for
 taps at 5 m/s, up to 3300 with bursts), at the gusset free edge and base plate inner edge, because they bend
-out of plane under tangential force. Next: a design change at B-B, to agree with Jan.
+out of plane under tangential force. Proposal A (Jan's choice, 2026-12-11): base plate extended to the pad and
+welded, gussets welded to it over their length. With A every hot spot passes under the bursts (Miner at most
+0.24 with the bracket springs), wind is below the cut-off, static peaks drop by about two thirds, LBA 27.6.
+The new plate-to-pad weld needs full penetration (or at least a = 8 double fillet, Miner 0.38): a 5.6 fails at
+the root. To confirm with Jan; then put A in the case file and rerun the MNA.
