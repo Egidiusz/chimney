@@ -557,3 +557,14 @@ toe of the top-ring weld of the base chair (to be confirmed), which is the hot s
 from R4 (gamma_Mf 1.0, mean S-N taken as 1.4 x characteristic stress, N per E.10): rib factor 3: 0.2-0.6 yr;
 5: 0.8-2.8 yr; 10: 6.7-23 yr (anchors-only / bedded). The time from erection to collapse, if known, calibrates the
 effective rib reduction.
+
+## 2026-12-11 C2 back-calculation of the rib reduction from the 24-year life (Jan: collapse after about 24 years)
+
+Ring upper toe hot spot (R4), mean values (gamma_Mf 1.0, S-N 1.4 x category 90), method 2 amplitude and E.10 cycles
+per terrain category (vb0 26, z_top 60 m above the terrain). Reduction factor on the no-credit amplitude that gives
+Miner 1 in 24 years, anchors-only / bedded bound (top amplitude in brackets):
+0: 19 / 13 (73 / 109 mm); I: 18 / 12; II: 15 / 10 (90 / 135 mm); III: 8 / 5 (167 / 250 mm); IV: 3 / 2 (441 / 660 mm).
+The method 2 amplitude hardly changes with terrain (lock-in at Sc 1.1, 1309-1387 mm); the cycle count does
+(N50 3.3e7 in 0, 1.1e7 in II, 9e4 in IV) through vcrit / v0 in (E.10). The ANB factor 3 is reproduced only in
+terrain IV; in II the ribs would have had to reduce the amplitude about 10 to 15 times. Several assumptions sit on
+this (mean S-N, gusset layout, E.10 counting, method 2 not calibrated), so it is an indication, not a calibration.
