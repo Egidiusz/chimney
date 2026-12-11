@@ -19,6 +19,8 @@ Checks (EN 1993-1-8:2005):
 Fatigue (EN 1993-1-9, gamma_Mf 1.25, D18): weld throat stress ranges against category 36 (36*, taken as 36, the
 lowest category, for every weld at B-B); wind: the full characteristic stress as the range against the cut-off
 (as R4); vortex: Miner sum on the rainflow ranges of the lateral force at B-B (scripts/bb_vortex.py).
+D21 (closed bracket): gusset-plate weld from the pad face to r1; plate-to-pad double fillet a_plate_pad carrying the
+whole bracket force (strength only; its fatigue is in scripts/bb_hotspot.py).
 Not calibrated: hand checks on model forces; no reference.
 """
 import argparse
@@ -79,6 +81,11 @@ def weld_forces(f, h_g, l_gp, pad_h, pad_b):
     return {"gusset-pad": gp, "gusset-plate": gb, "pad-pipe": pp}
 
 
+def plate_pad_force(f, l_pp):
+    """D21 plate-to-pad double fillet: the whole bracket force through it (conservative), N/mm per fillet."""
+    return math.sqrt(f["V"] ** 2 + f["Hr"] ** 2 + f["Ht"] ** 2) / (2 * l_pp)
+
+
 THROATS = {"gusset-pad": 0.7 * 8.0, "gusset-plate": 0.7 * 10.0, "pad-pipe": 0.7 * 8.0}
 
 
@@ -91,44 +98,55 @@ def main():
     seg = case.segments[0]
     r_face = seg.d_outer / 2 + br["pad"]["t"]
     z_lever = br["h_gusset"] / 2
-    geo = dict(h_g=br["h_gusset"], l_gp=br["r_plate"][1] - br["r_plate"][0], pad_h=br["pad"]["length"],
-               pad_b=br["pad"]["chord"])
+    closed = br.get("closed", False)
+    r_in = (seg.d_outer / 2 + br["pad"]["t"]) if closed else br["r_plate"][0]
+    geo = dict(h_g=br["h_gusset"], l_gp=br["r_plate"][1] - r_in, pad_h=br["pad"]["length"], pad_b=br["pad"]["chord"])
+    if closed:  # D21: plate-to-pad double fillet a_plate_pad along the curved inner edge
+        THROATS["plate-pad"] = br["a_plate_pad"]
+        l_pp = 2 * r_face * math.asin(br["w_plate"] / 2 / r_face)
     des = json.load(open("runs/C1-R5-pad.json"))["cases"]
     rng = json.load(open("runs/C1-R5-ranges.json"))["cases"]
     checks = []
     allb = [b for c in des.values() for b in c["bolts"]]
     checks += bolt_checks(allb, br["t_plate"])
     worst = {k: 0.0 for k in THROATS}
+    if closed:
+        worst["plate-pad"] = 0.0
     for c in des.values():
         for side in (1, -1):
-            wf = weld_forces(bracket_forces(c["bolts"], side, r_face, z_lever), **geo)
+            bf = bracket_forces(c["bolts"], side, r_face, z_lever)
+            wf = weld_forces(bf, **geo)
+            if closed:
+                wf["plate-pad"] = plate_pad_force(bf, l_pp)
             for k in worst:
                 worst[k] = max(worst[k], wf[k])
     for k, fw in worst.items():
         checks.append(Check(f"fillet weld {k}", fw, FVWD * THROATS[k], "N/mm", "B-B",
-                            f"4.5.3.3, a = {THROATS[k]:.1f} mm (assumed 0.7 t_min)"))
+                            f"4.5.3.3, a = {THROATS[k]:.1f} mm" + (" (D21)" if k == "plate-pad" else " (assumed 0.7 t_min)")))
     # fatigue, wind: full characteristic as the range, cut-off of category 36
     cut = 0.405 * 36.0 / VT.GAMMA_MF
     wk = {k: 0.0 for k in THROATS}
     for name in ("K000", "K090", "K180", "K270"):
         for side in (1, -1):
-            wf = weld_forces(bracket_forces(rng[name]["bolts"], side, r_face, z_lever), **geo)
+            bf = bracket_forces(rng[name]["bolts"], side, r_face, z_lever)
+            wf = weld_forces(bf, **geo)
+            if closed:
+                wf["plate-pad"] = plate_pad_force(bf, l_pp)
             for k in wk:
-                wk[k] = max(wk[k], wf[k] / THROATS[k])
+                if k in wf:
+                    wk[k] = max(wk[k], wf[k] / THROATS[k])
     for k, s in wk.items():
         checks.append(Check(f"fatigue wind, weld {k}, below cut-off", s, cut, "MPa", "B-B", "category 36, gamma_Mf 1.25"))
-    for g, label in (("PAD_EDGE", "pipe at pad edge"), ("SUPB_W1", "pad at gusset root"), ("GUSSET", "gusset (M2 peak)"),
-                     ("PLATE", "base plate (M2 peak)")):
-        pe = max(rng[n][g][lv][0] for n in ("K000", "K090", "K180", "K270") for lv in ("SUP", "INF"))
-        checks.append(Check(f"fatigue wind, {label}, below cut-off", pe, cut, "MPa", "B-B",
-                            "von Mises surface of M2, category 36"))
+    # base metal at the weld toes: hot-spot method on the refined M2, scripts/bb_hotspot.py (supersedes the
+    # von Mises screening of the coarse mesh)
     # fatigue, vortex: stress per kN of lateral force at B-B, worst direction and bracket
     per_kn = {k: 0.0 for k in THROATS}
     for name in ("HX1", "HY1"):
         for side in (1, -1):
             wf = weld_forces(bracket_forces(rng[name]["bolts"], side, r_face, z_lever), **geo)
             for k in per_kn:
-                per_kn[k] = max(per_kn[k], wf[k] / THROATS[k])
+                if k in wf:
+                    per_kn[k] = max(per_kn[k], wf[k] / THROATS[k])
     for g, label in (("PAD_EDGE", "pipe at pad edge"), ("SUPB_W1", "pad at gusset root"), ("GUSSET", "gusset (M2 peak)"),
                      ("PLATE", "base plate (M2 peak)")):
         per_kn[label] = max(rng[n][g][lv][0] for n in ("HX1", "HY1") for lv in ("SUP", "INF"))

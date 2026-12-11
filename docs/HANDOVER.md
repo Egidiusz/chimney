@@ -89,5 +89,5 @@ taps at 5 m/s, up to 3300 with bursts), at the gusset free edge and base plate i
 out of plane under tangential force. Proposal A (Jan's choice, 2026-12-11): base plate extended to the pad and
 welded, gussets welded to it over their length. With A every hot spot passes under the bursts (Miner at most
 0.24 with the bracket springs), wind is below the cut-off, static peaks drop by about two thirds, LBA 27.6.
-The new plate-to-pad weld needs full penetration (or at least a = 8 double fillet, Miner 0.38): a 5.6 fails at
-the root. To confirm with Jan; then put A in the case file and rerun the MNA.
+Jan adopted A with a double fillet a = 8 (D21, Miner 0.38 at the root); in the case file. MNA with the closed
+bracket passes (beyond 2.5); bolts and welds at most 0.12. B-B is closed.

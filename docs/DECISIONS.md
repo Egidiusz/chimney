@@ -234,6 +234,18 @@ door frame not modelled. Pad pos 20 under the B-B brackets: envelope 322 mm high
 least the pipe thickness, 8 mm, from 36 mm below the base plate to 36 mm above the gusset tops (Jan,
 2026-12-10; the BOM 152 x 130 is superseded).
 
+### D21. Support B-B closed to the pad (decided 2026-12-11, Jan)
+
+**Decision:** the base plate pos 18 of each B-B bracket is extended from r 520 to the pad pos 20, its inner edge
+cut to the pad, joined to the pad by a double fillet weld a = 8 mm, and the gussets pos 19 are welded to it over
+their full length (proposal A, sketch bb_proposal_A.png in the project files). Plate 12 mm, gussets 10 mm,
+bolts 4 x M16 8.8 unchanged.
+
+Basis: LOG 2026-12-11. The drawn bracket fails in fatigue under any guide contact (gusset free edge and plate
+inner edge bend out of plane); with A every weld toe passes (Miner at most 0.24, category 90) and the new weld
+root passes with a = 8 (0.38, category 36); a 5.6 fails (2.4). The throat equals the pad thickness: welding
+procedure to suit.
+
 ## Working assumptions in R4 (Claude, 2026-12-09; open to change by Jan)
 
 - cs cd = 1.0, although Annex B gives 0.97 for C1: the pipe does not have the shape of figure 6.1 and the

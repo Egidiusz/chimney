@@ -495,3 +495,12 @@ lug stress crosses the welds into the pad (load-carrying Tee joint).
 - New plate-to-pad weld, root (throat) on category 36: double fillet a 5.6 fails with the springs (Miner up to
   2.4); a 7: 0.74; a 8: 0.38 (throat stress taken as 1.1 x the plate hot-spot stress). Full penetration removes
   the root as a fatigue site; then the toe (0.24) governs.
+
+## 2026-12-11 D21 adopted: B-B closed to the pad, plate-to-pad double fillet a = 8 (Jan)
+
+- Case file: [bottom] bracket closed = true, a_plate_pad = 8; CASES.md and DECISIONS.md D21. runs/C1-R5-pad.json and
+  runs/C1-R5-ranges.json now hold the closed-bracket results.
+- MNA W090 with the closed bracket: converged beyond load factor 2.5 (stopped there for time); LS1 passes.
+- bb_checks (closed): bolts tension 0.042, shear 0.077, interaction 0.077; welds gusset-pad 0.12, gusset-plate 0.02,
+  pad-pipe 0.04, plate-pad (a 8, whole bracket force) 0.04; weld throats under wind below the category 36 cut-off
+  (largest 0.17). The von Mises screening of coarse-mesh peaks is dropped (superseded by bb_hotspot).

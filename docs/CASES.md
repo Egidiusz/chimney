@@ -39,6 +39,8 @@ plate (1.4307).
 
 - Fixed support B-B: two brackets of 12 mm and 10 mm plate (pos 18, 19) on 5 mm pads (pos 20), at
   about z = 2.49 m above the bottom; 520 mm from the axis to the bearing face.
+  Design change (D21): base plate extended to the pad pos 20 and joined to it by a double fillet a = 8 mm,
+  gussets welded to the plate over their full length; pad pos 20 322 x 276 x 8 (D20).
 - Guides C-C ("crochet"), two per level at 180 deg on the X1 plane, three levels (six sets). On the pipe:
   radial lug pos 21 (15 mm, 145 mm stand-off, about 270 mm along the axis, 4.6 kg) with T-head pos 22
   (15 mm, 270 x 100). On the tower: 8 mm plate pos 23 (170 wide, 4 x M12x60 8.8 to the tower beam),
