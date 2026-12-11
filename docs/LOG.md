@@ -517,3 +517,5 @@ Ovalling (F.5) n0 1.4 / 1.7 / 2.3 / 2.8 Hz for t 5 / 6 / 8 / 10, vcrit,ov 12 / 1
 investigated for every thickness. The data sheet already lists "spiral protrusions or rings for vortices".
 
 Jan (same day): C4 is a past quotation, not won; no runs. The screening above is the answer to compare with his.
+
+Jan's quotation answer: no strakes, a top ring fitted anyway. Agrees with the screening for bending; one top ring alone was not checked against ovalling of the 22.5 m free length.

@@ -94,5 +94,5 @@ bracket passes (beyond 2.5); bolts and welds at most 0.12. B-B is closed.
 C4 (2026-12-11, thread "Decide whether new stack needs strakes"): stainless stack ID 3000, 29 m, in a structure
 (support brackets, one guide, 22.5 m free top), from data sheet C2RO-FEL3-255-DS-034 rev 2. Only question: are
 strakes required. Case read, checks K1-K4 and runs C4-R1 to R3 proposed (`docs/PLAN.md` section 9, D36-D40); not to be run:
-Jan (2026-12-11) says it is a past quotation that was not won; he only wants to know if his answer then was right. Screening (LOG): bending vortex out of range with rigid supports (vcrit 77 m/s); depends on the
+Jan (2026-12-11) says it is a past quotation that was not won; he only wanted to know if his answer then was right. His answer (no strakes, top ring) agrees with the screening; closed. Screening (LOG): bending vortex out of range with rigid supports (vcrit 77 m/s); depends on the
 structure's lateral stiffness at the guide; ovalling criterion fails for every thickness, so rings (or strakes).
