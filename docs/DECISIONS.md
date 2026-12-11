@@ -265,7 +265,8 @@ Recommendations are Claude's; nothing is decided until Jan answers.
   credit. R3 reports both (no credit; amplitude / 3) and uses cf = 1.4 in the rib zone.
 - **D24. Ground level.** The base at +5000 is taken 5 m above the terrain, so qp is evaluated from
   z = 5 m to 60 m.
-- **D25. Gust factor.** Annex B procedure 1 (ANB 6.3.1). Open: with the aerodynamic damping of (F.18)
+- **D25. Gust factor (decided 2026-12-11, Jan).** Annex B with delta = delta_s + delta_a (F.18) for design; the
+  figure D.3 ANB variant (delta_s only) reported alongside as the conservative bound. Background: Annex B procedure 1 (ANB 6.3.1). Was open: with the aerodynamic damping of (F.18)
   (delta_a 0.087, cs cd 0.97) or without it, as figure D.3 ANB was drawn (delta 0.012, cs cd 1.33). R3 is
   run both ways; meridional buckling passes with delta_a (0.88) and fails without (1.19).
   Figure D.3 ANB reproduced (terrain II, 11 points read off the chart, LOG 2026-12-11): Annex B with delta = 0.012
