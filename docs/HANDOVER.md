@@ -103,7 +103,11 @@ flange plates. Work on branch claude/project-thread-v7abpw (not merged to main).
 C5 (2026-12-11, thread "Assess stack design 19344AA"): 48 m self-supporting S235 stack ID 2000 (RF 19344 AA rev 1,
 2003), 15/10/8 mm, cone base, two bolted flanges, no strakes or damper. Case read (`docs/CASES.md`, `cases/C5.toml`,
 assumptions D41-D47). Screening S1 (LOG): f1 1.01 Hz, vcrit 11.3 m/s, Sc 2.0: vortex amplitude 974 mm against 202
-(4.8x), fatigue Miner 1e3-1e6 at every detail; ovalling fails; along-wind strength passes (buckling 0.57, 0.81
+(4.8x), fatigue Miner 1e3-1e6 at every detail; ovalling open; along-wind strength passes (buckling 0.57, 0.81
 without delta_a; anchors 0.50-0.73 with both rings). Verdict: not acceptable as drawn; strakes or a damper needed.
-Waiting for Jan: new or existing stack, site, mitigation choice; runs C5-R2 to R6 proposed (PLAN section 10).
+Existing stack (Jan); original note rev 0 2002-12-17 compared (LOG): it used NBN B 03-002, a linear vortex formula
+(171 mm) and an allowable fatigue stress of 66.8 MPa; with EN 1993-1-9 even 171 mm gives Miner 30-1000. Ovalling
+in S1 ignored the rings (7-10 m apart): open, not failed. Proposed: inspection of the base chair, the cone weld at
++3.2 m, the C-C flange (bolts, gusset ends) and thickness gauging. Waiting for Jan: inspection, site, mitigation;
+runs C5-R2 to R6 proposed (PLAN section 10).
 Branch claude/project-thread-qjqgsx (main + C2 branch merged).
