@@ -268,6 +268,9 @@ Recommendations are Claude's; nothing is decided until Jan answers.
 - **D25. Gust factor.** Annex B procedure 1 (ANB 6.3.1). Open: with the aerodynamic damping of (F.18)
   (delta_a 0.087, cs cd 0.97) or without it, as figure D.3 ANB was drawn (delta 0.012, cs cd 1.33). R3 is
   run both ways; meridional buckling passes with delta_a (0.88) and fails without (1.19).
+  Figure D.3 ANB reproduced (terrain II, 11 points read off the chart, LOG 2026-12-11): Annex B with delta = 0.012
+  alone and n1 = 1000 b / h^2 (F.3) gives the chart values within 0.01; with any delta_a the values fall to
+  0.92-1.02. So the chart leaves the aerodynamic damping out (it could not include it: no mass per metre is assumed).
 - **D26. Bolts and chair.** Grades and gusset count are not on the drawing. Needed from Jan, or
   assumed: flange bolts A2-70, anchors 8.8, two gussets per anchor (112).
 - **D27. Seismic.** Left out (not raised by Jan); wind governs a 32 t steel stack in Belgium.

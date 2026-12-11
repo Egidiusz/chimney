@@ -493,3 +493,20 @@ base (drawing 31.7 t with the base chair).
     done yet.
 - Not done: ovalling stresses and rings (K11), flange plate and prying (K8), base chair plates (K9), thickness steps
   as shell junctions (K6). Not calibrated: method 2 amplitude, detail categories (recalled), B.3 spectrum (recalled).
+
+## 2026-12-11 Figure D.3 ANB reproduced (hand, wind.structural_factor)
+
+Terrain II, vb 26 m/s, points read off the curves at h = 100 m and b = 10 m. Annex B procedure 1, zs = 0.6 h,
+n1 = 1000 b / h^2 (F.3, eps1 1000, Ws/Wt 1), delta = 0.012:
+
+| chart | b (m) | h (m) | n1 (Hz) | delta 0.012 | + delta_a (b/t 200) | + delta_a (b/t 400) |
+|---|---|---|---|---|---|---|
+| 2.00 | 2.85 | 100 | 0.285 | 2.018 | 0.986 | 0.922 |
+| 1.60 | 4.54 | 100 | 0.454 | 1.603 | 1.016 | 0.949 |
+| 1.30 | 6.91 | 100 | 0.691 | 1.300 | 1.013 | 0.957 |
+| 1.10 | 10.0 | 100 | 1.000 | 1.101 | 0.983 | 0.946 |
+| 1.00 | 10.0 | 77.8 | 1.652 | 1.007 | 0.957 | 0.936 |
+| 0.95 | 10.0 | 58.6 | 2.912 | 0.953 | 0.937 | 0.928 |
+
+(all 11 points within 0.01 without delta_a; delta_a by F.18 with cf 1.0 and a steel shell of b/t 200 or 400.)
+This also validates wind.structural_factor against the chart for these points.
