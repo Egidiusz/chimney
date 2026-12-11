@@ -247,3 +247,24 @@ least the pipe thickness, 8 mm, from 36 mm below the base plate to 36 mm above t
 - Meridional buckling by EN 1993-1-6:2007 with Cx = 0.6 (long cylinder, Cxb = 1); the 2025 comparison is not
   possible yet because shell-buckling covers medium-length cylinders only.
 - DN700 PN10 bolt circle 840 mm, 24 x M27 (EN 1092-1, from memory).
+
+## Case C2 (open, proposed 2026-12-11)
+
+Recommendations are Claude's; nothing is decided until Jan answers.
+
+- **D21. Material.** 1.4307 to EN 1993-1-4 table 2.1: hot-rolled plate fy 200 MPa (cold-rolled strip
+  up to 8 mm 220), E 200 000 MPa, density 7900 kg/m3. Recommended: 200 MPa for every course
+  (conservative, product form unknown). EN 1993-1-6:2007 has no rules specific to stainless; the
+  buckling checks use fy and E as for carbon steel, which the report states. Confidence 6/10.
+- **D22. Damping.** Table F.2 welded stack without lining or insulation, delta_s = 0.012, with the
+  1.5 and 2 times sensitivity of D6.
+- **D23. Ribs.** EN 1991-1-4 has no rule for vertical fin spoilers. Recommended: vortex check on the
+  bare cylinder (no credit); ribs as mass, and as drag with cf of the bare cylinder on the outer
+  diameter plus the fin area projected (conservative). If K3 fails, the report says the verdict hangs on
+  the ribs. Confidence 5/10 on the drag treatment.
+- **D24. Ground level.** The base at +5000 is taken 5 m above the terrain, so qp is evaluated from
+  z = 5 m to 60 m.
+- **D25. Gust factor.** Annex B (the Belgian annex choice, as for C1).
+- **D26. Bolts and chair.** Grades and gusset count are not on the drawing. Needed from Jan, or
+  assumed: flange bolts A2-70, anchors 8.8, two gussets per anchor (112).
+- **D27. Seismic.** Left out (not raised by Jan); wind governs a 32 t steel stack in Belgium.
