@@ -124,3 +124,10 @@ vcrit 29.8 m/s; passes only with the ANB rib factor 3 (buckling at the top guide
 hangs on the top mass and damping (top 55 kg instead of 80: 1.06 with ribs). Open:
 the top mass (detail G), guide drawing 37466-032-160 (play, levels; flange A sits at the middle guide), bolt tightening. Branch
 claude/project-thread-jqhrnu (C6 branch as base).
+C3 (2026-12-11, thread "Check lined 36 m stack"): self-supporting refractory-lined stack, ID 1780, 36.15 m, P265GH,
+two parts with a bolted flange, helical strakes on the top 5.67 m (raised part). Case read (`docs/CASES.md`), checks
+and runs proposed (PLAN section 9, D28-D35), not agreed. Waiting for Jan: blind or not, shell thicknesses, lining,
+flange, base, strakes, inlet. Work on branch claude/project-thread-vemunj, started from the C2 branch (v7abpw).
+Strake question answered 2026-12-11 (LOG): strakes or a damper needed in every variant (vortex fatigue Miner 400+
+at the base even in the best case); ovalling to be looked at. D33 replaced by Jan: no strakes assumed, to see whether
+they are needed. Next if Jan wants: strake design (height, pitch, drag), lining density confirmed, ovalling.

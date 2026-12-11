@@ -2,6 +2,49 @@
 
 Newest first. One entry per session or run: date, what was done, what it gave, where it is written up.
 
+
+
+
+## 2026-12-11 C3: Jan's vortex notebook compared (file not in git)
+
+Jan's own notebook (method 1 and 2, cycles; n1 1.10 Hz from Ansys, me 620 kg/m, delta_s 0.012, b 1.75 m) reproduced
+in Python: vcrit 10.69 m/s, Re 1.25e6, Sc 3.887, Ka 0.630, y_max 747 mm, N 1.12e8. The repository formulas with the
+same inputs give 746 mm (Iv at h above the base instead of at z_top - L1/2: Ka 0.634) and N 1.16e8 (v0 at h). His c2 uses
+b/L1 where E.1.5.3 has b/h (recalled); no effect here because c1 > 0 (Sc < 4 pi Ka) makes c2 negligible. Method 1:
+the c_lat elseif repeats "< 0.83" (should be < 1.25); no effect here, vcrit / vm(L1) = 0.31. L1 = 18 m is not iterated
+with table E.4: iterated L1 = 11.3 m, y_F 244 mm instead of 316 (method 1 is not applicable under the ANB anyway).
+Open input differences: b 1.75 against OD 1.80 (ID 1780 + 2 x 10), wind heights from datum (ground 5.75 m below the
+base?) against base at grade, delta_s 0.012 against 0.030 for a lined stack (D29).
+
+## 2026-12-11 C3 strake question (scripts/c3_strakes.py, cases/C3.toml)
+
+Jan: quotation for a new stack like the sketch, not blind; only question whether strakes are needed; shell 10 mm over the
+full height, lining 80 mm at "450 kg/m" (read as kg/m3, 192 kg/m; 450 kg/m per metre run as a variant), no strakes
+assumed. Ladder 20 kg/m and design life 50 years assumed; base rigid; fatigue at the shell to base plate weld and a girth
+weld at 2 m, both category 71. selfsupporting.py run on 8 variants (t 10 / 8.5 corroded, lining kg/m3 / kg/m, delta_s
+0.030 / 0.012). Case mass now includes [lining] and [attachments] (case.py).
+
+| t | lining | f1 (Hz) | vcrit (m/s) | Sc (0.030) | y_max 0.030 / 0.012 (mm) | limit | vortex Miner at the base, 0.030 |
+|---|---|---|---|---|---|---|---|
+| 10 | 192 kg/m | 1.147 | 11.5 | 9.7 | 183 / 768 | 180 | 1.7e3 |
+| 8.5 | 192 kg/m | 1.116 | 11.2 | 8.7 | 245 / 791 | 180 | 4.4e3 |
+| 10 | 450 kg/m | 0.971 | 9.7 | 13.5 | 106 / 690 | 180 | 433 |
+| 8.5 | 450 kg/m | 0.931 | 9.3 | 12.5 | 118 / 710 | 180 | 620 |
+
+Answer: strakes (or a damper) are needed in every variant. The amplitude limit 0.10 b fails except with the heavy
+lining at delta 0.030, and vortex fatigue fails everywhere by a factor 400 or more (about 1e8 cycles at vcrit 9-12 m/s;
+the range must stay under the cut-off, about 23 MPa with gamma_Mf 1.25, i.e. a tip amplitude of about 20 mm). Strength
+and buckling under wind pass (buckling 0.39-0.51); buckling with the vortex inertia load fails at delta 0.012. Ovalling:
+vcrit,ov 41 m/s (35 corroded) below 1.25 vm(h) 43.5 m/s, so ovalling has to be looked at (lining stiffness not credited).
+Not calibrated: method 2 amplitude near Sc / (4 pi Ka) = 1 is very sensitive to Sc; table F.2 values recalled.
+
+## 2026-12-11 C3 set up (no runs)
+
+Case C3 read from an elevation sketch and Jan's design data (CASES C3). Check list and run list proposed
+(PLAN section 9), open choices D28-D35. Branch claude/project-thread-vemunj from claude/project-thread-v7abpw (C2),
+because C3 uses the cantilever and Annex B code from C2. Note: D21 has two meanings across branches (main: B-B
+support; C2 branch: material).
+
 ## 2026-12-09, M0 in 3D and C1 run R4 (static load cases and hand checks)
 
 - M0 is now a 3D beam (6 dof per node, eccentric elbow as a rigid mass, static solver). R2 repeated: all 15

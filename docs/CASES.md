@@ -10,6 +10,7 @@ goes in `cases/<id>.toml` once the format is agreed. Client drawings are not in 
 | C2 | BR 16174 AA rev 4 (layout, 2000; plot 2014) | R1-R3 done; blind verdict (failure) matches the known outcome |
 | C5 | RF 19344 AA rev 1 (general arrangement, 2003; plot 2014) | read 2026-12-11; screening S1 done: fails on vortex shedding |
 | C7 | 37466-700-001 rev D (pipe, as built 2026-11-27), 37466-032-002 rev 02 (tower) | S1 and R2 done 2026-12-11: passes only with the ANB rib credit; top mass and guide play open |
+| C3 | elevation sketch (no number) and design data from Jan, 2026-12-11 | quotation; strake question answered (strakes needed), details not given |
 
 ## C1: flue stack Ø711 carried in a lattice tower
 
@@ -228,3 +229,36 @@ over the top 3 m: 0.098 b high, 0.80 b long. This is the ANB figure E.7 arrangem
 
 **Not on the drawings:** flue gas temperature, insulation, site and terrain, guide detail and play, bolt
 tightening, foundation, and the level of the pipe base relative to the tower base.
+## C3: self-supporting stack, inside diameter 1780, 36.15 m, P265GH, refractory lined
+
+Read on 2026-12-11 from an elevation sketch without document number and the design data Jan gave in the
+thread; site basis from a client specification page (section 4.3 Wind). Values marked (?) are read off the
+sketch or inferred.
+
+**Design data (Jan).**
+
+| Item | Value |
+|---|---|
+| Inside diameter | 1780 mm (steel shell, ?: the sketch marks "1750 B.D." at the top) |
+| Height | 36 150 mm, base at +5.750 (at grade, ?) to top +41.900 |
+| Parts | 2, joined by bolted flanges (joint level not on the sketch) |
+| Material | P265GH |
+| Corrosion allowance | 1.5 mm, inside |
+| Design temperature | shell -20 to +60 C; flue gas 471 C, shell held at 60 C or less by the refractory lining |
+| Internal overpressure | 0.0125 MPa (12.5 kPa) |
+| Weld joint factor | 0.85 |
+| Ladder | over the full height |
+| Wind | EN 1991-1-4, terrain I, vb,0 = 25 m/s, cdir = 1, cseason = 1 |
+
+**Sketch.** Top 5.670 m marked "verhoogd" (raised), with helical strakes (three starts, ?) over that part;
+the years 1957 and 1975 beside it suggest an existing stack raised in 1975 (?). Side inlet at about 9.3 m above
+the base (dimension 9322, ?), a small door near the base, a base pedestal 150 high (?), and a mark that may be
+the flange joint between the inlet and the base (?).
+
+**Jan 2026-12-11.** New stack like the sketch (quotation), not blind; shell 10 mm over the full height; lining 80 mm
+at 450 kg/m (read as kg/m3); question only whether strakes are needed, so no strakes assumed. Case file `cases/C3.toml`.
+
+**Missing for the full checks.** Shell thickness per course (new, before the 1.5 mm allowance), part lengths and the
+flange level, flange and bolt details, base (chair or plate, anchors), lining thickness, density and how it is
+held, strake geometry (height, pitch, starts), inlet and door sizes and levels, ladder type and mass, and the
+foundation (rigid or a rotational stiffness).

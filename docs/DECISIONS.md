@@ -317,3 +317,28 @@ Recommendations are Claude's; nothing is decided until Jan answers.
 - **D54. Flanges.** Bolts not preloaded (no torque on the drawing, PTFE gasket): full stress range in the bolts (D46).
 - **D55. Vortex modes.** Method 2 on every mode up to vcrit 1.25 vm: the free-end mode and the span modes between
   guides, all cycles in one plane.
+## Case C3 (open, proposed 2026-12-11)
+
+Recommendations are Claude's; nothing is decided until Jan answers. Numbered from D28 because D21 is used
+twice: B-B support on main and C2 material on this branch (to renumber when the branches are merged).
+
+- **D28. Basis.** As C1 and C2 unless Jan says otherwise: D1 first generation, D2 Belgian annexes, D3 EN 13084
+  as gap-filler, D4 class 2, D5 approach 2, D10 class B, D11 bolts not preloaded, gamma_Mf 1.25 (D18), D25
+  Annex B with aerodynamic damping (figure D.3 ANB as bound).
+- **D29. Damping.** Table F.2 has rows for lined steel stacks (values recalled, to check against the table: brick
+  or refractory liner about 0.07, gunite about 0.03, against 0.012 unlined). Recommended: the row for the actual
+  lining, with the unlined 0.012 reported as a lower bound, since a cracked or loose lining gives less. Confidence 5/10.
+- **D30. Lining.** Mass in, stiffness out (the refractory does not act with the shell). Its mass lowers f1 and
+  raises the Scruton number, so both the vortex check and the frequency depend on it.
+- **D31. Material and temperature.** P265GH, EN 10028-2, fy by thickness (265 MPa up to 16 mm). Shell at 60 C:
+  no reduction of fy or E (EN 13084-7 tables start at 100 C, to check). Strength, buckling and fatigue on the
+  corroded thickness, frequency and vortex on both (D8).
+- **D32. Pressure and joint factor.** 12.5 kPa gives hoop stress about 0.0125 x 890 / t (2 MPa at 6 mm): small.
+  Recommended: check the hoop membrane stress against 0.85 fy (the joint factor applied as in EN 13084-7), and
+  leave the pressure out of the buckling checks (its meridional tension helps; a draught can turn it into suction).
+  Confidence 5/10 on where the 0.85 applies.
+- **D33. Strakes.** Helical strakes on the top 5.67 m only (16 % of the height; Annex E credit assumes the top third,
+  recalled). Recommended: no vortex credit, drag on the strake zone with the strake outer diameter.
+- **D34. Ladder.** Drag of the ladder added to the shell (cf and area per EN 1991-1-4 7.7 or lattice rules), its
+  mass in; no effect on the vortex check assumed.
+- **D35. Toughness.** K13 screened at -20 C to EN 1993-1-10 table 2.1 (P265GH is impact tested at -20 C, recalled).
