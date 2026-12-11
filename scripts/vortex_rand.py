@@ -52,16 +52,18 @@ def lift_signal(fs, seed, n=80):
 
 
 def simulate(case, speeds, levels, alpha, seconds=300.0, skip=60.0, seed=1, off_lock=False, corr_e5=False,
-             bb_dt=0.0):
+             bb_dt=0.0, k_rot=0.0, fmax=None):
     """levels: per guide level (kx, ky, gap) or None for an open level. bb_dt > 0: also return, per speed,
     the lateral reactions in x and y at the support B-B (N, K phi q at its lateral dofs; B-B is pinned in M0), sampled
-    about every bb_dt seconds after skip, as rows[j]["m_bb"] (n, 2)."""
-    bare, phi, w2 = VT.build(case)
+    about every bb_dt seconds after skip, as rows[j]["m_bb"] (n, 4): Hx, Hy in N and, with a rotational spring at B-B, Mx, My in N mm."""
+    bare, phi, w2 = VT.build(case, k_rot, fmax)
     z = bare.z
     if bb_dt:
         sb = [s for s in case.supports if s.name == "SUPPORT_B"][0]
         kb = int(np.argmin(abs(z - sb.z)))
-        Rb = bare.K[[6 * kb, 6 * kb + 1]] @ phi  # (2, modes)
+        kr = (k_rot, k_rot) if np.isscalar(k_rot) else k_rot
+        Rb = np.vstack([bare.K[[6 * kb, 6 * kb + 1]] @ phi,  # Hx, Hy: reactions at the fixed lateral dofs (N)
+                        kr[0] * phi[6 * kb + 3], kr[1] * phi[6 * kb + 4]])  # Mx, My in the rotational springs (N mm)  # (2, modes)
         mbb = []
     nn = len(z)
     ux, uy = phi[0::6], phi[1::6]

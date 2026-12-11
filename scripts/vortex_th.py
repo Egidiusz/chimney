@@ -73,15 +73,22 @@ def sn_damage(ranges, cycles, cat=36.0, gamma_mf=GAMMA_MF):
     return d
 
 
-def build(case):
+def build(case, k_rot=0.0, fmax=None):
+    """Modal basis with B-B only. k_rot (N mm/rad): optional rotational spring at B-B, a number or (about x, about
+    y) (B-B is pinned in M0)."""
     bare = beam.build(dataclasses.replace(case, supports=tuple(s for s in case.supports if s.name == "SUPPORT_B")))
+    if k_rot:
+        kb = 6 * int(np.argmin(abs(bare.z - [s for s in case.supports if s.name == "SUPPORT_B"][0].z)))
+        kx, ky = (k_rot, k_rot) if np.isscalar(k_rot) else k_rot
+        bare.K[kb + 3, kb + 3] += kx
+        bare.K[kb + 4, kb + 4] += ky
     free = np.setdiff1d(np.arange(bare.K.shape[0]), bare.fixed)
     K = bare.K[np.ix_(free, free)]
     M = bare.M[np.ix_(free, free)] * 1e-3  # tonne, so that N/mm and mm/s^2 agree
     Li = np.linalg.inv(np.linalg.cholesky(M))
     w2, y = np.linalg.eigh(Li @ K @ Li.T)
     w2 = np.clip(w2, 0.0, None)
-    keep = np.sqrt(w2) / (2 * math.pi) < FMAX
+    keep = np.sqrt(w2) / (2 * math.pi) < (fmax or FMAX)
     phi = np.zeros((bare.K.shape[0], keep.sum()))
     phi[free] = (Li.T @ y)[:, keep]
     return bare, phi, w2[keep]

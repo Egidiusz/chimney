@@ -442,3 +442,19 @@ lug stress crosses the welds into the pad (load-carrying Tee joint).
   every seed. Miner (category 36): weld throats 0, pipe at pad edge 0.14; pad at gusset root 31, gusset and plate
   peaks several hundred (singular corners). Not conclusive: the peaks are mesh-dependent, and the B-B force
   during impacts comes from a beam with B-B pinned and stiff contact springs (modes up to 150 Hz).
+
+## 2026-12-11 C1 B-B impact force sensitivity (scripts/bb_vortex.py --krot/--kscale/--fmax)
+
+- Rotational stiffness of the B-B brackets from M2 (unit moments MX1, MY1 at the top, master rotation less the
+  2 m pipe): 865 kNm/rad about x (brackets bent out of plane), 25 070 kNm/rad about y. Pipe 3EI/L about 68 000.
+- Lateral force range at B-B, five seeds each, mu 0.15, D17 layout, near-lock-in, E.5 correlation:
+  - pinned B-B (as M0), contact 10.2/23.6 kN/mm per lug, modes to 150 Hz: bursts of 28-38 kN range at 16-18 m/s
+    in 3 of 5 seeds, taps of 3-5 kN at 5 m/s in 2;
+  - rotational springs at B-B: contacts in all 5 seeds, 5-10 kN ranges at 5-10 m/s and bursts of 14-52 kN at
+    13-20 m/s (lift calibration not redone for the stiffer support);
+  - modes to 50 Hz only: no contact in 5 seeds (largest range 1.0 kN);
+  - contact stiffness halved: one contact of 9.8 kN range in 5 seeds;
+  - both: no contact in 5 seeds.
+- The bursts depend on the modes between 50 and 150 Hz and on the contact stiffness; with the narrow margin
+  inside the 5 mm play (2.1-2.7 mm amplitude against 2.5 mm), whether impacts occur is not decided by this model.
+- Moments in the rotational springs were not recorded in these runs (fixed afterwards: k_rot times rotation).

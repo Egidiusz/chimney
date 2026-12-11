@@ -82,5 +82,6 @@ opening factor 4), at the inlet top 0.34 kNm (0.44 MPa with factor 4), against t
 B-B support (2026-12-11, LOG): bolts M16 8.8 and fillet welds pass by a wide margin (largest 0.12). Wind fatigue
 passes with the EN 1991-1-4 B.3 gust spectrum. Vortex fatigue at the gusset ends is open: guide impacts in
 bursts at 16-18 m/s give B-B force ranges of 28-38 kN, and the M2 peaks at the gusset corners are singular.
-Proposed next (to agree with Jan): refine M2 at the brackets for hot-spot stresses (0.4t / 1.0t) and rerun more
-seeds; check the B-B impact forces (pinned B-B, stiff contact).
+Sensitivity (LOG 2026-12-11): the bursts appear with modes to 150 Hz and stiff contact, and more often with the
+bracket rotational stiffness at B-B; without the modes above 50 Hz they vanish. The model cannot decide whether
+impacts occur; next step to agree with Jan.
