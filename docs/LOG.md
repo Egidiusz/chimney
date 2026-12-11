@@ -518,3 +518,14 @@ vortex fatigue at the girth welds, with or without the ANB E.1.6 rib factor 3) m
 the existing stack (Jan: "The verdict should be failure yes"). Recorded as a first validation of the tool at
 the level of the verdict; Jan did not say which mechanism failed in reality, so the governing check itself is
 not yet validated.
+
+## 2026-12-11 C2 failure location against the tool's fatigue ranking
+
+Jan: the stack failed by fatigue at the shell-to-bottom-flange (base) weld. R3 rerun with two base details added
+(shell to base plate, full-penetration T, 71; top ring 30 to shell, fillet toe, 71). Ranking of the shell details,
+vortex with the rib factor 3, Miner (beam nominal stresses): girth weld 15/12 at 2.9 m 730 (SCF 1.31), 12/10 525,
+10/8 442, base chair gusset end 417, flange 1-2 gusset ends 348/329, shell to base plate 208, top ring toe 204.
+So the base fails by a wide margin but is not ranked first: the beam model gives only nominal stresses at the base,
+while the real hot spot (plate and ring bending, gusset ends, weld root) needs the M3 chair model; and the girth-weld
+category and SCF are on the conservative side (recalled, visual-only welds). Bolts left out of the ranking: their
+result depends on preload, which is unknown.

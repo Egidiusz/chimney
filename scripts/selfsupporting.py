@@ -39,6 +39,7 @@ DETAILS = {
     "girth butt weld": 71.0,  # table 8.3, double-sided transverse butt weld, not ground, visual inspection only
     "gusset end on shell": 56.0,  # table 8.4 detail 1, longitudinal attachment 100 < L (150, 250 mm)
     "flange-shell fillet toe": 71.0,  # table 8.5 / 8.4, transverse attachment, t <= 25
+    "shell-base plate T butt weld": 71.0,  # table 8.5 detail 1 (full penetration T-joint, toe), as drawn (K bevel)
     "bolt in tension": 50.0,  # table 8.1 detail 14, times ks = (30/d)^0.25 for d > 30
 }
 
@@ -258,7 +259,10 @@ def main(path, out=None, no_delta_a=False):
             out.append(("bolt in tension", f"{n} {f['size']}", dsb / ks, f"ks {ks:.2f} (range divided by ks)"))
         if "base" in raw:
             s0 = case.segments[0]
-            out.append(("gusset end on shell", "BASE chair top (250)", ranges_m(250.0) / (s0.inertia / (s0.d_outer / 2)), ""))
+            w0 = s0.inertia / (s0.d_outer / 2)
+            out.append(("shell-base plate T butt weld", "BASE shell to base plate", ranges_m(0.0) / w0, ""))
+            out.append(("flange-shell fillet toe", "BASE top ring (30) to shell", ranges_m(250.0) / w0, ""))
+            out.append(("gusset end on shell", "BASE chair top (250)", ranges_m(250.0) / w0, ""))
             bb = raw["base"]
             ks = min(1.0, (30.0 / float(bb["size"][1:])) ** 0.25)
             dsb = 4 * ranges_m(0.0) / (bb["anchors"] * bb["bolt_circle"]) / AS[bb["size"]]
@@ -277,8 +281,8 @@ def main(path, out=None, no_delta_a=False):
             V = vortex_static(row, credit)
             fat = fatigue(label, lambda zz, V=V: 2 * abs(V.My[node(zz)]), lambda ds, N=row["N"]: [(ds, N)])
             worst = sorted(fat, key=lambda c: -c.utilisation)
-            print(f"\nfatigue, {label} (mode {row['mode']}), largest:")
-            for c in worst[:6]:
+            print(f"\nfatigue, {label} (mode {row['mode']}), all details:")
+            for c in worst:
                 print("  ", c.line())
             checks.append(worst[0])
             # ULS with the vortex inertia load: 1.1 G + 1.4 V, along-wind at vcrit neglected (small at 17 m/s)
