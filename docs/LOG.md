@@ -665,3 +665,21 @@ case tooling. Full review in the project's Claude Doc "Review of RN-13-089-001 r
   conservative as a procedure (it predicted 0.2-0.6 yr for a stack that stood 24 yr), whether the ribs did more than 3
   or method 2 overestimates. Rib-credit finding downgraded to moderate, open only on the ANB rib geometry up to the
   tip. Caveats: one case; terrain IV would have matched 3 with no margin; crack location unconfirmed.
+
+## 2026-12-11 C6-R1 to R3: mode 1 and mode 2 of the RN-13-089-001 stack (Jan agreed the list)
+
+`python scripts/selfsupporting.py cases/C6.toml runs/C6-R2.json` (and `cases/C6c.toml`, corroded). selfsupporting.py:
+M42 and grade 4.6 added; case key [vortex] b overrides the top diameter as reference width (1020 here, as the note).
+- R1 (M0): mass 26.3 t (note's mass table 26.0 t); f1 0.968, f2 4.391 Hz against the note's 0.948 and 4.313 (+2 %).
+  Corroded: 21.8 t, 0.947 / 4.234 Hz.
+- Method 2 (ANB), h = stack height (the note used 12.3 m), eps0 0.15, gamma_Mf 1.25, 30 years:
+  nominal: mode 1 35 mm (N 9.6e7), mode 2 51 mm at vcrit 24.9 m/s (N 1.9e4);
+  corroded: mode 1 51 mm (N 9.2e7), mode 2 131 mm at 24.0 m/s (N 4.4e4; Sc 7.1, kp 2.54).
+- With the rib factor 3: every shell and anchor detail passes in both states; largest is mode 2, corroded, girth
+  weld 9/7 at 28.1 m (category 71, SCF 1.35): range 186 MPa, Miner 0.76; flange bolts (not preloaded, no prying)
+  0.67; buckling under 1.1 G + 1.4 vortex 0.57. Mode 1 below the cut-off everywhere (bolts 13.6 MPa nominal).
+- Without rib credit: nominal passes the shell (mode 2 girth weld 0.36, buckling 0.59) but not the unpreloaded flange
+  bolts (mode 1 Miner 51, mode 2 1.13); corroded fails (mode 2 buckling 1.69, girth weld Miner 21; mode 1 girth weld 7).
+- Sensitivities not run: eps0 0.3 (the note's value) doubles N, so the corroded mode-2 Miner with ribs becomes about
+  1.5; detail category 56 instead of 71 for the girth welds; the bolt lever factor 2.46 of the note (bolts need
+  preload in any case). Not calibrated: method 2 amplitude, rib credit for mode 2, recalled categories, levels +-0.5 m.

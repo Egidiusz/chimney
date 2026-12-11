@@ -111,3 +111,7 @@ Branch claude/project-thread-qjqgsx (main + C2 branch merged).
 External review (2026-12-11, LOG): calculation note RN-13-089-001 rev 0 (flare stack, 44.5 m, drawing TC29286AA, not C5)
 reviewed for Jan: not OK as it stands (mode 2 not checked, flange bolt
 fatigue understated, flange plate net section 1.17; rib credit accepted on the C2 indication if the rib geometry meets the ANB). Findings in the project's Claude Doc; no case file made.
+C6 (case built from that note, LOG C6-R1 to R3): modes match the note within 2 %. With the rib factor 3 mode 2 passes
+new and corroded (worst: corroded, girth weld 9/7 at 28.1 m, Miner 0.76 with eps0 0.15, about 1.5 with the note's 0.3);
+the flange bolts need preload. Without rib credit the corroded stack fails in mode 2. Open: eps0 for method 2, actual
+wall thickness after 13 years, drawing TC29286AA for levels and ribs.

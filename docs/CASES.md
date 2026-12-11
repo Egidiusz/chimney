@@ -186,3 +186,18 @@ on 2250 (grade unknown). Top ring flat 100 x 15 (pos 12, 9000 long). Fillets 5.5
 **Masses.** M0: 23.3 t (shell, flanges, rings). No total on the drawing.
 
 **Fabrication.** Fillet a = 0.7 t_min; butt welds V 60 deg with 2 mm root; no inspection level stated.
+
+## C6: self-supporting flare stack, 42.4 m on a 2.15 m plinth, cone base (from a calculation note)
+
+Built 2026-12-11 from calculation note RN-13-089-001 rev 0 (2013) alone, for its review; the drawing TC29286AA is
+not in hand. Levels read off the note's tables to about 0.5 m (`cases/C6.toml`, generated with nominal thicknesses;
+`cases/C6c.toml` the same with 3 mm corrosion off every thickness).
+
+| Item | Value |
+|---|---|
+| Shell | S235JR; cone 0-5.4 m as five 1.08 m pieces D3436/3050/2663/2276/1890 x 15; D1530 x 15 to 17.1 m; D1030 x 15 to 23.1 m; D1024 x 12 to 28.1 m; D1020 x 10 to 40.1 m; D920 x 10 to 42.365 m |
+| Density | 8242.5 kg/m3 (7850 x 1.05, as the note); ladder 35 kg/m; seven platforms 465-931 kg at 4.85-38.82 m (drawing level - 2150) |
+| Flange | 35 mm, 28 x M30 8.8 on 1199, z 20.43 m (drawing +22580) |
+| Base | 36 x M42 4.6 on 3800, chair plates 30 mm |
+| Ribs | vertical ribs on the D1020 part, 28.1-40.1 m (b 1.20, cf 1.40 in the note); tip without ribs |
+| Basis | vb0 26, terrain II, delta_s 0.012, life 30 years (as the note); gamma_Mf 1.25; corrosion allowance 3 mm |

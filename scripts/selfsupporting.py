@@ -32,8 +32,8 @@ from chimney.result import Check
 GAMMA_G, GAMMA_Q = 1.1, 1.4  # EN 1993-3-2 table A.2, class 2
 K_ROUGH = 0.05  # mm, table 7.13 "bright steel"; pickled stainless sheet taken as such (assumption)
 ST, NU_AIR = 0.18, 15e-6
-AS = {"M24": 353.0, "M27": 459.0, "M30": 561.0, "M36": 817.0, "M48": 1473.0}  # mm2, tensile stress area (ISO 898-1)
-FUB = {"A2-70": 700.0, "8.8": 800.0, "S235": 360.0}  # S235: threaded rod in S235JRG2 (fu 360)
+AS = {"M24": 353.0, "M27": 459.0, "M30": 561.0, "M36": 817.0, "M42": 1121.0, "M48": 1473.0}  # mm2, tensile stress area (ISO 898-1)
+FUB = {"A2-70": 700.0, "8.8": 800.0, "4.6": 400.0, "S235": 360.0}  # S235: threaded rod in S235JRG2 (fu 360)
 # fatigue detail categories (EN 1993-1-9, recalled, to check against the tables; EN 1993-3-2 table C.1 points to them)
 DETAILS = {
     "girth butt weld": 71.0,  # table 8.3, double-sided transverse butt weld, not ground, visual inspection only
@@ -144,7 +144,8 @@ def main(path, out=None, no_delta_a=False):
     for k, m in enumerate(bend[:2]):
         phi = m.ux / m.ux[-1]
         me = m.modal_mass / m.ux[-1] ** 2 / np.trapezoid(phi**2, z) * 1000.0
-        vcrit = m.frequency * b_top / ST
+        b_v = raw.get("vortex", {}).get("b", b_top * 1000.0) / 1000.0  # case [vortex] b overrides the top diameter
+        vcrit = m.frequency * b_v / ST
         vm_h = site.vm(above(case.z_top))
         row = {"mode": k + 1, "f": m.frequency, "vcrit": vcrit, "1.25vm": 1.25 * vm_h, "me": me}
         if vcrit > 1.25 * vm_h:
@@ -152,16 +153,16 @@ def main(path, out=None, no_delta_a=False):
                                 "E.1.2 (2): not to be investigated"))
             vortex.append(row)
             continue
-        re_c = b_top * vcrit / NU_AIR
+        re_c = b_v * vcrit / NU_AIR
         cc0, ka_max = table_e9(re_c)
         cc = cc0 * 2.24
         iv = site.iv(above(case.z_top))
         ka = ka_max * max(0.25, 1 - 3 * iv)
-        sc = 2 * ds_struct * me / (wind.RHO * b_top**2)
+        sc = 2 * ds_struct * me / (wind.RHO * b_v**2)
         al = 0.4
         c1 = al**2 / 2 * (1 - sc / (4 * math.pi * ka))
-        c2 = wind.RHO * b_top**2 / me * al**2 / ka * cc**2 / ST**4 * b_top / H
-        sy = b_top * math.sqrt(c1 + math.sqrt(c1**2 + c2))
+        c2 = wind.RHO * b_v**2 / me * al**2 / ka * cc**2 / ST**4 * b_v / H
+        sy = b_v * math.sqrt(c1 + math.sqrt(c1**2 + c2))
         kp = math.sqrt(2) * (1 + 1.2 * math.atan(0.75 * (sc / (4 * math.pi * ka)) ** 4))
         ymax = sy * kp * 1000.0  # mm
         v0 = 0.2 * vm_h
@@ -172,7 +173,7 @@ def main(path, out=None, no_delta_a=False):
         print(f"vortex mode {k + 1}: f {m.frequency:.3f} Hz, vcrit {vcrit:.1f} m/s (1.25 vm {1.25 * vm_h:.1f}), "
               f"Re {re_c:.2g}, Sc {sc:.2f}, Ka {ka:.3f}, me {me:.0f} kg/m, kp {kp:.2f}, y_max {ymax:.0f} mm, N {N:.3g}")
         for credit, label in ((1.0, "no rib credit"), (3.0, "ribs, ANB E.1.6 factor 3")):
-            checks.append(Check(f"vortex amplitude mode {k + 1}, {label}", ymax / credit, 0.10 * b_top * 1000, "mm",
+            checks.append(Check(f"vortex amplitude mode {k + 1}, {label}", ymax / credit, 0.10 * b_v * 1000, "mm",
                                 "top", "EN 1993-3-2 table 7.1, class 2: 0.10 b"))
     report["vortex"] = vortex
 
