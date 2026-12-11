@@ -23,8 +23,10 @@ def mesh(case: Case, max_element: float = beam.MAX_ELEMENT) -> tuple[Mesh, dict]
     z = beam.node_levels(case, max_element)
     m = Mesh()
     ids = [m.add_node(0.0, 0.0, float(v)) for v in z]
-    for a, b in zip(ids[:-1], ids[1:]):
-        m.add_cell("SEG2", (a, b), group="PIPE")
+    for k, (a, b) in enumerate(zip(ids[:-1], ids[1:])):
+        mid = 0.5 * (z[k] + z[k + 1])
+        j = next(i for i, s in enumerate(case.segments) if s.z_bottom <= mid <= s.z_top)
+        m.add_cell("SEG2", (a, b), group=f"SEG_{j}")
 
     def at(level):
         return ids[min(range(len(z)), key=lambda k: abs(z[k] - level))]
@@ -47,11 +49,13 @@ def mesh(case: Case, max_element: float = beam.MAX_ELEMENT) -> tuple[Mesh, dict]
         m.add_cell("POI1", (ids[-1],), group="ELBOW")
         ex, ey = (off, 0.0) if case.elbow.direction == "x" else (0.0, off)
         settings["elbow"] = {"mass": mass * 1e-3, "ex": ex, "ey": ey, "ez": h}
-    seg = case.segments[0]
-    if len(case.segments) > 1:
-        raise NotImplementedError("M1 takes one cross-section for now")
-    per_mm = case.pipe_mass(seg.z_bottom) + case.nonstructural_mass(seg.z_bottom)
-    settings["section"] = {"r": seg.d_outer / 2.0, "ep": seg.t, "rho": per_mm / seg.area * 1e-3}
+    # one CERCLE section per segment, insulation and cladding as an equivalent density (groups SEG_0, SEG_1, ...)
+    sections = []
+    for j, seg in enumerate(case.segments):
+        mid = 0.5 * (seg.z_bottom + seg.z_top)
+        per_mm = case.pipe_mass(mid) + case.nonstructural_mass(mid)
+        sections.append({"group": f"SEG_{j}", "r": seg.d_outer / 2.0, "ep": seg.t, "rho": per_mm / seg.area * 1e-3})
+    settings["sections"] = sections
     return m, settings
 
 
@@ -63,7 +67,8 @@ def modes(case: Case, folder: str | Path, cold: bool = False, fmax: float = 100.
     m, settings = mesh(case)
     write_mail(m, folder / "beam.mail")
     mat = case.material
-    settings.update({"e": mat.e_cold if cold else mat.e, "nu": mat.nu, "fmax": fmax})
+    settings.update({"e": mat.e_cold if cold else mat.e, "nu": mat.nu, "fmax": fmax,
+                     "veri_mode_seuil": case.raw.get("aster", {}).get("veri_mode_seuil", 1e-6)})
     (folder / "settings.json").write_text(json.dumps(settings))
     shutil.copy(COMMAND, folder / "modes.py")
     return run(folder / "modes.py", timeout=600)

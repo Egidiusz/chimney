@@ -259,3 +259,31 @@ procedure to suit.
 - Meridional buckling by EN 1993-1-6:2007 with Cx = 0.6 (long cylinder, Cxb = 1); the 2025 comparison is not
   possible yet because shell-buckling covers medium-length cylinders only.
 - DN700 PN10 bolt circle 840 mm, 24 x M27 (EN 1092-1, from memory).
+
+## Case C2 (open, proposed 2026-12-11)
+
+Recommendations are Claude's; nothing is decided until Jan answers.
+
+- **D21. Material.** 1.4307 to EN 1993-1-4 table 2.1: hot-rolled plate fy 200 MPa (cold-rolled strip
+  up to 8 mm 220), E 200 000 MPa, density 7900 kg/m3. Recommended: 200 MPa for every course
+  (conservative, product form unknown). EN 1993-1-6:2007 has no rules specific to stainless; the
+  buckling checks use fy and E as for carbon steel, which the report states. Confidence 6/10.
+- **D22. Damping.** Table F.2 welded stack without lining or insulation, delta_s = 0.012, with the
+  1.5 and 2 times sensitivity of D6.
+- **D23. Ribs.** NBN EN 1991-1-4 ANB:2010 E.1.6 (1) (non-contradictory addition, figure E.7 ANB) covers them:
+  four vertical ribs at 90 deg projecting 0.09 b, on segments 0.75 b to 0.9 b long turned 30 deg from segment to
+  segment, on the top third, reduce the vibrations "by about 3 to 1"; along-wind cf = 1.4 in the rib zone. C2 fits
+  (235 = 0.09 x 2610, 2000 mm courses = 0.77 b, ribs on the top 20 m of 55). Jan 2026-12-11: start without vortex
+  credit. R3 reports both (no credit; amplitude / 3) and uses cf = 1.4 in the rib zone.
+- **D24. Ground level.** The base at +5000 is taken 5 m above the terrain, so qp is evaluated from
+  z = 5 m to 60 m.
+- **D25. Gust factor (decided 2026-12-11, Jan).** Annex B with delta = delta_s + delta_a (F.18) for design; the
+  figure D.3 ANB variant (delta_s only) reported alongside as the conservative bound. Background: Annex B procedure 1 (ANB 6.3.1). Was open: with the aerodynamic damping of (F.18)
+  (delta_a 0.087, cs cd 0.97) or without it, as figure D.3 ANB was drawn (delta 0.012, cs cd 1.33). R3 is
+  run both ways; meridional buckling passes with delta_a (0.88) and fails without (1.19).
+  Figure D.3 ANB reproduced (terrain II, 11 points read off the chart, LOG 2026-12-11): Annex B with delta = 0.012
+  alone and n1 = 1000 b / h^2 (F.3) gives the chart values within 0.01; with any delta_a the values fall to
+  0.92-1.02. So the chart leaves the aerodynamic damping out (it could not include it: no mass per metre is assumed).
+- **D26. Bolts and chair.** Grades and gusset count are not on the drawing. Needed from Jan, or
+  assumed: flange bolts A2-70, anchors 8.8, two gussets per anchor (112).
+- **D27. Seismic.** Left out (not raised by Jan); wind governs a 32 t steel stack in Belgium.
