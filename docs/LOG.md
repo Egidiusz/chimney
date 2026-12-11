@@ -692,3 +692,6 @@ Jan sent the two drawings without text; taken as "does this look acceptable". Re
 C1, not self-supporting. Case file `cases/C7.toml` (loads with `chimney.case.load`), CASES.md entry, PLAN section 11
 (checks K1-K8, runs C7-S1 to R4), assumptions D48-D55 proposed. Nothing run: waiting for Jan's agreement to S1 and R2
 (working rule). Branch claude/project-thread-jqhrnu, built on the C6 branch (claude/project-thread-jt8fwx).
+
+2026-12-11 (later): Jan gave the C7 inputs: no insulation, terrain II, vb,0 25 m/s, room temperature for now.
+D49 and D51 recorded as his; D50 (delta_s 0.012) follows from no insulation. Still nothing run.

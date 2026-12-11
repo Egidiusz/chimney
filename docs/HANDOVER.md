@@ -119,6 +119,6 @@ wall thickness after 13 years, drawing TC29286AA for levels and ribs.
 C7 (2026-12-11, thread "Assess stack drawings 37466"): Ø609.6 x 6.35 TP304L flue pipe, 30.0 m, standing on its base
 in a 24 m lattice tower (37466-700-001 rev D as built, 37466-032-002 rev 02), guides at about 12, 18, 24 m, free end
 6.03 m with ANB-type ribs (60 x 5 x 490) on the top 3 m. Same family as C1. Case file and docs written (D48-D55,
-PLAN section 11); nothing run. Waiting for Jan: agreement to C7-S1 and R2; site, flue gas temperature, insulation,
+PLAN section 11); nothing run. Site, insulation and temperature given by Jan (D49-D51). Waiting for Jan: agreement to C7-S1 and R2;
 guide drawing 37466-032-160 (play, levels; flange A sits at the middle guide), bolt tightening. Branch
 claude/project-thread-jqhrnu (C6 branch as base).

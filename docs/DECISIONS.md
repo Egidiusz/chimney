@@ -305,10 +305,10 @@ Recommendations are Claude's; nothing is decided until Jan answers.
 
 - **D48. Material.** A312 TP304L tube fy 170 MPa (ASTM minimum), E 200 000 MPa, density 7900, at 20 C until a
   temperature is given; plates 1.4307 fy 200. Buckling with fy and E as carbon steel, as D21 (C2).
-- **D49. Site.** Belgium, NBN ANB, vb,0 25 m/s, terrain II, pipe base at grade, as C1, until Jan gives the site.
+- **D49. Site (Jan, 2026-12-11).** Belgium, NBN ANB, vb,0 25 m/s, terrain II; pipe base at grade (assumed).
 - **D50. Damping.** Table F.2 welded, no lining or insulation, delta_s 0.012 (D22); 1.5 and 2 times as sensitivity.
   The guides may add friction damping; not counted.
-- **D51. Process.** No temperature and no corrosion allowance; a wet flue (water outlets).
+- **D51. Process (Jan, 2026-12-11).** No insulation; room temperature for now; no corrosion allowance; a wet flue (water outlets).
 - **D52. Ribs.** Vortex reported without credit and with the ANB E.1.6 factor 3 (Jan's view after C2: the factor is
   conservative as a procedure when the rib geometry meets the ANB). The geometry meets 0.09 b and 0.75-0.9 b; the
   extent (top 3 m of a 6 m free end, not the top third of a stack) is the point to judge.
