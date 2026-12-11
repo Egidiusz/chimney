@@ -101,3 +101,75 @@ def approach_1(n: float, b: float, me: float, delta_s: float, h: float, v_ratio:
             break
         y = y_new
     return {"vcrit": vc, "Re": re, "Sc": sc, "clat": clat, "Lj_b": lj, "Kw": kw, "y_max": y * b}
+
+
+# --- calibration of approach 2 on the full-scale table (validation/vortex_fullscale.csv)
+#
+# Bias = predicted / measured peak amplitude, approach 2 as above with Iv = 0.15 at the top (the cases C3-C7 have
+# Iv 0.12-0.16 at the top), for the 23 measured chimneys (by-eye rows 11-14 and Lupi row 18 excluded, as in
+# scripts/validate_vortex.py). The bias is taken as lognormal and its characteristic value is the 5 % lower
+# fractile with the standard deviation estimated from the sample, EN 1990:2002 Annex D, D.7.2 ("Vx unknown"):
+# ln lambda_k = m - t(n-1; 0.95) sqrt(1 + 1/n) s. A characteristic bias above 1 means approach 2 over-predicts 95 %
+# of comparable chimneys by at least lambda_k, so the amplitude may be divided by lambda_k; below 1 it gives no
+# credit. Bands by Scruton number (computed with the case's own me and delta_s). Calibrated on 23 chimneys only:
+# the band limits are where the data sit, not physical boundaries; a case outside a band gets no credit.
+CALIBRATION_IV = 0.15
+CALIBRATION_BANDS = (  # (Sc from, Sc to, n, geometric mean bias, characteristic bias lambda_k), 3 decimals
+    (1.5, 2.5, 7, 2.113, 1.285),   # lock-in, rows 4 6 16 18G 20 24 25 (Sc 1.63-2.24); no bias below 1
+    (2.5, 5.0, 8, 4.906, 0.699),   # lock-in, rows 1 2 3 5 8 21 22 26; Nykobing (bias 25) widens the scatter
+    (5.0, 20.0, 8, 1.368, 0.239),  # transition / random (Sc/4piKa about 1 or more), rows 7 9 10 15 17 19 23 27
+)
+
+
+def student_t_quantile(q: float, nu: int) -> float:
+    """Quantile of Student's t with nu degrees of freedom (q > 0.5): bisection on the cdf, the pdf integrated by
+    Simpson's rule (no scipy dependency)."""
+    c = math.gamma((nu + 1) / 2) / (math.sqrt(nu * math.pi) * math.gamma(nu / 2))
+
+    def cdf(x, steps=2000):
+        h = x / steps
+        f = [c * (1 + (i * h) ** 2 / nu) ** (-(nu + 1) / 2) for i in range(steps + 1)]
+        return 0.5 + h / 3 * (f[0] + f[-1] + 4 * sum(f[1:-1:2]) + 2 * sum(f[2:-1:2]))
+
+    lo, hi = 0.0, 50.0
+    for _ in range(60):
+        mid = 0.5 * (lo + hi)
+        lo, hi = (mid, hi) if cdf(mid) < q else (lo, mid)
+    return 0.5 * (lo + hi)
+
+
+def characteristic_bias(biases: list[float], p: float = 0.05) -> tuple[float, float, float]:
+    """(geometric mean, standard deviation of ln, characteristic value) of a lognormal bias sample, lower p fractile
+    with Vx unknown, EN 1990:2002 D.7.2 (k_n = t(n-1; 1-p) sqrt(1 + 1/n), the Student form behind table D1)."""
+    n = len(biases)
+    logs = [math.log(x) for x in biases]
+    m = sum(logs) / n
+    s = math.sqrt(sum((v - m) ** 2 for v in logs) / (n - 1))
+    kn = student_t_quantile(1.0 - p, n - 1) * math.sqrt(1.0 + 1.0 / n)
+    return math.exp(m), s, math.exp(m - kn * s)
+
+
+def calibration_factor(sc: float) -> dict:
+    """Divisor on the approach 2 peak amplitude from CALIBRATION_BANDS for a Scruton number sc:
+    'credit' = max(1, lambda_k) (the calibrated amplitude is y_max / credit) and 'lambda_k' itself, which below 1
+    says that approach 2 under-predicts more than 5 % of comparable chimneys (reported, not applied by default).
+    Outside every band: credit 1, lambda_k None. Not a code method: a calibration on 23 measured chimneys."""
+    for lo, hi, n, gm, lk in CALIBRATION_BANDS:
+        if lo <= sc < hi:
+            return {"band": f"{lo:g} <= Sc < {hi:g}", "n": n, "gmean": gm, "lambda_k": lk, "credit": max(1.0, lk)}
+    return {"band": "outside the calibrated range", "n": 0, "gmean": None, "lambda_k": None, "credit": 1.0}
+
+
+def rayleigh_blocks(range_peak: float, kp: float, n_total: float, bins: int = 400, upper: float = 8.0):
+    """Cycle blocks [(range, cycles)] when the amplitudes follow a Rayleigh distribution with rms sigma = y_max / kp
+    (narrow-band Gaussian response) instead of all n_total cycles at the peak y_max: range_peak is the stress range
+    at y_max; amplitudes are integrated up to `upper` sigma. Only meaningful where the response is random
+    (kp of (E.17) ANB above about 2); at lock-in (kp about 1.41) the amplitude is nearly constant.
+    Review assumption A (reviews/vortex-conservatism-review.md), not part of EN 1991-1-4."""
+    out = []
+    da = upper / bins
+    for i in range(bins):
+        a = (i + 0.5) * da  # amplitude / sigma
+        p = a * math.exp(-a * a / 2.0) * da
+        out.append((range_peak * a / kp, n_total * p))
+    return out

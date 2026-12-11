@@ -3,6 +3,8 @@
 python scripts/selfsupporting.py cases/C2.toml [runs/C2-R3.json] [--no-delta-a]
 
 --no-delta-a: cs cd with the structural damping only, as figure D.3 ANB was drawn (delta = 0.012); sensitivity.
+--variants: vortex verdicts also for the calibrated amplitude and the two fatigue relaxations of the conservatism
+review (function vortex_variants), each without and with the ANB rib factor 3.
 
 Wind (EN 1991-1-4 with NBN EN 1991-1-4 ANB:2010): qp from z above the terrain (case [site] z_ground); cf,0 of figure
 7.28 on the outer diameter with psi_lambda = 1; cf = 1.4 in the rib zone (ANB E.1.6 (1)); cs cd by Annex B procedure 1
@@ -31,7 +33,7 @@ import sys
 
 import numpy as np
 
-from chimney import beam, loads, shell, wind
+from chimney import beam, loads, shell, vortex, wind
 from chimney.case import load
 from chimney.result import Check
 
@@ -90,7 +92,92 @@ def table_e9(re):
             return c0 + s * (c1 - c0), k0 + s * (k1 - k0)
 
 
-def main(path, out=None, no_delta_a=False):
+DIRECTION_FACTOR = 0.7  # review assumption B: Miner factor for cycles spread over wind directions, prevailing wind
+                        # (0.4 for uniform directions); reviews/vortex-conservatism-review.md, C2 log
+
+
+def vortex_variants(vortex_rows, vortex_static, fatigue, course_node, parts, bolt_sets, case, mat, raw, G, node, checks):
+    """Vortex verdicts per variant (reported beside the code-literal result, not replacing it):
+
+    code       EN 1991-1-4 approach 2 with the ANB, as above (the original verdict);
+    cal        amplitude / max(1, lambda_k), the characteristic bias of approach 2 on 23 measured chimneys for the
+               Scruton band of the mode (chimney.vortex.calibration_factor); same as code where lambda_k < 1;
+    cal+A      cal, fatigue with Rayleigh amplitudes (rms y_max / kp) where kp > 2 (review assumption A);
+    cal+A+B    cal+A, Miner x DIRECTION_FACTOR (review assumption B);
+    char95     amplitude / lambda_k where lambda_k < 1 (the 95 % level taken literally: larger than code); warning.
+
+    Each without and with the ANB E.1.6 rib factor 3. Static checks per variant and credit: amplitude (0.10 b),
+    section LS1 and buckling LS3 under 1.1 G + 1.4 V, bolt tension under 1.4 V with G favourable (flanges and
+    anchors), and the design lateral support reactions 1.4 V. Not calibrated beyond chimney.vortex's 23 chimneys."""
+    out = []
+    lines = []
+    for row in vortex_rows:
+        if "y_max" not in row:
+            continue
+        cal = vortex.calibration_factor(row["Sc"])
+        lk = cal["lambda_k"]
+        vlist = [("code", 1.0, False, 1.0), ("cal", 1.0 / cal["credit"], False, 1.0),
+                 ("cal+A", 1.0 / cal["credit"], True, 1.0), ("cal+A+B", 1.0 / cal["credit"], True, DIRECTION_FACTOR)]
+        if lk is not None and lk < 1.0:
+            vlist.append(("char95", 1.0 / lk, False, 1.0))
+        print(f"\nvortex variants, mode {row['mode']}: Sc {row['Sc']:.2f}, band {cal['band']}, lambda_k "
+              f"{lk if lk is None else round(lk, 3)}, amplitude divisor {cal['credit']:.3f}, kp {row['kp']:.2f}"
+              + (" (Rayleigh applies)" if row["kp"] > 2 else " (lock-in: Rayleigh not applied)"))
+        for name, af, ray, dirf in vlist:
+            for credit in (1.0, 3.0):
+                y = row["y_max"] * af / credit
+                V = vortex_static(row, credit / af)
+                res = {"mode": row["mode"], "variant": name, "ribs": credit == 3.0, "y_max": y,
+                       "amplitude": y / row["limit"]}
+                if ray and row["kp"] > 2:
+                    blocks = lambda ds, N=row["N"], kp=row["kp"]: vortex.rayleigh_blocks(ds, kp, N)
+                else:
+                    blocks = lambda ds, N=row["N"]: [(ds, N)]
+                fat = fatigue(f"{name}", lambda zz, V=V: 2 * abs(V.My[node(zz)]), blocks)
+                worst = max(fat, key=lambda c: c.utilisation)
+                res["fatigue"] = worst.utilisation * dirf
+                res["fatigue_where"] = f"{worst.name.split(': ', 1)[1]} {worst.where}"
+                shell_det = [c for c in fat if "bolt" not in c.name]
+                if shell_det:
+                    ws = max(shell_det, key=lambda c: c.utilisation)
+                    res["fatigue_shell"] = ws.utilisation * dirf
+                    res["fatigue_shell_where"] = f"{ws.name.split(': ', 1)[1]} {ws.where}"
+                bk, sec = None, None
+                for s in case.segments:
+                    k = course_node(s, GAMMA_G * G.My + GAMMA_Q * V.My)
+                    length = min(p for p in parts if p > s.z_bottom + 1) - max(p for p in parts if p <= s.z_bottom + 1)
+                    rr = shell.meridional_2007(mat.e, mat.fy, (s.d_outer - s.t) / 2, s.t, length,
+                                               raw["basis"]["quality_class"])
+                    n_ed = GAMMA_G * G.N[k] + GAMMA_Q * V.N[k]
+                    m_ed = abs(GAMMA_G * G.My[k] + GAMMA_Q * V.My[k])
+                    wel = s.inertia / (s.d_outer / 2)
+                    c = shell.buckling_check(n_ed, m_ed, s.area, wel, rr, where=f"z {V.z[k] / 1000:.2f} t {s.t:g}")
+                    c2 = shell.section_check(n_ed, m_ed, s.area, wel, mat.fy, where=f"z {V.z[k] / 1000:.2f} t {s.t:g}")
+                    if bk is None or c.utilisation > bk.utilisation:
+                        bk = c
+                    if sec is None or c2.utilisation > sec.utilisation:
+                        sec = c2
+                res.update(buckling=bk.utilisation, buckling_where=bk.where, section=sec.utilisation)
+                bolts = {}
+                for bname, zz, nb, size, dbc, grade in bolt_sets:
+                    k = node(zz)
+                    ft = 4 * abs(GAMMA_Q * V.My[k]) / (nb * dbc) + 1.0 * G.N[k] / nb
+                    bolts[bname] = max(ft, 0.0) / (0.9 * FUB[grade] * AS[size] / 1.25)
+                res["bolts"] = bolts
+                res["supports_kN"] = {sp.name: GAMMA_Q * abs(V.reactions[node(sp.z), 0]) / 1e3 for sp in case.supports
+                                      if "lateral" in sp.restrains}
+                out.append(res)
+                b_txt = ", ".join(f"{k_} {v_:.2f}" for k_, v_ in bolts.items())
+                s_txt = ", ".join(f"{k_} {v_:.0f}" for k_, v_ in res["supports_kN"].items())
+                lines.append(f"  mode {row['mode']} {name:8s} {'ribs /3' if credit == 3 else 'no ribs'}: y {y:6.0f} mm "
+                             f"amp {res['amplitude']:.2f} | fatigue {res['fatigue']:.3g} ({res['fatigue_where']}) | "
+                             f"shell fatigue {res.get('fatigue_shell', 0):.3g} | buckling {bk.utilisation:.2f} "
+                             f"({bk.where}) | section {sec.utilisation:.2f} | bolts {b_txt} | 1.4V supports kN {s_txt}")
+        print("\n".join(lines[-2 * len(vlist):]))
+    return out
+
+
+def main(path, out=None, no_delta_a=False, variants=False):
     case = load(path)
     raw = case.raw
     zg = raw["site"].get("z_ground", 0.0)
@@ -188,7 +275,7 @@ def main(path, out=None, no_delta_a=False):
         v0 = 0.2 * vm_h
         T = 3.2e7 * raw["basis"]["design_life"]
         N = max(1e4, 2 * T * m.frequency * 0.15 * (vcrit / v0) ** 2 * math.exp(-((vcrit / v0) ** 2)))
-        row.update(Re=re_c, Sc=sc, Ka=ka, Cc=cc, kp=kp, sigma_y=sy * 1000, y_max=ymax, N=N)
+        row.update(limit=0.10 * b_v * 1000, Re=re_c, Sc=sc, Ka=ka, Cc=cc, kp=kp, sigma_y=sy * 1000, y_max=ymax, N=N)
         vortex.append(row)
         print(f"vortex mode {k + 1}: f {m.frequency:.3f} Hz, vcrit {vcrit:.1f} m/s (1.25 vm {1.25 * vm_h:.1f}), "
               f"Re {re_c:.2g}, Sc {sc:.2f}, Ka {ka:.3f}, me {me:.0f} kg/m, kp {kp:.2f}, y_max {ymax:.0f} mm at "
@@ -338,6 +425,9 @@ def main(path, out=None, no_delta_a=False):
                     bk_v = c
             checks.append(Check(f"buckling, 1.1 G + 1.4 vortex ({label})", bk_v.demand, bk_v.capacity, "MPa", bk_v.where,
                                 bk_v.note))
+    if variants:
+        report["vortex_variants"] = vortex_variants(vortex, vortex_static, fatigue, course_node, parts, bolt_sets,
+                                                    case, mat, raw, G, node, checks)
     fat_g = fatigue("gust", lambda zz: abs(W.My[node(zz)]), gust_blocks)
     worst_g = max(fat_g, key=lambda c: c.utilisation)
     checks.append(worst_g)
@@ -359,5 +449,5 @@ def main(path, out=None, no_delta_a=False):
 
 
 if __name__ == "__main__":
-    args = [a for a in sys.argv[1:] if a != "--no-delta-a"]
-    main(*args, no_delta_a="--no-delta-a" in sys.argv)
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    main(*args, no_delta_a="--no-delta-a" in sys.argv, variants="--variants" in sys.argv)

@@ -5,6 +5,46 @@ Newest first. One entry per session or run: date, what was done, what it gave, w
 
 
 
+## 2026-12-11 C3, C5, C6, C7 rerun with the calibrated vortex amplitude (run list agreed by Jan)
+
+Branch claude/project-thread-6uj88t = C7 branch (C5, C6, C7 tooling) + C3 branch + vortex validation branch.
+Hand calculations on M0 only, no FEA. Commands: `python scripts/calibrate_vortex.py`, `python scripts/vortex_reruns.py`
+(runs selfsupporting.py with `--variants` on C3, C3 heavy lining, C5, C6, C6c, C7). Output
+`validation/vortex_calibration.md`, `docs/vortex-reruns.md`; full text in runs/ (not in git). The code-literal rows
+reproduce every logged original (C3 183 mm / Miner 1.7e3, C5 974 mm, C6c mode 2 Miner 0.764, C7 buckling 2.15 / 0.72).
+
+- Calibration (proposal, not agreed): bias = approach 2 (ANB, Iv 0.15) / measured peak over the 23 measured
+  chimneys, lognormal, characteristic = 5 % lower fractile with Vx unknown (EN 1990 D.7.2), by Scruton band.
+  Sc 1.5-2.5 (n 7): mean 2.11, lambda_k 1.285, so the amplitude may be divided by 1.285. Sc 2.5-5 (n 8): mean 4.9 but
+  lambda_k 0.70 (Nykobing widens the scatter). Sc 5-20 (n 8): mean 1.37, lambda_k 0.24 (Iv 0: 0.49); three of eight
+  under-predicted (RWTH Aachen 2 0.37, distillation column 0.51, Recklinghausen 0.92). Credit only where lambda_k > 1,
+  so the calibration changes C5 (Sc 2.0) and nothing else; C3 (Sc 9.7 / 13.5), C6 (6.8-8.6) and C7 (7.6) sit in the
+  band where approach 2 is not reliably conservative. Variant char95 (amplitude / lambda_k, 4.2 x) is reported as a
+  warning, not as a verdict.
+- Fatigue variants from the conservatism review: A = Rayleigh amplitudes (rms y_max / kp) where kp > 2, B = Miner x
+  0.7 (prevailing wind; 0.4 for uniform). A does nothing at lock-in (C5).
+- Static checks added per variant: section LS1, buckling LS3, bolt and anchor tension under 1.1 G + 1.4 V (G
+  favourable), design lateral support reactions 1.4 V.
+
+Verdicts, no ribs / ANB rib factor 3 (largest utilisation or Miner; original = code row):
+- C3 light lining (192 kg/m, delta 0.030): code amplitude 1.02 / 0.34, base Miner 1.7e3 / 63; cal+A+B Miner 142 / 4.1;
+  buckling 0.75 / 0.27. Strakes or a damper still needed (with or without a rib-type credit). Heavy lining (450 kg/m):
+  code 433 / 11.6, cal+A+B 19 / 0.10: needs strakes unless a device worth factor 3 is fitted.
+- C5: cal amplitude 758 mm (3.76 / 1.25 of 0.10 b), buckling 2.12 / 0.72, anchors (36 M30 alone) under 1.4 V 3.15 / 1.02,
+  flange C-C bolts 1.64 / 0.54, fatigue cal+A+B 1.2e6 / 4.4e4 (bolts, unpreloaded), shell 6.1e4 / 2.2e3. Unchanged: not
+  acceptable as drawn (C5 has no ribs; the /3 column is what ribs to the ANB would give).
+- C6 nominal: mode 1 unpreloaded flange bolts 50.8 (code) / 1.6 (A+B) without ribs, 0 with; mode 2 1.13 / 0.09 without,
+  0.04 / 0.003 with; shell details at most 0.36; buckling 0.59 / 0.20. Passes with ribs; without ribs only the
+  unpreloaded bolts fail (preload them).
+- C6 corroded: mode 2 girth weld 9/7 Miner 20.6 (code) / 3.3 (A+B) without ribs, 0.764 / 0.12 with; buckling 1.69 /
+  0.57 (A and B do not touch it); mode 1 bolts 73.7 / 4.9 without ribs. Passes with ribs, fails without.
+- C7: girth weld at the top guide Miner 2.2 (code) / 0.23 (A+B) without ribs, 0.08 / 0.008 with; buckling at the top
+  guide 2.15 / 0.72; amplitude 1.28 / 0.43; design guide 3 force 225 / 75 kN, guide 2 140 / 47 kN. Passes with ribs;
+  without ribs buckling and amplitude fail whatever the fatigue variant.
+- char95 warning (Sc 5-20, amplitude x 4.2): with ribs C7 buckling 3.0, C6c 2.35, C3 base Miner 4.6e3, C6 nominal 0.81.
+  If the transition-band data are taken at face value, the rib-credit passes of C6c and C7 are not secured by
+  approach 2 at the 95 % level. Only 8 chimneys, Iv unknown at their sites: rough.
+
 ## 2026-12-11 C3: Jan's vortex notebook compared (file not in git)
 
 Jan's own notebook (method 1 and 2, cycles; n1 1.10 Hz from Ansys, me 620 kg/m, delta_s 0.012, b 1.75 m) reproduced

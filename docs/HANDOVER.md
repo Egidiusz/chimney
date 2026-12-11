@@ -141,3 +141,14 @@ measured chimneys by a geometric mean of 3.6 (Iv 0) or 2.4 (Iv 0.15), and by 3.3
 or four (Iv 0.15) of 23 under-predict. Approach 1: 1.3 on average but 7 of 23 under-predict. Open: switch
 selfsupporting.py to chimney.vortex; method 1 regression against Rakočević & Popović 2018; whether
 chimney.vortex goes to a wind-actions package in Egidiusz/tools (to propose to Jan).
+
+Calibrated vortex reruns (2026-12-11, branch claude/project-thread-6uj88t = C7 + C3 + validation branches, LOG):
+run list agreed by Jan. `chimney.vortex.calibration_factor` (proposal, not agreed): characteristic bias of approach 2
+by Scruton band (EN 1990 D.7.2, 5 %): credit 1.285 only for Sc 1.5-2.5; none for Sc 2.5-20, where lambda_k is 0.70 and
+0.24 (approach 2 under-predicts 3 of 8 measured chimneys with Sc >= 5). `scripts/selfsupporting.py --variants` reports
+code / cal / cal+A (Rayleigh where kp > 2) / cal+A+B (directions x 0.7) / char95 (warning), each without and with the
+rib factor 3; `scripts/vortex_reruns.py` writes `docs/vortex-reruns.md`. Verdicts: C3 strakes or damper still needed
+(light lining Miner 142 / 4.1 at best); C5 not acceptable (calibration /1.285 only; anchors under 1.4 V 3.15 / 1.02);
+C6 passes with ribs, without ribs only unpreloaded bolts fail (nominal) or mode 2 fails (corroded, buckling 1.69);
+C7 passes with ribs (0.72), fails without (buckling 2.15). Open: Jan's view on the calibration and on A and B; the
+char95 warning for Sc 5-20 (C6c and C7 rib passes not secured at the 95 % level); C5 anchors with both rings under V.
