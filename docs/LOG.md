@@ -415,3 +415,10 @@ lug stress crosses the welds into the pad (load-carrying Tee joint).
 ## 2026-12-10 Pad pos 20 position confirmed
 
 - Jan confirmed the pad from 36 mm below the base plate to 36 mm above the gusset tops (D20).
+
+## 2026-12-11 K10 screening of the door and inlet (hand)
+
+- Below B-B only the wind on the hanging part varies: characteristic 0.24 N/mm (1.5 kN design on 4.5 m / 1.4).
+  Moment at z 0.8 m 0.08 kNm, at 1.69 m 0.34 kNm, at 2.49 m 0.74 kNm; W = pi R^2 t = 3.1e6 mm3; ranges with an
+  opening factor 4 at most 0.95 MPa against the class 36 cut-off 11.7 MPa (gamma_Mf 1.25). Door and inlet
+  screened out; duct loads on the inlet not known (Jan: door below the supports, no fatigue expected).

@@ -71,4 +71,11 @@ converged beyond load factor 2.2 (needs 1.0; stopped there), LS1 passes. LBA low
 without pad). Bolts held at single nodes: tension at most 2.4 kN (outer), inner bolts bear about 21 kN.
 
 Next steps: the bolt and weld checks at B-B (EN 1993-1-8) from the M2 reactions, fatigue screening of the
-door, inlet and B-B details, R3 spring variant, the tower.
+B-B details (door screened out, inlet screened out for wind; duct loads unknown), R3 spring variant, the tower.
+
+K10 door and inlet (2026-12-11): screened out. Both sit below the fixed support B-B, so the vortex and gust
+response of the pipe above does not pass through them; the only varying load there is the wind on the hanging
+2.5 m below B-B. Characteristic wind moment at the door top 0.08 kNm (0.025 MPa nominal, 0.1 MPa with an
+opening factor 4), at the inlet top 0.34 kNm (0.44 MPa with factor 4), against the class 36 cut-off 11.7 MPa
+(gamma_Mf 1.25). Jan agrees for the door. Not covered: cyclic forces from the flue duct on the inlet (thermal
+start-stop, pulsation), not known.
