@@ -1,0 +1,78 @@
+# Case C4: stainless stack ID 3000, 29.0 m, carried by a structure (support brackets and one guide level), with a GRP
+# duct of 11 m hanging below its bottom flange. Quotation case: the question is whether strakes (or other vortex
+# measures) are required (Jan, 2026-12-11). Source: technical data sheet C2RO-FEL3-255-DS-034 rev 2 (13 pages, sketch
+# on page 13). Wall thickness is the vendor's choice (not given). Units N, mm, MPa, kg; z in mm from the bottom flange
+# of the stainless piece (connection flange to the GRP piece). Values marked "assumed" are not on the data sheet.
+
+[case]
+id = "C4"
+documents = ["C2RO-FEL3-255-DS-034 rev 2"]
+arrangement = "supported"          # support brackets (vertical + lateral) and one guide level, free top above the guide
+status = "strake question only; wall thickness and structure stiffness not given"
+
+[basis]                            # docs/DECISIONS.md D36 (proposed)
+generation = "first"
+annex = "BE"
+reliability_class = 3              # data sheet note 10: EN 1993-3-2 reliability class 3; EN 1090-2 EXC3
+vortex_method = 2                  # D5
+delta_s = 0.012                    # table F.2 welded steel stack, unlined, no insulation (no lining or insulation on the data sheet)
+quality_class = "B"                # assumed (D10)
+design_life = 50                   # years, assumed (data sheet load cycles: 20 years, blank)
+gamma_mf = 1.25                    # D18
+
+[site]                             # data sheet: wind to the client's rule (not in hand); Belgian site, values assumed
+vb0 = 25.0
+terrain = "II"                     # assumed; III and I reported alongside
+z_ground = -31000.0                # bottom flange about 31 m above ground (support "EL above ground 32 m appx.")
+seismic = { zone = 1, ground = "D" }   # EN 1998-6 + Belgian annex; not needed for the strake question
+
+[process]
+flue_gas_temperature = 120.0       # design max (operating 40-77 C); design min -17 C
+pressure_max = 0.002               # MPa (+20 mbar); min -0.001 MPa (-10 mbar)
+corrosion_allowance = 0.0
+
+[material.pipe]                    # 1.4306 (X2CrNi19-11), EN 10088; E at 120 C interpolated (assumed values, to check)
+grade = "1.4306"
+fy = 180.0                         # 0.2 % proof strength, cold strip, at 20 C (to check, and reduce for 120 C)
+e = 194000.0
+e_cold = 200000.0
+nu = 0.3
+density = 7900.0
+alpha = 16.0e-6
+
+[cladding]                         # none (insulation fields blank on the data sheet)
+insulation = { thickness = 0.0, density = 0.0 }
+sheet = { thickness = 0.0, density = 0.0 }
+
+[[segment]]                        # ID 3000; t not given (vendor's choice): 8 mm placeholder, 5 to 10 mm screened
+z_bottom = 0.0
+z_top = 29000.0
+d_outer = 3016.0
+t = 8.0
+
+[[support]]
+name = "SUPPORT"                   # support point (brackets), 1000 above the connection flange
+z = 1000.0
+restrains = ["lateral", "vertical"]
+
+[[support]]
+name = "GUIDE"                     # guide support, 5500 above the support point; 22 500 free above it
+z = 6500.0
+restrains = ["lateral"]
+# lateral stiffness of the structure at both levels: not given (D38)
+
+[[point_mass]]
+name = "FLANGE"                    # connection flange to the GRP piece (EN 1092-1 DN 3000), mass assumed
+z = 0.0
+mass = 1500.0
+
+[[station]]
+name = "NOZZLES"                   # measurement and sample nozzles DN 50-125, about 2 m above the guide
+z = 8500.0
+[[station]]
+name = "TOP"
+z = 29000.0
+
+[grp]                              # hanging GRP duct below the flange: load only, not in the stainless scope
+length = 11000.0
+mass_per_m = 285.0                 # sketch; note 6 gives about 2900 kg in total
