@@ -524,3 +524,7 @@ case tooling. Full review in the project's Claude Doc "Review of RN-13-089-001 r
 - Method 2 inputs reproduce (Ka = Ka,max Kv, Cc x 2.24 correctly applied); h = 12.30 m and N 7.0e8 (1.86e8 from its
   own inputs) are conservative. Annex B: printed R2 0.235 is a typo; cs cd 1.201 matches R2 1.076. Without delta_a
   (figure D.3 ANB) cs cd 1.60. gamma_Mf 1.0 used; cf 0.57 implies psi_lambda about 0.7, not stated.
+- Revised after discussion (Jan, 2026-12-11): C2 is a strong indication that method 2 / 3 (ANB rib factor) is
+  conservative as a procedure (it predicted 0.2-0.6 yr for a stack that stood 24 yr), whether the ribs did more than 3
+  or method 2 overestimates. Rib-credit finding downgraded to moderate, open only on the ANB rib geometry up to the
+  tip. Caveats: one case; terrain IV would have matched 3 with no margin; crack location unconfirmed.
