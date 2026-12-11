@@ -4,6 +4,18 @@ Newest first. One entry per session or run: date, what was done, what it gave, w
 
 
 
+
+## 2026-12-11 C3: Jan's vortex notebook compared (file not in git)
+
+Jan's own notebook (method 1 and 2, cycles; n1 1.10 Hz from Ansys, me 620 kg/m, delta_s 0.012, b 1.75 m) reproduced
+in Python: vcrit 10.69 m/s, Re 1.25e6, Sc 3.887, Ka 0.630, y_max 747 mm, N 1.12e8. The repository formulas with the
+same inputs give 746 mm (Iv at h above the base instead of at z_top - L1/2: Ka 0.634) and N 1.16e8 (v0 at h). His c2 uses
+b/L1 where E.1.5.3 has b/h (recalled); no effect here because c1 > 0 (Sc < 4 pi Ka) makes c2 negligible. Method 1:
+the c_lat elseif repeats "< 0.83" (should be < 1.25); no effect here, vcrit / vm(L1) = 0.31. L1 = 18 m is not iterated
+with table E.4: iterated L1 = 11.3 m, y_F 244 mm instead of 316 (method 1 is not applicable under the ANB anyway).
+Open input differences: b 1.75 against OD 1.80 (ID 1780 + 2 x 10), wind heights from datum (ground 5.75 m below the
+base?) against base at grade, delta_s 0.012 against 0.030 for a lined stack (D29).
+
 ## 2026-12-11 C3 strake question (scripts/c3_strakes.py, cases/C3.toml)
 
 Jan: quotation for a new stack like the sketch, not blind; only question whether strakes are needed; shell 10 mm over the
