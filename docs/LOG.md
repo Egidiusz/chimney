@@ -515,3 +515,5 @@ shedding need not be investigated with rigid supports. A rigid-bar estimate (Dun
 guide stiffness below which the criterion fails at about 40-65 kN/mm in terrain II and 25-40 kN/mm in III (t 6 to 10).
 Ovalling (F.5) n0 1.4 / 1.7 / 2.3 / 2.8 Hz for t 5 / 6 / 8 / 10, vcrit,ov 12 / 14 / 19 / 24 m/s: ovalling to be
 investigated for every thickness. The data sheet already lists "spiral protrusions or rings for vortices".
+
+Jan (same day): C4 is a past quotation, not won; no runs. The screening above is the answer to compare with his.
