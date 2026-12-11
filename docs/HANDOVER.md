@@ -70,8 +70,7 @@ edges about 24 MPa; surface peaks 360-440 MPa only at the gusset and plate corne
 converged beyond load factor 2.2 (needs 1.0; stopped there), LS1 passes. LBA lowest factor 18.1 (13.4
 without pad). Bolts held at single nodes: tension at most 2.4 kN (outer), inner bolts bear about 21 kN.
 
-Next steps: the bolt and weld checks at B-B (EN 1993-1-8) from the M2 reactions, fatigue screening of the
-B-B details (door and inlet screened out), R3 spring variant, the tower.
+Next steps: R3 spring variant, the tower (D13). B-B, door and inlet are closed (see below).
 
 K10 door and inlet (2026-12-11): screened out. Both sit below the fixed support B-B, so the vortex and gust
 response of the pipe above does not pass through them; the only varying load there is the wind on the hanging
