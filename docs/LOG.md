@@ -504,3 +504,23 @@ lug stress crosses the welds into the pad (load-carrying Tee joint).
 - bb_checks (closed): bolts tension 0.042, shear 0.077, interaction 0.077; welds gusset-pad 0.12, gusset-plate 0.02,
   pad-pipe 0.04, plate-pad (a 8, whole bracket force) 0.04; weld throats under wind below the category 36 cut-off
   (largest 0.17). The von Mises screening of coarse-mesh peaks is dropped (superseded by bb_hotspot).
+
+## 2026-12-11 Review of calculation note RN-13-089-001 rev 0 (external note, 2013; no case run)
+
+Jan asked whether the note is OK. Self-supporting flare stack, 42.4 m on a 2.15 m plinth, cone D3436 at the base,
+D1530 to about 16 m, D1030/1020 above, D920 tip, S235JR 15/12/10 mm with 3 mm corrosion allowance, bolted flange at
++22580 (28 M30 8.8, flange 35 mm), 36 M42 4.6 anchors on D3800, vertical ribs on part of the upper shell; drawing
+TC29286AA. Not the C5 stack (RF 19344 AA). Spot checks in scratch Python from the note's own inputs, not with the
+case tooling. Full review in the project's Claude Doc "Review of RN-13-089-001 rev 0".
+
+- Verdict: not OK as it stands. Vortex fatigue passes only through the ANB E.1.6 rib factor 3 (66 -> 22 mm, range
+  12 MPa against the category 56 cut-off 22.6); without it range 36 MPa, Miner about 19 (gamma_Mf 1.0) to 48 (1.25)
+  at N 1.9e8, more with a cone-junction SCF. C2 lesson applies (factor 3 not reliable). Rib zone 27.9-38.9 m per the
+  wind table, so the top 3.5 m has no ribs.
+- Mode 2 (4.313 Hz, vcrit 24.4 m/s < 1.25 vm 42) not investigated; method 2 (ANB) 48 mm (h 44.5) to 90 mm (h 12.3),
+  N about 4e4.
+- Flange bolts: fatigue with the amplitude and without the ULS lever factor 2.46; with both, 93 MPa against 20.2
+  (preload not stated). Flange plate ULS on the net width at the bolt line: 6.94 against 8.12 kNm (1.17).
+- Method 2 inputs reproduce (Ka = Ka,max Kv, Cc x 2.24 correctly applied); h = 12.30 m and N 7.0e8 (1.86e8 from its
+  own inputs) are conservative. Annex B: printed R2 0.235 is a typo; cs cd 1.201 matches R2 1.076. Without delta_a
+  (figure D.3 ANB) cs cd 1.60. gamma_Mf 1.0 used; cf 0.57 implies psi_lambda about 0.7, not stated.

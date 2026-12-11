@@ -90,3 +90,7 @@ welded, gussets welded to it over their length. With A every hot spot passes und
 0.24 with the bracket springs), wind is below the cut-off, static peaks drop by about two thirds, LBA 27.6.
 Jan adopted A with a double fillet a = 8 (D21, Miner 0.38 at the root); in the case file. MNA with the closed
 bracket passes (beyond 2.5); bolts and welds at most 0.12. B-B is closed.
+
+External review (2026-12-11, LOG): calculation note RN-13-089-001 rev 0 (flare stack, 44.5 m, drawing TC29286AA, not C5)
+reviewed for Jan: not OK as it stands (vortex fatigue relies on the ANB rib factor 3, mode 2 not checked, flange bolt
+fatigue understated, flange plate net section 1.17). Findings in the project's Claude Doc; no case file made.
