@@ -85,3 +85,7 @@ bursts at 16-18 m/s give B-B force ranges of 28-38 kN, and the M2 peaks at the g
 Sensitivity (LOG 2026-12-11): the bursts appear with modes to 150 Hz and stiff contact, and more often with the
 bracket rotational stiffness at B-B; without the modes above 50 Hz they vanish. The model cannot decide whether
 impacts occur; next step to agree with Jan.
+
+C2 (2026-12-11): 55 m self-supporting stainless stack Ø2600 (BR 16174 AA), a blind validation case: Jan knows
+the verdict; do not ask for it before the checks are done. Case read, check list and run list proposed (PLAN
+section 8, D21-D27); waiting for Jan's agreement. Work on branch claude/project-thread-v7abpw.

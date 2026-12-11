@@ -458,3 +458,9 @@ lug stress crosses the welds into the pad (load-carrying Tee joint).
 - The bursts depend on the modes between 50 and 150 Hz and on the contact stiffness; with the narrow margin
   inside the 5 mm play (2.1-2.7 mm amplitude against 2.5 mm), whether impacts occur is not decided by this model.
 - Moments in the rotational springs were not recorded in these runs (fixed afterwards: k_rot times rotation).
+
+## 2026-12-11 C2 read in (no runs)
+
+Layout BR 16174 AA rev 4 read (rendered at 150 dpi, no text layer). Shell weights per part from the read
+thicknesses agree with the drawing weights once flanges, base and ribs are added. Case in `docs/CASES.md`,
+proposal in `docs/PLAN.md` section 8, open choices D21-D27. Blind check: expected verdict not asked.
