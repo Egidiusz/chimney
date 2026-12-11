@@ -7,7 +7,7 @@ goes in `cases/<id>.toml` once the format is agreed. Client drawings are not in 
 | Id | Source documents | Status |
 |---|---|---|
 | C1 | 37348-700-001 rev 00 (chimney), 37348-038-001 rev 00 (assembly in tower) | geometry read, levels and design data to confirm |
-| C2 | BR 16174 AA rev 4 (layout, 2000; plot 2014) | geometry read 2026-12-11; check list proposed, not agreed |
+| C2 | BR 16174 AA rev 4 (layout, 2000; plot 2014) | R1-R3 done; blind verdict (failure) matches the known outcome |
 
 ## C1: flue stack Ø711 carried in a lattice tower
 

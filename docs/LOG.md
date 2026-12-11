@@ -510,3 +510,11 @@ n1 = 1000 b / h^2 (F.3, eps1 1000, Ws/Wt 1), delta = 0.012:
 
 (all 11 points within 0.01 without delta_a; delta_a by F.18 with cf 1.0 and a steel shell of b/t 200 or 400.)
 This also validates wind.structural_factor against the chart for these points.
+
+## 2026-12-11 C2 blind verdict confirmed (Jan)
+
+The blind verdict of R3 (failure, governed by vortex shedding: method 2 amplitude above the 0.10 b limit and
+vortex fatigue at the girth welds, with or without the ANB E.1.6 rib factor 3) matches the known outcome of
+the existing stack (Jan: "The verdict should be failure yes"). Recorded as a first validation of the tool at
+the level of the verdict; Jan did not say which mechanism failed in reality, so the governing check itself is
+not yet validated.
