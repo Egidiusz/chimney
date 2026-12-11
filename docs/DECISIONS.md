@@ -300,3 +300,20 @@ Recommendations are Claude's; nothing is decided until Jan answers.
   M36 (rigid plate, linear distribution). Concrete and bond (EN 1992-4) not checked.
 - **D46. Bolted flanges.** Not preloaded (galvanised, spring washers): the full moment range goes into the bolts.
 - **D47. Vortex.** Method 2 with the ANB changes (D5), no reduction (nothing drawn), all cycles in one plane.
+
+## C7 working assumptions (proposed 2026-12-11, not agreed)
+
+- **D48. Material.** A312 TP304L tube fy 170 MPa (ASTM minimum), E 200 000 MPa, density 7900, at 20 C until a
+  temperature is given; plates 1.4307 fy 200. Buckling with fy and E as carbon steel, as D21 (C2).
+- **D49. Site.** Belgium, NBN ANB, vb,0 25 m/s, terrain II, pipe base at grade, as C1, until Jan gives the site.
+- **D50. Damping.** Table F.2 welded, no lining or insulation, delta_s 0.012 (D22); 1.5 and 2 times as sensitivity.
+  The guides may add friction damping; not counted.
+- **D51. Process.** No temperature and no corrosion allowance; a wet flue (water outlets).
+- **D52. Ribs.** Vortex reported without credit and with the ANB E.1.6 factor 3 (Jan's view after C2: the factor is
+  conservative as a procedure when the rib geometry meets the ANB). The geometry meets 0.09 b and 0.75-0.9 b; the
+  extent (top 3 m of a 6 m free end, not the top third of a stack) is the point to judge.
+- **D53. Base and guides.** Base pinned (four M20 on a 15 mm plate), rigid-pinned as a bound; guides rigid lateral
+  supports in M0, tower stiffness as springs in a second run; guide play unknown (C1 used 5 mm, D16).
+- **D54. Flanges.** Bolts not preloaded (no torque on the drawing, PTFE gasket): full stress range in the bolts (D46).
+- **D55. Vortex modes.** Method 2 on every mode up to vcrit 1.25 vm: the free-end mode and the span modes between
+  guides, all cycles in one plane.

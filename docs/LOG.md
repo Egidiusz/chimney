@@ -683,3 +683,12 @@ M42 and grade 4.6 added; case key [vortex] b overrides the top diameter as refer
 - Sensitivities not run: eps0 0.3 (the note's value) doubles N, so the corroded mode-2 Miner with ribs becomes about
   1.5; detail category 56 instead of 71 for the girth welds; the bolt lever factor 2.46 of the note (bolts need
   preload in any case). Not calibrated: method 2 amplitude, rib credit for mode 2, recalled categories, levels +-0.5 m.
+
+## 2026-12-11: C7 read (drawings 37466-700-001 rev D, 37466-032-002 rev 02)
+
+Jan sent the two drawings without text; taken as "does this look acceptable". Read the pipe and tower drawings:
+Ø609.6 x 6.35 TP304L pipe, 30.0 m, standing on its base in a 24 m lattice tower with guides at about 12, 18 and
+24 m, free end 6.03 m with ANB-type ribs over the top 3 m, flanges DN600 PN10 at about 6 and 18 m. Same family as
+C1, not self-supporting. Case file `cases/C7.toml` (loads with `chimney.case.load`), CASES.md entry, PLAN section 11
+(checks K1-K8, runs C7-S1 to R4), assumptions D48-D55 proposed. Nothing run: waiting for Jan's agreement to S1 and R2
+(working rule). Branch claude/project-thread-jqhrnu, built on the C6 branch (claude/project-thread-jt8fwx).

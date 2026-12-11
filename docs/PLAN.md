@@ -333,3 +333,30 @@ fatigue, ovalling, flanges, anchors, gust fatigue). Proposed next, once Jan deci
 - C5-R4: M3 base chair model (as C2-R4) for the hot-spot range at the top ring and the cone junction at +3200.
 - C5-R5: M2 shell model of the inlet cut-out (+4.5 to +7 m) for strength, buckling and fatigue, once its size is known.
 - C5-R6: anchors with the concrete (EN 1992-4) once the existing anchors and foundation are known.
+
+## 11. Case C7 (flue pipe Ø609.6 in a lattice tower, 30 m; proposed 2026-12-11, not agreed)
+
+Same arrangement as C1, so the C1 tooling applies (M0 and M1 with lateral guides, `scripts/r4*.py`, guide
+time history `scripts/vortex_th.py`); the self-supporting scripts give the rib and flange checks. Assumptions D48-D55.
+
+### Checks for C7 (hand unless stated)
+
+- K1 natural frequencies: free-end mode above the top guide (6.03 m), span modes between guides (12 m bottom span,
+  6 m spans), with rigid guides and with tower springs.
+- K2 vortex shedding, method 2 (D5, D55): amplitude and fatigue for every mode with vcrit below 1.25 vm, without rib
+  credit and with the ANB factor 3 (D52); lock-in check against the guide play.
+- K3 ovalling (EN 1993-3-2 / EN 1991-1-4 E.1.5.2.6 style check on the free end; d/t 96).
+- K4 along-wind strength and shell buckling (EN 1993-3-2, EN 1993-1-6) at the base, the guides and the top guide.
+- K5 fatigue (EN 1993-1-9, gamma_Mf 1.25): girth welds and base plate weld, flange necks, the guide contact zone
+  (C1 lesson: impacts at the guides can govern the lugs), wind gust cycles (B.3).
+- K6 flanges A and B: bolt tension and fatigue without preload (D54), flange plate.
+- K7 base: plate 15 mm and 4 x M20 A4-70 (tension, shear, uplift), with the bottom openings (door, inlet) screened as in C1-K10.
+- K8 guide forces for the tower designer (characteristic and design, with friction 0.3).
+
+### Run list for C7
+
+- C7-S1 screening (minutes): M0 beam with rigid guides, K1-K8 by hand, ribs with and without credit.
+- C7-R2 (minutes): M1 Code_Aster beam, modes cross-checked against M0 (as C1-R2).
+- C7-R3 (once the guide drawing 37466-032-160 is in): tower springs and guide play; vortex time history with play
+  and friction at the top guide (as C1-R4c and the seed study), only if K2 shows lock-in at the free end.
+- C7-R4 (only if K4/K5 at the bottom exceed 0.5): M2 shell model of the bottom (door, inlet, base plate), as C1-R5/R6.

@@ -9,6 +9,7 @@ goes in `cases/<id>.toml` once the format is agreed. Client drawings are not in 
 | C1 | 37348-700-001 rev 00 (chimney), 37348-038-001 rev 00 (assembly in tower) | geometry read, levels and design data to confirm |
 | C2 | BR 16174 AA rev 4 (layout, 2000; plot 2014) | R1-R3 done; blind verdict (failure) matches the known outcome |
 | C5 | RF 19344 AA rev 1 (general arrangement, 2003; plot 2014) | read 2026-12-11; screening S1 done: fails on vortex shedding |
+| C7 | 37466-700-001 rev D (pipe, as built 2026-11-27), 37466-032-002 rev 02 (tower) | read 2026-12-11; check list and run list proposed, nothing run |
 
 ## C1: flue stack Ø711 carried in a lattice tower
 
@@ -201,3 +202,29 @@ not in hand. Levels read off the note's tables to about 0.5 m (`cases/C6.toml`, 
 | Base | 36 x M42 4.6 on 3800, chair plates 30 mm |
 | Ribs | vertical ribs on the D1020 part, 28.1-40.1 m (b 1.20, cf 1.40 in the note); tip without ribs |
 | Basis | vb0 26, terrain II, delta_s 0.012, life 30 years (as the note); gamma_Mf 1.25; corrosion allowance 3 mm |
+
+## C7: flue pipe Ø609.6 standing in a lattice tower
+
+Read from the two drawings on 2026-12-11 (`cases/C7.toml`). Same family as C1 (same supplier's tower-and-pipe
+arrangement), not a self-supporting chimney. Values marked (?) in the case file are read off the scale or assumed.
+
+**Arrangement.** Pipe 24" Sch 10S (Ø609.6 x 6.35), ASTM A312 TP304L welded, five spools (5985, 6003, 6000, 6003,
+5985 mm) on a 15 mm base plate: total 30 006 mm. It stands on its own base plate 800 x 800 x 15 (A240-304L) on
+4 x M20 A4-70 rods, and is guided laterally by a square lattice tower 2500 x 2500, 23 980 mm high, in two sections
+of about 12 m (legs SHS 150x150x6.3 S355J2H, bracing SHS 80x80x4.5, frames UPN 140, sampling platform at 6.0 m,
+1229 kg). Six pipe guides ("support cheminée", 37466-032-160, 26 kg each, drawing not in hand): two per level at the
+frames B-B (about 12.0 m), C-C (about 18.0 m) and the top (about 24.0 m). The pipe stands free 6.03 m above the top guide.
+
+**Flanges.** EN 1092-1 type 01A DN600 PN10, 1.4307, PTFE gaskets 3 mm, 20 x M27 A2-70 threaded rods per joint: two
+bolted joints, at about 6.0 m and about 18.0 m (the second at the middle guide level), and one flange at the top.
+The other shell joints are butt welds (detail E, at about 12.0 and 24.0 m).
+
+**Openings.** Maintenance door (520 wide, frame 5 mm) at 485 mm; inclined 24" inlet branch at 45 deg low on the pipe
+with water outlets; sampling ports between 6.4 and 7.7 m (3 gas, 2 dust DN80, hooks).
+
+**Ribs.** Pos 22: 24 flats 60 x 5 x 490 (1.4307) in 6 rows of 4 at 90 deg, rows turned 30 deg (sections V1-V3),
+over the top 3 m: 0.098 b high, 0.80 b long. This is the ANB figure E.7 arrangement (D23), but over the top 3 m of a
+6 m free end rather than the top third of a self-supporting stack.
+
+**Not on the drawings:** flue gas temperature, insulation, site and terrain, guide detail and play, bolt
+tightening, foundation, and the level of the pipe base relative to the tower base.
