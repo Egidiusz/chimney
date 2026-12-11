@@ -91,6 +91,13 @@ top_ring = 30.0
 gussets = 112                      # assumed (D26), 15 x 250
 gusset_t = 15.0
 
+[chair]                            # M3, base chair model (C2-R4); radii to mid-surfaces, z from the base plate top face
+r_plate_in = 1283.5                # base plate 300 wide, outer edge 268.5 + 15 beyond the shell outside (drawing)
+r_out = 1583.5                     # outer edge of base plate and top ring
+z_ring = 200.0                     # top ring mid-plane: 250 overall - 35 plate - 15 (half of the 30 ring)
+z_top = 2000.0                     # model top (shell 15 mm up to 2.92 m)
+columns = 448                      # mesh columns round the circumference: 4 per gusset bay (112 gussets, D26)
+
 [[station]]
 name = "TOP"
 z = 55000.0

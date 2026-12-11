@@ -90,5 +90,7 @@ C2 (2026-12-11): 55 m self-supporting stainless stack Ø2600 (BR 16174 AA), a bl
 the verdict; do not ask for it before the checks are done. Case read, check list and run list agreed (PLAN
 section 8, D21-D27). R1-R3 done (LOG 2026-12-11): f1 1.146 Hz; strength passes with the F.18 aerodynamic damping
 (buckling 0.88) but not without (1.19, D25 open); vortex by method 2 fails with or without the ANB E.1.6 rib factor 3; the verdict (failure) matches the known outcome (Jan, 2026-12-11)
-(amplitude 1.75 x limit with ribs, fatigue Miner in the hundreds). Open: D25, rib credit (D23, Jan), ovalling, flange
-plates, chair. Work on branch claude/project-thread-v7abpw (not merged to main).
+(amplitude 1.75 x limit with ribs, fatigue Miner in the hundreds). D25 decided (aerodynamic damping in, D.3 as bound). R4 (base chair
+shell model) puts the fatigue hot spot at the top-ring weld toe on the shell, over the gussets: SCF 1.6-2.4 on the
+base nominal stress, governing or close to it (LOG). Open: where exactly the real crack ran (Jan), rib credit, ovalling,
+flange plates. Work on branch claude/project-thread-v7abpw (not merged to main).

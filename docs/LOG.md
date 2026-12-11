@@ -529,3 +529,23 @@ So the base fails by a wide margin but is not ranked first: the beam model gives
 while the real hot spot (plate and ring bending, gusset ends, weld root) needs the M3 chair model; and the girth-weld
 category and SCF are on the conservative side (recalled, visual-only welds). Bolts left out of the ranking: their
 result depends on preload, which is unknown.
+
+## 2026-12-11 C2-R4: base chair shell model M3 (src/chimney/chair.py, aster_chair.py, scripts/chair_fatigue.py)
+
+Jan agreed the run (failure was at the stack-to-base-plate connection). Model from the case file ([chair], [base]):
+bottom course 15 mm from the base plate mid-plane to z 2.0 m, base plate 35, top ring 30 (mid-plane z 200 above
+the plate top), 112 gussets 15 mm equally spaced (assumed, D26), DKT, 26.2k nodes, 448 columns. Unit M (1000 kNm)
+and V (100 kN) at the top through LIAISON_SOLIDE; two plate support bounds: ANCHORS (vertical hold at 56 anchor
+patches only) and BEDDED (whole plate held vertically). Run 21 s. Hot spot IIW type a (1.67 s(0.4t) - 0.67 s(1.0t)),
+meridional surface stress; toes taken at the plate and ring faces (weld legs ignored).
+
+Hot-spot range as a multiple of the nominal range at the base (vortex): shell to base plate 0.29 (ANCHORS) / 0.57
+(BEDDED); top ring lower toe 0.85 / 0.93; top ring upper toe 2.44 / 1.63, peaking at the gusset positions. The chair
+carries the moment into the ring and gussets, so the weld at the base plate itself is shielded; the hot spot is the
+shell at the upper toe of the top ring fillet weld, over the gussets.
+
+Miner, vortex with ribs / 3 (N 1.1e7, gamma_Mf 1.25, hot-spot categories recalled: 90 fillet toe, 100 T toe):
+ring upper toe 1485 (ANCHORS) / 442 (BEDDED), ring lower toe 63 / 82, shell to base plate 1.6 / 14. Against the
+girth weld 15/12 on nominal stress (730), the chair top governs in the ANCHORS bound and comes close in the BEDDED
+bound. No rib credit: ring upper toe 4.0e4 / 1.2e4. Not calibrated: no reference, gusset layout assumed, toe position
+without weld legs, categories recalled.
