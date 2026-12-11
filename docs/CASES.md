@@ -8,7 +8,7 @@ goes in `cases/<id>.toml` once the format is agreed. Client drawings are not in 
 |---|---|---|
 | C1 | 37348-700-001 rev 00 (chimney), 37348-038-001 rev 00 (assembly in tower) | geometry read, levels and design data to confirm |
 | C2 | BR 16174 AA rev 4 (layout, 2000; plot 2014) | R1-R3 done; blind verdict (failure) matches the known outcome |
-| C3 | elevation sketch (no number) and design data from Jan, 2026-12-11 | read; shell, lining, flange and base data missing; checks not agreed |
+| C3 | elevation sketch (no number) and design data from Jan, 2026-12-11 | quotation; strake question answered (strakes needed), details not given |
 
 ## C1: flue stack Ø711 carried in a lattice tower
 
@@ -180,7 +180,10 @@ the years 1957 and 1975 beside it suggest an existing stack raised in 1975 (?). 
 the base (dimension 9322, ?), a small door near the base, a base pedestal 150 high (?), and a mark that may be
 the flange joint between the inlet and the base (?).
 
-**Missing for the checks.** Shell thickness per course (new, before the 1.5 mm allowance), part lengths and the
+**Jan 2026-12-11.** New stack like the sketch (quotation), not blind; shell 10 mm over the full height; lining 80 mm
+at 450 kg/m (read as kg/m3); question only whether strakes are needed, so no strakes assumed. Case file `cases/C3.toml`.
+
+**Missing for the full checks.** Shell thickness per course (new, before the 1.5 mm allowance), part lengths and the
 flange level, flange and bolt details, base (chair or plate, anchors), lining thickness, density and how it is
 held, strake geometry (height, pitch, starts), inlet and door sizes and levels, ladder type and mass, and the
 foundation (rigid or a rotational stiffness).

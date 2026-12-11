@@ -257,6 +257,12 @@ def main(path, out=None, no_delta_a=False):
             ks = min(1.0, (30.0 / float(f["size"][1:])) ** 0.25)
             dsb = 4 * ranges_m(f["z"]) / (f["bolts"] * f["bolt_circle"]) / AS[f["size"]]
             out.append(("bolt in tension", f"{n} {f['size']}", dsb / ks, f"ks {ks:.2f} (range divided by ks)"))
+        for zz in raw.get("fatigue", {}).get("girth_welds", ()):  # girth welds at given levels, no step (C3)
+            ss = case.segment_at(zz)
+            out.append(("girth butt weld", f"girth weld z {zz / 1000:.1f}", ranges_m(zz) / (ss.inertia / (ss.d_outer / 2)), ""))
+        if raw.get("fatigue", {}).get("base_weld") and "base" not in raw:  # base detail unknown: shell to base plate only
+            s0 = case.segments[0]
+            out.append(("shell-base plate T butt weld", "BASE shell to base plate", ranges_m(0.0) / (s0.inertia / (s0.d_outer / 2)), ""))
         if "base" in raw:
             s0 = case.segments[0]
             w0 = s0.inertia / (s0.d_outer / 2)

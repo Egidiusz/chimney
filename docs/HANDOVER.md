@@ -99,3 +99,6 @@ C3 (2026-12-11, thread "Check lined 36 m stack"): self-supporting refractory-lin
 two parts with a bolted flange, helical strakes on the top 5.67 m (raised part). Case read (`docs/CASES.md`), checks
 and runs proposed (PLAN section 9, D28-D35), not agreed. Waiting for Jan: blind or not, shell thicknesses, lining,
 flange, base, strakes, inlet. Work on branch claude/project-thread-vemunj, started from the C2 branch (v7abpw).
+Strake question answered 2026-12-11 (LOG): strakes or a damper needed in every variant (vortex fatigue Miner 400+
+at the base even in the best case); ovalling to be looked at. D33 replaced by Jan: no strakes assumed, to see whether
+they are needed. Next if Jan wants: strake design (height, pitch, drag), lining density confirmed, ovalling.
