@@ -568,3 +568,9 @@ The method 2 amplitude hardly changes with terrain (lock-in at Sc 1.1, 1309-1387
 (N50 3.3e7 in 0, 1.1e7 in II, 9e4 in IV) through vcrit / v0 in (E.10). The ANB factor 3 is reproduced only in
 terrain IV; in II the ribs would have had to reduce the amplitude about 10 to 15 times. Several assumptions sit on
 this (mean S-N, gusset layout, E.10 counting, method 2 not calibrated), so it is an indication, not a calibration.
+
+Wind direction (Jan's question): the figures above put every vortex cycle in one plane through the hot spot. With
+the oscillation plane spread over directions, the stress at a point scales with |cos| of the angle (a gusset sits
+every 3.2 deg, so the hot spot follows any direction). Required rib reduction for 24 years, anchors / bedded:
+II: one direction 15 / 10, prevailing (half the cycles within +-30 deg) 13 / 9, uniform 11 / 7.5;
+III: 8 / 5.4, 6.9 / 4.6, 6.0 / 4.0. The R3/R4 design Miner sums are likewise for one direction (conservative).
