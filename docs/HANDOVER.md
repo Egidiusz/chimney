@@ -119,6 +119,8 @@ wall thickness after 13 years, drawing TC29286AA for levels and ribs.
 C7 (2026-12-11, thread "Assess stack drawings 37466"): Ø609.6 x 6.35 TP304L flue pipe, 30.0 m, standing on its base
 in a 24 m lattice tower (37466-700-001 rev D as built, 37466-032-002 rev 02), guides at about 12, 18, 24 m, free end
 6.03 m with ANB-type ribs (60 x 5 x 490) on the top 3 m. Same family as C1. Case file and docs written (D48-D55,
-PLAN section 11); nothing run. Site, insulation and temperature given by Jan (D49-D51). Waiting for Jan: agreement to C7-S1 and R2;
-guide drawing 37466-032-160 (play, levels; flange A sits at the middle guide), bolt tightening. Branch
+PLAN section 11). Site, insulation and temperature given by Jan (D49-D51). S1 and R2 done (LOG): f1 8.79 Hz (M1 agrees),
+vcrit 29.8 m/s; passes only with the ANB rib factor 3 (buckling at the top guide 0.72, 2.15 without), and the result
+hangs on the top mass and damping (top 55 kg instead of 80: 1.06 with ribs). Open:
+the top mass (detail G), guide drawing 37466-032-160 (play, levels; flange A sits at the middle guide), bolt tightening. Branch
 claude/project-thread-jqhrnu (C6 branch as base).

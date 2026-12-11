@@ -695,3 +695,30 @@ C1, not self-supporting. Case file `cases/C7.toml` (loads with `chimney.case.loa
 
 2026-12-11 (later): Jan gave the C7 inputs: no insulation, terrain II, vb,0 25 m/s, room temperature for now.
 D49 and D51 recorded as his; D50 (delta_s 0.012) follows from no insulation. Still nothing run.
+
+## 2026-12-11: C7-S1 and C7-R2 (agreed by Jan)
+
+Inputs from Jan: no insulation, terrain II, vb,0 25, 20 C. `scripts/selfsupporting.py` extended for a guided pipe
+(amplitude at the largest deflection, h = loop length, gamma_c 1.41 for a loop, checks at the largest moment of each
+course, `girth_weld` list, support reactions); C2, C5 and C6 outputs unchanged apart from the added print lines.
+`scripts/vortex_free.py` keeps every non-guide support (was SUPPORT_B only). Case: segment from z 0, `girth_weld`
+11.99 and 23.99 m, flange bolt circle 725.
+
+C7-R2 (M1, `scripts/compare_modes.py cases/C7.toml runs/C7-R2`): f 8.792 / 13.304 / 25.999 Hz against M0 8.791 /
+13.303 / 25.999 (within 0.01 %; MAC 0.95 on the double first mode, as C2).
+
+C7-S1 (`scripts/selfsupporting.py cases/C7.toml runs/C7-S1.json`, M0 with rigid guides at 12, 18, 24 m):
+- f1 8.79 Hz, free-end mode above the top guide; vcrit 29.8 m/s < 1.25 vm 38.0: vortex to check. Mode 2 (13.3 Hz)
+  vcrit 45 m/s and ovalling (vcrit,ov 75 m/s) need no check.
+- Along-wind: section 0.07, buckling 0.09 (both at the top guide), flange bolts 0.002; characteristic guide
+  reactions 5.1 / 1.6 / 8.8 kN, base 1.3 kN.
+- Vortex method 2 (h 6.0 m, gamma_c 2.24, me 147 kg/m with the top flange and ribs, Sc 7.6, Ka 0.53, kp 2.95,
+  N 1e4 from the ANB minimum): y_max 78 mm without rib credit: amplitude 1.28 x 0.1 b, buckling 1.1G+1.4V at the top
+  guide 2.15, girth weld at 23.99 m Miner 2.2. With the ANB factor 3: 26 mm (0.43), buckling 0.72, Miner 0.08,
+  flange A bolts 0.004. Guide 3 force under the vortex load 54 kN with ribs (161 without), guide 2 33 kN (100).
+- Sensitivity (temporary case copies): delta_s 0.018 gives buckling 1.29 without and 0.43 with ribs; 0.024 gives
+  1.01 and 0.34. Top mass 55 kg instead of 80: f 9.25 Hz, y_max 114 mm, buckling with ribs 1.06. Without the top and
+  rib masses: f 10.9 Hz, Sc 4.9, y_max 227 mm, fails with ribs (2.1). Method 2 sits at Sc / (4 pi Ka) about 1, where
+  the amplitude changes fast; the top mass and the damping decide.
+- Not covered: guide play (with play at the top guide the free length becomes 12 m, 2.8 Hz, vcrit 9.5 m/s per
+  `vortex_free.py`), the guide and lug details, flange A at the middle guide level, the base anchors in detail.

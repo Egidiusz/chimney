@@ -16,6 +16,12 @@ the hoop stress from the wind pressure is not included. Flanges and anchors: bol
 G favourable, no prying, not preloaded (D11), EN 1993-1-8 table 3.4. Fatigue: EN 1993-1-9 with gamma_Mf from the
 case; categories as in DETAILS below.
 
+Guided pipes (C7): the vortex amplitude is taken where the mode deflects most; h is the length between the lateral
+supports around that point and gamma_c is 2.24 for a free end, 1.41 for a loop between supports (table E.9 ANB);
+section and buckling are checked at the largest moment of each course (a guide for a guided pipe); case
+girth_weld = [z, ...] adds butt welds without a thickness step to the fatigue list; lateral support reactions are
+printed for the wind and the vortex inertia load.
+
 Not calibrated: the vortex amplitude (method 2 has no reference example in the repository yet), the fatigue detail
 categories (from memory of EN 1993-1-9 tables 8.1 to 8.4, to be checked) and the gust spectrum of B.3 (recalled).
 """
@@ -136,18 +142,32 @@ def main(path, out=None, no_delta_a=False):
     report["base_wind_moment_k"] = float(W.My[0])
     print(f"characteristic: base moment W {abs(W.My[0]) / 1e6:.0f} kNm, shear {abs(W.Vx[0]) / 1e3:.1f} kN; "
           f"G {-G.N[0] / 1e3:.0f} kN; top deflection {W.u[-1, 0]:.0f} mm")
+    sup_w = {sp.name: abs(W.reactions[int(np.argmin(abs(z - sp.z))), 0]) / 1e3 for sp in case.supports
+             if "lateral" in sp.restrains}
+    print("lateral reactions, characteristic wind, kN: " + ", ".join(f"{n_} {v_:.2f}" for n_, v_ in sup_w.items()))
+    report["wind_reactions_k"] = sup_w
     checks.append(Check("top deflection, characteristic wind", W.u[-1, 0], case.z_top / 50, "mm", "top",
                         "EN 1993-3-2 7.2 (1), h/50"))
 
     # --- vortex shedding, method 2
     vortex = []
+    lateral = sorted(s.z for s in case.supports if "lateral" in s.restrains)
     for k, m in enumerate(bend[:2]):
-        phi = m.ux / m.ux[-1]
-        me = m.modal_mass / m.ux[-1] ** 2 / np.trapezoid(phi**2, z) * 1000.0
+        # amplitude at the largest deflection; for a guided pipe (C7) that may be a loop between guides, whose
+        # length is h (ANB: the length on which the excitation acts) and whose shape sets gamma_c (table E.9 ANB)
+        kmax = int(np.argmax(abs(m.ux)))
+        ref = m.ux[kmax]
+        phi = m.ux / ref
+        me = m.modal_mass / ref ** 2 / np.trapezoid(phi**2, z) * 1000.0
+        lo = max([v for v in lateral if v < z[kmax]], default=z[0])
+        hi = min([v for v in lateral if v > z[kmax]], default=z[-1])
+        free_top = hi == z[-1]
+        h_loop = (hi - lo) / 1000.0
         b_v = raw.get("vortex", {}).get("b", b_top * 1000.0) / 1000.0  # case [vortex] b overrides the top diameter
         vcrit = m.frequency * b_v / ST
-        vm_h = site.vm(above(case.z_top))
-        row = {"mode": k + 1, "f": m.frequency, "vcrit": vcrit, "1.25vm": 1.25 * vm_h, "me": me}
+        vm_h = site.vm(above(z[kmax]))
+        row = {"mode": k + 1, "f": m.frequency, "vcrit": vcrit, "1.25vm": 1.25 * vm_h, "me": me, "z_max": z[kmax],
+               "h": h_loop}
         if vcrit > 1.25 * vm_h:
             checks.append(Check(f"vortex mode {k + 1}: 1.25 vm(h) < vcrit", 1.25 * vm_h, vcrit, "m/s", "top",
                                 "E.1.2 (2): not to be investigated"))
@@ -155,13 +175,13 @@ def main(path, out=None, no_delta_a=False):
             continue
         re_c = b_v * vcrit / NU_AIR
         cc0, ka_max = table_e9(re_c)
-        cc = cc0 * 2.24
-        iv = site.iv(above(case.z_top))
+        cc = cc0 * (2.24 if free_top else 1.41)
+        iv = site.iv(above(z[kmax]))
         ka = ka_max * max(0.25, 1 - 3 * iv)
         sc = 2 * ds_struct * me / (wind.RHO * b_v**2)
         al = 0.4
         c1 = al**2 / 2 * (1 - sc / (4 * math.pi * ka))
-        c2 = wind.RHO * b_v**2 / me * al**2 / ka * cc**2 / ST**4 * b_v / H
+        c2 = wind.RHO * b_v**2 / me * al**2 / ka * cc**2 / ST**4 * b_v / h_loop
         sy = b_v * math.sqrt(c1 + math.sqrt(c1**2 + c2))
         kp = math.sqrt(2) * (1 + 1.2 * math.atan(0.75 * (sc / (4 * math.pi * ka)) ** 4))
         ymax = sy * kp * 1000.0  # mm
@@ -171,7 +191,8 @@ def main(path, out=None, no_delta_a=False):
         row.update(Re=re_c, Sc=sc, Ka=ka, Cc=cc, kp=kp, sigma_y=sy * 1000, y_max=ymax, N=N)
         vortex.append(row)
         print(f"vortex mode {k + 1}: f {m.frequency:.3f} Hz, vcrit {vcrit:.1f} m/s (1.25 vm {1.25 * vm_h:.1f}), "
-              f"Re {re_c:.2g}, Sc {sc:.2f}, Ka {ka:.3f}, me {me:.0f} kg/m, kp {kp:.2f}, y_max {ymax:.0f} mm, N {N:.3g}")
+              f"Re {re_c:.2g}, Sc {sc:.2f}, Ka {ka:.3f}, me {me:.0f} kg/m, kp {kp:.2f}, y_max {ymax:.0f} mm at "
+              f"z {z[kmax] / 1000:.1f} m (h {h_loop:.1f} m), N {N:.3g}")
         for credit, label in ((1.0, "no rib credit"), (3.0, "ribs, ANB E.1.6 factor 3")):
             checks.append(Check(f"vortex amplitude mode {k + 1}, {label}", ymax / credit, 0.10 * b_v * 1000, "mm",
                                 "top", "EN 1993-3-2 table 7.1, class 2: 0.10 b"))
@@ -179,7 +200,7 @@ def main(path, out=None, no_delta_a=False):
 
     def vortex_static(row, credit):
         m = bend[row["mode"] - 1]
-        shape = m.shape.reshape(-1) / m.ux[-1]
+        shape = m.shape.reshape(-1) / m.ux[int(np.argmax(abs(m.ux)))]
         f = (2 * math.pi * m.frequency) ** 2 * (model.M @ shape) * row["y_max"] / credit * 1e-3  # N
         return beam.solve(model, f.reshape(-1, beam.NDOF))
 
@@ -199,17 +220,22 @@ def main(path, out=None, no_delta_a=False):
     # --- section and buckling, every course at its bottom (largest moment of the course)
     worst_sec, worst_bk = None, None
     rows = []
+    def course_node(s, Mv):
+        """Node of the largest design moment in the course: its bottom for a cantilever, a guide for a guided pipe."""
+        idx = [i for i in range(len(z)) if s.z_bottom - 1 <= z[i] < s.z_top - 1]
+        return max(idx, key=lambda i: (abs(Mv[i]), -i))
+
     for s in case.segments:
-        k = node(s.z_bottom)
+        k = course_node(s, GAMMA_G * G.My + GAMMA_Q * W.My)
         r = (s.d_outer - s.t) / 2
         A, Wel = s.area, s.inertia / (s.d_outer / 2)
         n_ed = GAMMA_G * G.N[k] + GAMMA_Q * W.N[k]
         m_ed = abs(GAMMA_G * G.My[k] + GAMMA_Q * W.My[k])
         length = min(p for p in parts if p > s.z_bottom + 1) - max(p for p in parts if p <= s.z_bottom + 1)
         res = shell.meridional_2007(mat.e, mat.fy, r, s.t, length, raw["basis"]["quality_class"])
-        sec = shell.section_check(n_ed, m_ed, A, Wel, mat.fy, where=f"z {s.z_bottom / 1000:.2f} t {s.t:g}")
-        bk = shell.buckling_check(n_ed, m_ed, A, Wel, res, where=f"z {s.z_bottom / 1000:.2f} t {s.t:g}")
-        rows.append({"z": s.z_bottom, "t": s.t, "N": n_ed, "M": m_ed, "sec": sec.utilisation, "buck": bk.utilisation,
+        sec = shell.section_check(n_ed, m_ed, A, Wel, mat.fy, where=f"z {z[k] / 1000:.2f} t {s.t:g}")
+        bk = shell.buckling_check(n_ed, m_ed, A, Wel, res, where=f"z {z[k] / 1000:.2f} t {s.t:g}")
+        rows.append({"z": z[k], "t": s.t, "N": n_ed, "M": m_ed, "sec": sec.utilisation, "buck": bk.utilisation,
                      "s_rd": res["s_rd"], "chi": res["chi"]})
         if worst_sec is None or sec.utilisation > worst_sec.utilisation:
             worst_sec = sec
@@ -248,6 +274,9 @@ def main(path, out=None, no_delta_a=False):
             scf = 1 + 6 * ((t1 - t2) / 2) / t2 / (1 + (t1 / t2) ** 1.5)  # eccentric thickness step (DNV-RP-C203 form)
             dsig = scf * ranges_m(zz) / (s_hi.inertia / (s_hi.d_outer / 2))
             out.append(("girth butt weld", f"step {t1:g}/{t2:g} z {zz / 1000:.1f}", dsig, f"SCF {scf:.2f}"))
+        for zz in raw.get("girth_weld", ()):  # butt welds without a thickness step (case list of z)
+            sg = case.segment_at(zz)
+            out.append(("girth butt weld", f"z {zz / 1000:.2f}", ranges_m(zz) / (sg.inertia / (sg.d_outer / 2)), ""))
         for n, f in flanges.items():
             s = case.segment_at(f["z"] + 1)
             s_b = case.segment_at(f["z"] - 1)
@@ -280,6 +309,10 @@ def main(path, out=None, no_delta_a=False):
             continue
         for credit, label in ((1.0, "vortex, no rib credit"), (3.0, "vortex, ribs /3")):
             V = vortex_static(row, credit)
+            sup_v = {sp.name: abs(V.reactions[node(sp.z), 0]) / 1e3 for sp in case.supports if "lateral" in sp.restrains}
+            print(f"\nlateral reactions under the vortex inertia load ({label}), kN: "
+                  + ", ".join(f"{n_} {v_:.1f}" for n_, v_ in sup_v.items()))
+            report.setdefault("vortex_reactions", {})[label] = sup_v
             fat = fatigue(label, lambda zz, V=V: 2 * abs(V.My[node(zz)]), lambda ds, N=row["N"]: [(ds, N)])
             worst = sorted(fat, key=lambda c: -c.utilisation)
             print(f"\nfatigue, {label} (mode {row['mode']}), all details:")
@@ -289,12 +322,12 @@ def main(path, out=None, no_delta_a=False):
             # ULS with the vortex inertia load: 1.1 G + 1.4 V, along-wind at vcrit neglected (small at 17 m/s)
             bk_v = None
             for s in case.segments:
-                k = node(s.z_bottom)
+                k = course_node(s, GAMMA_G * G.My + GAMMA_Q * V.My)
                 length = min(p for p in parts if p > s.z_bottom + 1) - max(p for p in parts if p <= s.z_bottom + 1)
                 res = shell.meridional_2007(mat.e, mat.fy, (s.d_outer - s.t) / 2, s.t, length, raw["basis"]["quality_class"])
                 c = shell.buckling_check(GAMMA_G * G.N[k] + GAMMA_Q * V.N[k], abs(GAMMA_G * G.My[k] + GAMMA_Q * V.My[k]),
                                          s.area, s.inertia / (s.d_outer / 2), res,
-                                         where=f"z {s.z_bottom / 1000:.2f} t {s.t:g}")
+                                         where=f"z {z[k] / 1000:.2f} t {s.t:g}")
                 if bk_v is None or c.utilisation > bk_v.utilisation:
                     bk_v = c
             checks.append(Check(f"buckling, 1.1 G + 1.4 vortex ({label})", bk_v.demand, bk_v.capacity, "MPa", bk_v.where,

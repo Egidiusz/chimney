@@ -4,6 +4,8 @@
 # level of the tower base (assumed). Values marked (?) are read off the drawing scale or assumed; see docs/CASES.md.
 # Read 2026-12-11; nothing has been run on this file (check list and run list proposed in docs/PLAN.md section 11).
 
+girth_weld = [11988.0, 23991.0]    # detail E butt welds between spools (the second at the top guide)
+
 [case]
 id = "C7"
 documents = ["37466-700-001 rev D", "37466-032-002 rev 02"]
@@ -39,7 +41,7 @@ density = 7900.0
 alpha = 16.0e-6
 
 [[segment]]                        # one cross-section; five spools 5985/6003/6000/6003/5985 plus the 15 mm base plate
-z_bottom = 15.0
+z_bottom = 0.0                     # base plate 15 mm included in the length
 z_top = 30006.0
 d_outer = 609.6
 t = 6.35
@@ -84,6 +86,7 @@ z = 5985.0
 bolts = 20
 size = "M27"
 grade = "A2-70"                    # threaded rods pos 17
+bolt_circle = 725.0                # EN 1092-1 DN600 PN10
 preload = false                    # D54 (proposed): no tightening torque on the drawing
 
 [[flange]]
@@ -92,6 +95,7 @@ z = 17988.0
 bolts = 20
 size = "M27"
 grade = "A2-70"
+bolt_circle = 725.0
 preload = false
 
 [[point_mass]]

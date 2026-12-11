@@ -355,8 +355,8 @@ time history `scripts/vortex_th.py`); the self-supporting scripts give the rib a
 
 ### Run list for C7
 
-- C7-S1 screening (minutes): M0 beam with rigid guides, K1-K8 by hand, ribs with and without credit.
-- C7-R2 (minutes): M1 Code_Aster beam, modes cross-checked against M0 (as C1-R2).
+- C7-S1 screening (minutes, done 2026-12-11): M0 beam with rigid guides, K1-K8 by hand, ribs with and without credit.
+- C7-R2 (minutes, done 2026-12-11): M1 Code_Aster beam, modes cross-checked against M0 (as C1-R2).
 - C7-R3 (once the guide drawing 37466-032-160 is in): tower springs and guide play; vortex time history with play
   and friction at the top guide (as C1-R4c and the seed study), only if K2 shows lock-in at the free end.
 - C7-R4 (only if K4/K5 at the bottom exceed 0.5): M2 shell model of the bottom (door, inlet, base plate), as C1-R5/R6.

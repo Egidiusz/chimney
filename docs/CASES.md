@@ -9,7 +9,7 @@ goes in `cases/<id>.toml` once the format is agreed. Client drawings are not in 
 | C1 | 37348-700-001 rev 00 (chimney), 37348-038-001 rev 00 (assembly in tower) | geometry read, levels and design data to confirm |
 | C2 | BR 16174 AA rev 4 (layout, 2000; plot 2014) | R1-R3 done; blind verdict (failure) matches the known outcome |
 | C5 | RF 19344 AA rev 1 (general arrangement, 2003; plot 2014) | read 2026-12-11; screening S1 done: fails on vortex shedding |
-| C7 | 37466-700-001 rev D (pipe, as built 2026-11-27), 37466-032-002 rev 02 (tower) | read 2026-12-11; check list and run list proposed, nothing run |
+| C7 | 37466-700-001 rev D (pipe, as built 2026-11-27), 37466-032-002 rev 02 (tower) | S1 and R2 done 2026-12-11: passes only with the ANB rib credit; top mass and guide play open |
 
 ## C1: flue stack Ø711 carried in a lattice tower
 
