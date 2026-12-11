@@ -7,6 +7,8 @@ goes in `cases/<id>.toml` once the format is agreed. Client drawings are not in 
 | Id | Source documents | Status |
 |---|---|---|
 | C1 | 37348-700-001 rev 00 (chimney), 37348-038-001 rev 00 (assembly in tower) | geometry read, levels and design data to confirm |
+| C2 | BR 16174 AA rev 4 (layout, 2000; plot 2014) | R1-R3 done; blind verdict (failure) matches the known outcome |
+| C5 | RF 19344 AA rev 1 (general arrangement, 2003; plot 2014) | read 2026-12-11; screening S1 done: fails on vortex shedding |
 
 ## C1: flue stack Ø711 carried in a lattice tower
 
@@ -104,3 +106,83 @@ Snow and rain from the same site information do not act on the pipe (only on the
 
 **Still needed:** the tower drawing 37348-038-002 for the stiffness estimate (D9), and final design
 data to replace the preliminary values.
+
+## C2: self-supporting stack Ø2600, 55 m, stainless (existing design)
+
+Read from layout drawing BR 16174 AA rev 4 on 2026-12-11. Purpose (Jan, 2026-12-11): a blind check of
+an existing design whose verdict Jan knows, to validate the tool. The expected verdict is not to be
+asked or recorded before the checks are done. Values marked (?) are inferred.
+
+**Arrangement.** Free-standing cantilever, 55 000 mm from the base plate underside to the top, fixed
+by a base flange on a ring on a concrete structure; the base is at +5000 (drawing: "support height of
+the stack 5 m"). The check stops at the base flange (Jan). No flue gas temperature above ambient, no
+corrosion allowance (Jan). Wind on the drawing: old NBN class 2; for the check terrain II, vb,0 = 26 m/s (Jan).
+
+**Shell.** Inside diameter 2600 constant (thickness steps outward), 1.4307 (304L), courses of 2000 mm
+except the two bottom courses (1461.5). Four parts with flanged joints. Course thicknesses, bottom up:
+
+| Part | Length (mm) | Courses (t in mm, bottom up) | Weight on drawing (kg) |
+|---|---|---|---|
+| 1 | 14 968 | 2 x 1461.5 at 15, then 2000 at 12, 12, 12, 12, 10, 10 | 13 550 |
+| 2 | 14 016 | 2000 at 10, 10, 8, 8, 8, 8, 6 | 8 150 |
+| 3 | 14 011 | 2000 at 6, 6, 5, 5, 5, 5, 5 | 5 500 |
+| 4 | 12 005 | 2000 at 5 (6 courses) | 4 500 |
+
+Total 31 700 kg on the drawing. Shell alone from these thicknesses (7900 kg/m3) 27.8 t; the rest is
+flanges, base, gussets and ribs, which is consistent per part (check 2026-12-11).
+
+**Ribs (vortex spoilers).** Vertical plates 1950 x 235 x 5, four per course at 90 deg, each course turned
+30 deg from the one below, on the top 10 courses (about z 35-55 m, ?). About 18 kg each, 0.72 t in all.
+
+**Flanges** (pairs, welded to the shell with fillets inside and outside, 1.5 mm from the shell
+outside; gussets between bolts, 150 high):
+
+| Joint | z (mm, ?) | Flange ID / OD x t | Bolts | Gussets |
+|---|---|---|---|---|
+| 1-2 | 14 968 | 2623 / 2863 x 35 | 64 x M36, holes 39, at 60 from OD | 10 mm, fillet a7 |
+| 2-3 | 28 984 | 2615 / 2855 x 25 | 64 x M27, holes 30, at 60 from OD | 8 mm, a5 |
+| 3-4 | 42 995 | 2613 / 2813 x 20 | 64 x M24, holes 27, at 50 from OD | 6 mm, a5 |
+
+Bolt grade not on the drawing.
+
+**Base.** Chair: base plate 35 mm, top ring 30 mm, gussets 15 mm and 250 high, fillets a10.5;
+56 x M48 anchors on bolt circle 2970, holes 54. Plate width 300, ring 268.5 from the shell outside.
+Number of gussets and anchor grade not on the drawing. Bottom open to the support structure (no inlet
+in the shell, ?).
+
+**Nozzles.** 6 x DN100 PN10 (Ø114.3 x 6.02, 150 long, no pad): N1-N4 at 1000 mm; N5, N6 at 135 and
+225 deg, 5550 mm on the elevation but 12 500 in the nozzle table (revised): conflict, not relevant to the
+global checks. Earthing lug, lifting lug at 54 700, nameplate.
+
+**Fabrication.** Butt welds X or V; visual inspection only, no radiography; pickled and passivated.
+
+## C5: self-supporting stack ID 2000, 48 m, S235 (general arrangement only)
+
+Read from RF 19344 AA rev 1 (2003-01-06) on 2026-12-11. Jan's question: is the design acceptable, and what else
+is needed. No design data; values marked (?) are inferred. Case numbers C3 and C4 are on their own branches.
+
+**Arrangement.** Free-standing cantilever, 48 000 mm from the base to the top, three parts joined by bolted
+flanges at +15 010 (section C-C) and +31 030 (B-B). Base chair (detail D) on an existing base plate on concrete.
+No strakes, ribs, damper, lining or insulation drawn. Bottom 3.2 m is a cone (skirt, "jupe") with a door (F,
++850) and four vent nozzles (E, +3200); a water outlet (C, DN100, +3482) and a floor at about +3200 (?) suggest a
+wet flue. Large inclined existing inlet ("entrée existante", D, +5874, about 30 deg to horizontal; shell cut-out
+roughly 2 m high (?), width not dimensioned) with two bands above and below it (not in the BOM). Analyser nozzles
+A, B DN100 at +17 800.
+
+**Shell.** ID 2000 constant, inside faces aligned at the thickness steps (weld details). Cone 0-3200, 15 mm,
+apex angle 9.61 deg (outside diameter about 2568 at the base); 10 mm from 3200 to 17 010; 8 mm from 17 010
+to the top. Courses of 2000 mm. Rings: flat 80 x 8 at +22 020 and +38 040, flat 100 x 15 at the top. Shell
+plates are not in the BOM; taken as S235JRG2 like every other part.
+
+**Flanges.** Pairs of 25 mm rings, 150 wide (BOM pos 13, 14, segments 1704 x 150), gussets 450 x 150 x 15
+(pos 3, 7, 8) between bolts, fillets 5.5. C-C: 2024/2324, 36 x M24 8.8 on 2174. B-B: 2020/2320,
+24 x M24 8.8 on 2170. Bolts galvanised DIN 931 with spring washers: not preloaded (?).
+
+**Base (detail D).** Base plate 25 mm, 2900 x 2000 ring (pos 15), on the existing base plate. Outside:
+gussets 15 x 310 x 201 (pos 10, 35 + pos 9 30 mm tipping lug), 36 new chemical anchors M30 threaded rod
+DIN 975 S235JRG2 on 2750, 300 embedment. Inside: gussets 15 x 300 x 238 (pos 11, 48), 24 existing anchors M36
+on 2250 (grade unknown). Top ring flat 100 x 15 (pos 12, 9000 long). Fillets 5.5 (gussets) and 10 / 10.5.
+
+**Masses.** M0: 23.3 t (shell, flanges, rings). No total on the drawing.
+
+**Fabrication.** Fillet a = 0.7 t_min; butt welds V 60 deg with 2 mm root; no inspection level stated.

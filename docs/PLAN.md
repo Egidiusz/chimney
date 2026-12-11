@@ -278,3 +278,58 @@ Result stations for C1 (names shared with Ansys): `BOTTOM`, `INLET`, `DOOR`, `SU
 `FLANGE_1`, `FLANGE_2`, `GUIDE_1` ... `GUIDE_n`, `TOWER_TOP`, `ELBOW_FLANGE`, `OUTLET`,
 plus the corner groups of the inlet and the door (`INLET_C1` ... `DOOR_C4`) and the bracket welds
 (`SUPB_W1`, `SUPB_W2`).
+
+## 8. Case C2 (self-supporting stack Ø2600, 55 m; proposed 2026-12-11, not agreed)
+
+A blind check of an existing design (`docs/CASES.md`, C2). Open choices are D21 to D27 in
+`docs/DECISIONS.md`. Basis as C1 unless Jan says otherwise: D1 first generation, D2 Belgian annexes,
+D3 EN 13084 as gap-filler, D4 class 2, D5 approach 2, D10 class B, D11 bolts not preloaded, gamma_Mf 1.25 (D18).
+
+### Load cases for C2
+
+G (shell, flanges, base, ribs); W-along with cs cd from Annex B (or C, to D25); W-vort in mode 1 and 2;
+ovalling (static pressure distribution and ring resonance); Imp (inclination); no T, no P (Jan); E only
+if D27 says so.
+
+### Checks for C2
+
+| # | Check | Method |
+|---|---|---|
+| K1 | f1, f2 of the cantilever, fixed base; ovalling frequencies of the 5 and 6 mm courses | M0, cross-check M1 |
+| K2 | top deflection, reported against h/50 | M0 |
+| K3 | vortex shedding mode 1 and 2: vcrit, Scruton, amplitude by approach 2, limit 0.10 d (table 7.1) | hand, ribs per D23 |
+| K4 | section resistance at every thickness step and flange | hand |
+| K5 | shell buckling, meridional with wind hoop stress, at every course (D/t up to 520 at the top) | `shell-buckling`, EN 1993-1-6:2007 stress design, 2025 alongside |
+| K6 | thickness steps with constant inside diameter (eccentricity at the butt welds) | hand, junction rules |
+| K8 | three flange joints: bolt tension with prying, flange bending, flange-to-shell welds, gussets | hand (segment model) |
+| K9 | base: anchor forces (56 x M48), base plate, top ring, gussets, shell above the chair | hand; FEA M3 only if close |
+| K10 | fatigue (vortex, and gust): girth butt welds at thickness steps, flange welds and bolts, base chair welds, anchors | hand on beam stresses |
+| K11 | ovalling: ring resonance against vortex frequency, static ovalling stresses in the thin courses | hand |
+| K12 | nozzles DN100 (d/D 0.04) and attachments | screening only |
+
+K13 (toughness) is not needed for austenitic 1.4307. K7 has no opening to check.
+
+### Run list for C2
+
+| Run | Model | What | Gives |
+|---|---|---|---|
+| C2-R1 | M0 | modal, fixed base | f1, f2, mode shapes, generalised masses |
+| C2-R2 | M1 | same as R1 | cross-check (target 1 %) |
+| C2-R3 | M0 | static G, W-along, W-vort, ovalling, Imp | K2 to K6, K8 to K12 |
+| C2-R4 | M3 | base chair shell-and-plate model, only if K9 is within 15 % | chair stresses, hot spots |
+
+Result stations (shared with Ansys): `BASE`, `T15_12`, `T12_10`, `FLANGE_12`, `T10_8`, `T8_6`,
+`FLANGE_23`, `T6_5`, `RIBS_BOTTOM`, `FLANGE_34`, `TOP`.
+
+## 10. Case C5 (self-supporting stack ID 2000, 48 m; screening done 2026-12-11, runs proposed, not agreed)
+
+Screening S1 (beam M0 and hand checks, `scripts/selfsupporting.py cases/C5.toml`) answers Jan's first question
+(LOG 2026-12-11). Checks K1-K8 as for C2 (frequency, along-wind strength and buckling, vortex amplitude and
+fatigue, ovalling, flanges, anchors, gust fatigue). Proposed next, once Jan decides the mitigation:
+
+- C5-R2: vortex mitigation sized (helical strakes on the top third, or a tuned mass damper with the target
+  Scruton number), with the drag increase of the strakes in the along-wind checks (strakes raise cf to about 1.2-1.4).
+- C5-R3: rerun of S1 with the mitigation, and ovalling rings sized (spacing and section).
+- C5-R4: M3 base chair model (as C2-R4) for the hot-spot range at the top ring and the cone junction at +3200.
+- C5-R5: M2 shell model of the inlet cut-out (+4.5 to +7 m) for strength, buckling and fatigue, once its size is known.
+- C5-R6: anchors with the concrete (EN 1992-4) once the existing anchors and foundation are known.

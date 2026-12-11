@@ -504,6 +504,143 @@ lug stress crosses the welds into the pad (load-carrying Tee joint).
 - bb_checks (closed): bolts tension 0.042, shear 0.077, interaction 0.077; welds gusset-pad 0.12, gusset-plate 0.02,
   pad-pipe 0.04, plate-pad (a 8, whole bracket force) 0.04; weld throats under wind below the category 36 cut-off
   (largest 0.17). The von Mises screening of coarse-mesh peaks is dropped (superseded by bb_hotspot).
+## 2026-12-11 C2 read in (no runs)
+
+Layout BR 16174 AA rev 4 read (rendered at 150 dpi, no text layer). Shell weights per part from the read
+thicknesses agree with the drawing weights once flanges, base and ribs are added. Case in `docs/CASES.md`,
+proposal in `docs/PLAN.md` section 8, open choices D21-D27. Blind check: expected verdict not asked.
+
+## 2026-12-11 C2-R1, R2, R3 (Jan agreed the list; rib credit open, D23)
+
+Case file `cases/C2.toml` (28 courses, flanges, ribs as point masses; base taken rigid). M0 mass 30.1 t above the
+base (drawing 31.7 t with the base chair).
+
+- R1 (M0, `scripts/modes.py`, runs/C2-R1.json): f1 = 1.146 Hz, f2 = 5.451 Hz, f3 = 13.83 Hz (bending, x = y).
+- R2 (M1, `scripts/compare_modes.py`, runs/C2-R2-compare.json): M1 now takes one CERCLE section per segment. f1
+  1.14605 vs 1.14604 (1e-5), f2 within 2e-4, f3 within 1.3e-3. Code_Aster's VERI_MODE error norm on the double
+  first mode varies from run to run (2e-5 to 2e-4; QZ worse), so the case file sets `[aster] veri_mode_seuil = 1e-3`.
+  Higher modes (above 25 Hz) differ up to 4.5 % and MAC of the x/y pairs is low (arbitrary orientation of the
+  double modes); not used. C1 tests pass unchanged.
+- R3 (`scripts/selfsupporting.py`, runs/C2-R3.txt/.json; sensitivity runs/C2-R3-nodelta_a.*): qp(60 m) 1524 Pa,
+  Re 8.6e6, cf0 0.713 (k 0.05 mm), cf 1.4 in the rib zone, me 384 kg/m, delta_a 0.087, cs cd 0.973.
+  Characteristic base moment 6122 kNm, top deflection 353 mm (h/50: 0.32).
+  - Section LS1 0.63, meridional buckling 0.88 (z 2.92 m, t 12, chi 0.79). Without delta_a: cs cd 1.33, LS1 0.85,
+    buckling 1.19.
+  - Bolt tension (no prying, no preload, grades assumed): flanges 0.28, 0.23, 0.07; anchors 0.24 (0.38 / 0.33
+    without delta_a).
+  - Vortex mode 1, method 2: vcrit 16.6 m/s, Sc 1.08, Ka 0.577, y_max 1368 mm = 0.52 b (limit 0.10 b: 5.2);
+    with the rib factor 3: 456 mm (1.75). Mode 2 vcrit 79 m/s, not investigated.
+  - 1.1 G + 1.4 vortex inertia: buckling 3.25 (no credit), 1.10 (ribs / 3).
+  - Fatigue, vortex (N = 1.1e7 at y_max, E.10): girth welds at the thickness steps (71, SCF 1.26-1.31) Miner 2e4
+    (no credit), 730 (ribs / 3); passing needs about 24 times less than the no-credit amplitude (56 mm at the top).
+    Bolts not preloaded fail further. Gust fatigue (B.3): at most 0.05 (0.13 without delta_a).
+  - Ovalling criterion: 5 mm courses n0 1.90 Hz, vcrit,ov 13.8 m/s < 1.25 vm 43.8: ovalling has to be checked; not
+    done yet.
+- Not done: ovalling stresses and rings (K11), flange plate and prying (K8), base chair plates (K9), thickness steps
+  as shell junctions (K6). Not calibrated: method 2 amplitude, detail categories (recalled), B.3 spectrum (recalled).
+
+## 2026-12-11 Figure D.3 ANB reproduced (hand, wind.structural_factor)
+
+Terrain II, vb 26 m/s, points read off the curves at h = 100 m and b = 10 m. Annex B procedure 1, zs = 0.6 h,
+n1 = 1000 b / h^2 (F.3, eps1 1000, Ws/Wt 1), delta = 0.012:
+
+| chart | b (m) | h (m) | n1 (Hz) | delta 0.012 | + delta_a (b/t 200) | + delta_a (b/t 400) |
+|---|---|---|---|---|---|---|
+| 2.00 | 2.85 | 100 | 0.285 | 2.018 | 0.986 | 0.922 |
+| 1.60 | 4.54 | 100 | 0.454 | 1.603 | 1.016 | 0.949 |
+| 1.30 | 6.91 | 100 | 0.691 | 1.300 | 1.013 | 0.957 |
+| 1.10 | 10.0 | 100 | 1.000 | 1.101 | 0.983 | 0.946 |
+| 1.00 | 10.0 | 77.8 | 1.652 | 1.007 | 0.957 | 0.936 |
+| 0.95 | 10.0 | 58.6 | 2.912 | 0.953 | 0.937 | 0.928 |
+
+(all 11 points within 0.01 without delta_a; delta_a by F.18 with cf 1.0 and a steel shell of b/t 200 or 400.)
+This also validates wind.structural_factor against the chart for these points.
+
+## 2026-12-11 C2 blind verdict confirmed (Jan)
+
+The blind verdict of R3 (failure, governed by vortex shedding: method 2 amplitude above the 0.10 b limit and
+vortex fatigue at the girth welds, with or without the ANB E.1.6 rib factor 3) matches the known outcome of
+the existing stack (Jan: "The verdict should be failure yes"). Recorded as a first validation of the tool at
+the level of the verdict; Jan did not say which mechanism failed in reality, so the governing check itself is
+not yet validated.
+
+## 2026-12-11 C2 failure location against the tool's fatigue ranking
+
+Jan: the stack failed by fatigue at the shell-to-bottom-flange (base) weld. R3 rerun with two base details added
+(shell to base plate, full-penetration T, 71; top ring 30 to shell, fillet toe, 71). Ranking of the shell details,
+vortex with the rib factor 3, Miner (beam nominal stresses): girth weld 15/12 at 2.9 m 730 (SCF 1.31), 12/10 525,
+10/8 442, base chair gusset end 417, flange 1-2 gusset ends 348/329, shell to base plate 208, top ring toe 204.
+So the base fails by a wide margin but is not ranked first: the beam model gives only nominal stresses at the base,
+while the real hot spot (plate and ring bending, gusset ends, weld root) needs the M3 chair model; and the girth-weld
+category and SCF are on the conservative side (recalled, visual-only welds). Bolts left out of the ranking: their
+result depends on preload, which is unknown.
+
+## 2026-12-11 C2-R4: base chair shell model M3 (src/chimney/chair.py, aster_chair.py, scripts/chair_fatigue.py)
+
+Jan agreed the run (failure was at the stack-to-base-plate connection). Model from the case file ([chair], [base]):
+bottom course 15 mm from the base plate mid-plane to z 2.0 m, base plate 35, top ring 30 (mid-plane z 200 above
+the plate top), 112 gussets 15 mm equally spaced (assumed, D26), DKT, 26.2k nodes, 448 columns. Unit M (1000 kNm)
+and V (100 kN) at the top through LIAISON_SOLIDE; two plate support bounds: ANCHORS (vertical hold at 56 anchor
+patches only) and BEDDED (whole plate held vertically). Run 21 s. Hot spot IIW type a (1.67 s(0.4t) - 0.67 s(1.0t)),
+meridional surface stress; toes taken at the plate and ring faces (weld legs ignored).
+
+Hot-spot range as a multiple of the nominal range at the base (vortex): shell to base plate 0.29 (ANCHORS) / 0.57
+(BEDDED); top ring lower toe 0.85 / 0.93; top ring upper toe 2.44 / 1.63, peaking at the gusset positions. The chair
+carries the moment into the ring and gussets, so the weld at the base plate itself is shielded; the hot spot is the
+shell at the upper toe of the top ring fillet weld, over the gussets.
+
+Miner, vortex with ribs / 3 (N 1.1e7, gamma_Mf 1.25, hot-spot categories recalled: 90 fillet toe, 100 T toe):
+ring upper toe 1485 (ANCHORS) / 442 (BEDDED), ring lower toe 63 / 82, shell to base plate 1.6 / 14. Against the
+girth weld 15/12 on nominal stress (730), the chair top governs in the ANCHORS bound and comes close in the BEDDED
+bound. No rib credit: ring upper toe 4.0e4 / 1.2e4. Not calibrated: no reference, gusset layout assumed, toe position
+without weld legs, categories recalled.
+
+## 2026-12-11 C2 failure mode (Jan)
+
+The stack collapsed; the fatigue crack was not found beforehand. Jan believes it ran in the shell at the upper
+toe of the top-ring weld of the base chair (to be confirmed), which is the hot spot R4 finds. Best-estimate life
+from R4 (gamma_Mf 1.0, mean S-N taken as 1.4 x characteristic stress, N per E.10): rib factor 3: 0.2-0.6 yr;
+5: 0.8-2.8 yr; 10: 6.7-23 yr (anchors-only / bedded). The time from erection to collapse, if known, calibrates the
+effective rib reduction.
+
+## 2026-12-11 C2 back-calculation of the rib reduction from the 24-year life (Jan: collapse after about 24 years)
+
+Ring upper toe hot spot (R4), mean values (gamma_Mf 1.0, S-N 1.4 x category 90), method 2 amplitude and E.10 cycles
+per terrain category (vb0 26, z_top 60 m above the terrain). Reduction factor on the no-credit amplitude that gives
+Miner 1 in 24 years, anchors-only / bedded bound (top amplitude in brackets):
+0: 19 / 13 (73 / 109 mm); I: 18 / 12; II: 15 / 10 (90 / 135 mm); III: 8 / 5 (167 / 250 mm); IV: 3 / 2 (441 / 660 mm).
+The method 2 amplitude hardly changes with terrain (lock-in at Sc 1.1, 1309-1387 mm); the cycle count does
+(N50 3.3e7 in 0, 1.1e7 in II, 9e4 in IV) through vcrit / v0 in (E.10). The ANB factor 3 is reproduced only in
+terrain IV; in II the ribs would have had to reduce the amplitude about 10 to 15 times. Several assumptions sit on
+this (mean S-N, gusset layout, E.10 counting, method 2 not calibrated), so it is an indication, not a calibration.
+
+Wind direction (Jan's question): the figures above put every vortex cycle in one plane through the hot spot. With
+the oscillation plane spread over directions, the stress at a point scales with |cos| of the angle (a gusset sits
+every 3.2 deg, so the hot spot follows any direction). Required rib reduction for 24 years, anchors / bedded:
+II: one direction 15 / 10, prevailing (half the cycles within +-30 deg) 13 / 9, uniform 11 / 7.5;
+III: 8 / 5.4, 6.9 / 4.6, 6.0 / 4.0. The R3/R4 design Miner sums are likewise for one direction (conservative).
+
+## 2026-12-11 C5-S1: screening of the 48 m stack RF 19344 AA
+
+`python scripts/selfsupporting.py cases/C5.toml runs/C5-S1.json` (and `--no-delta-a`). M0 23.3 t; bending modes
+1.009, 5.67, 14.7 Hz. Wind (D42): qp(top) 1452 Pa, cf0 0.71, delta_a 0.066, cs cd 1.03 (1.48 without delta_a); base
+moment W 2216 kNm (3183). Along-wind ULS: section 0.38 (0.54), meridional buckling 0.57 (0.81) at the 10 mm course
+above the cone (+3.2 m, chi 0.74); deflection 0.19; flange bolts C-C 0.37 (0.54), B-B 0.15. Anchors: 36 M30 S235
+alone 0.82 (1.20 without delta_a); with the 24 existing M36 on a rigid plate, M30 73 kN (106) against 145 kN, so
+0.50 (0.73); concrete not checked. Gust fatigue: anchors 0.14 (0.42).
+
+Vortex, method 2 (D47): vcrit 11.3 m/s (mode 2 63.5 m/s, out of range), Re 1.5e6, me 424 kg/m, Sc 2.0, Ka 0.56,
+y_max 974 mm = 4.8 x the 0.10 b limit (202 mm). N 8.4e7 in 50 years (terrain II; 9e6 in IV). Buckling under
+1.1 G + 1.4 vortex inertia 2.7. Fatigue Miner (nominal, one plane): flange C-C bolts 3.6e6 (unpreloaded), anchors
+2.3e6, girth weld 15/10 at the cone top 1.8e5 (SCF 1.53), 10/8 4.3e4, C-C gusset ends 2.7e4, base chair 5.6e3-1.1e4.
+Amplitude at which Miner = 1 (constant range, gamma_Mf 1.25): about 25 mm (cone junction), 40-60 mm (chair ring toe
+with the C2-R4 SCF 1.6-2.4), 80 mm (base butt weld nominal): 12 to 40 times below y_max. Method 2 amplitude against
+delta_s: 0.05 -> 290 mm, 0.10 -> 143 mm, 0.15 -> 106 mm (the turbulence term keeps a floor), so damping alone
+needs to reach well above delta 0.15 or be combined with strakes. Ovalling: vcrit,ov 29.4 m/s for the 8 mm shell
+(F.5, unstiffened) against 1.25 vm 42.4: fails; rings 80 x 8 at 16 m spacing do not count.
+Verdict: not acceptable as drawn. Not calibrated: method 2 amplitude (C2 suggests it is of the right order), the
+fatigue categories (recalled), the step SCF.
+
 
 ## 2026-12-11 Review of calculation note RN-13-089-001 rev 0 (external note, 2013; no case run)
 

@@ -13,7 +13,7 @@ from chimney.case import load
 
 def main(path, out=None):
     case = load(path)
-    result = {"case": case.id, "elbow_mass": case.elbow_mass()}
+    result = {"case": case.id, "elbow_mass": case.elbow_mass() if case.elbow else None}
     for cold in (False, True):
         model = beam.build(case, cold)
         rows = []
