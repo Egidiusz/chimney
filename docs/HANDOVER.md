@@ -90,3 +90,14 @@ welded, gussets welded to it over their length. With A every hot spot passes und
 0.24 with the bracket springs), wind is below the cut-off, static peaks drop by about two thirds, LBA 27.6.
 Jan adopted A with a double fillet a = 8 (D21, Miner 0.38 at the root); in the case file. MNA with the closed
 bracket passes (beyond 2.5); bolts and welds at most 0.12. B-B is closed.
+
+Vortex validation against full-scale chimneys (2026-12-11, branch claude/project-thread-1qzr2j, LOG): Jan agreed
+a validation table of approaches 1 and 2 against measured chimneys. `chimney.vortex` holds both approaches as pure
+functions (approach 2 as in scripts/selfsupporting.py, reproduces the logged C2 and C5 amplitudes;
+selfsupporting.py itself is not yet switched over). `scripts/validate_vortex.py` runs them on
+`validation/vortex_fullscale.csv` (Lupi et al. 2017 table 1, 27 chimneys, plus the Aachen stack from Galemann &
+Ruscheweyh 1992); table in `validation/vortex_fullscale_results.md`. Result: approach 2 over-predicts the 23
+measured chimneys by a geometric mean of 3.6 (Iv 0) or 2.4 (Iv 0.15), and by 3.3 to 3.8 for Sc < 5; one (Iv 0)
+or four (Iv 0.15) of 23 under-predict. Approach 1: 1.3 on average but 7 of 23 under-predict. Open: switch
+selfsupporting.py to chimney.vortex; method 1 regression against Rakočević & Popović 2018; whether
+chimney.vortex goes to a wind-actions package in Egidiusz/tools (to propose to Jan).

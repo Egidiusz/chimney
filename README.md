@@ -13,6 +13,8 @@ tested against closed-form beam results and against its Code_Aster twin M1, `chi
 0.35 % on all C1 modes), the wind actions (`chimney.wind`, tested against ANB table 4.8) and run C1-R4
 with the global hand checks. The vortex, flange, guide and fatigue checks are not calibrated against a
 reference yet; see `docs/DECISIONS.md`, "Working assumptions in R4".
+`chimney.vortex` (approaches 1 and 2) is not calibrated: it is compared with 28 measured chimneys in
+`validation/vortex_fullscale_results.md` (approach 2 over-predicts about 2.4 to 3.6 times on average).
 
 ## Layout
 
