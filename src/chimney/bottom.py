@@ -280,6 +280,27 @@ def solve(case: Case, folder: str | Path) -> dict:
     return run(folder / "bottom.py", timeout=3000)
 
 
+def ranges(case: Case, folder: str | Path):
+    """Linear runs without gravity for fatigue (C1 K10 at B-B): characteristic wind on the upper part at the
+    four directions, (design W - design G) / 1.4, and a unit horizontal force of 1 kN at the B-B level in x and in y
+    (applied at the top with the moment that cancels it at B-B, as the pinned B-B of M0 gives for the vortex
+    response: shear at B-B, no moment)."""
+    folder = Path(folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    m, info = mesh(case)
+    write_mail(m, folder / "bottom.mail")
+    st = settings(case, info)
+    g = np.array(st["top"]["G"])
+    top = {f"K{k[1:]}": ((np.array(v) - g) / 1.4).tolist() for k, v in st["top"].items() if k.startswith("W")}
+    dz = info["z_top"] - case.raw["bottom"]["bracket"]["z_plate"]
+    top["HX1"] = [1e3, 0, 0, 0, -1e3 * dz, 0]
+    top["HY1"] = [0, 1e3, 0, 1e3 * dz, 0, 0]
+    st.update(top=top, cases=list(top), gravity=False, lba=False)
+    (folder / "settings.json").write_text(json.dumps(st))
+    shutil.copy(COMMAND, folder / "bottom.py")
+    return run(folder / "bottom.py", timeout=3000)
+
+
 COMMAND_MNA = Path(__file__).with_name("aster_bottom_mna.py")
 
 

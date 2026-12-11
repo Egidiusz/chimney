@@ -49,9 +49,9 @@ def comb(name):
 
 out = {"cases": {}, "fy": S["fy"]}
 results = {}
-for name in ("W000", "W090", "W180", "W270"):
-    d = int(name[1:])
-    ex = [_F(CHARGE=bc), _F(CHARGE=gload), _F(CHARGE=comb(name))]
+NAMES = S.get("cases", ["W000", "W090", "W180", "W270"])
+for name in NAMES:
+    ex = [_F(CHARGE=bc), _F(CHARGE=comb(name))] + ([_F(CHARGE=gload)] if S.get("gravity", True) else [])
     # wind on the modelled length (about 1.5 kN in all) is left out: it is small against the top forces
     res = MECA_STATIQUE(MODELE=model, CHAM_MATER=mater, CARA_ELEM=cara, EXCIT=ex)
     res = CALC_CHAMP(reuse=res, RESULTAT=res, CONTRAINTE="SIGM_ELNO", FORCE="REAC_NODA")
@@ -71,19 +71,20 @@ for name in ("W000", "W090", "W180", "W270"):
 json.dump(out, open(os.environ["ASTER_RUN_RESULTS"], "w"))
 
 # LBA on the combination with the largest compression at the top (all similar): W000
-res = results["W000"]
-sig = CREA_CHAMP(TYPE_CHAM="ELGA_SIEF_R", OPERATION="EXTR", RESULTAT=res, NOM_CHAM="SIEF_ELGA", NUME_ORDRE=1)
-ke = CALC_MATR_ELEM(OPTION="RIGI_MECA", MODELE=model, CHAM_MATER=mater, CARA_ELEM=cara, CHARGE=bc)
-kg = CALC_MATR_ELEM(OPTION="RIGI_GEOM", MODELE=model, CARA_ELEM=cara, SIEF_ELGA=sig)
-nu = NUME_DDL(MATR_RIGI=ke)
-K = ASSE_MATRICE(MATR_ELEM=ke, NUME_DDL=nu)
-KG = ASSE_MATRICE(MATR_ELEM=kg, NUME_DDL=nu)
-try:
-    modes = CALC_MODES(MATR_RIGI=K, MATR_RIGI_GEOM=KG, TYPE_RESU="MODE_FLAMB", OPTION="PLUS_PETITE",
-                       CALC_CHAR_CRIT=_F(NMAX_CHAR_CRIT=6))
-    tab = RECU_TABLE(CO=modes, NOM_PARA="CHAR_CRIT").EXTR_TABLE().values()
-    out["lba"] = {"case": "W000", "char_crit": tab["CHAR_CRIT"]}
-except Exception as exc:
-    out["lba"] = {"error": str(exc)[:500]}
+if S.get("lba", True):
+    res = results["W000"]
+    sig = CREA_CHAMP(TYPE_CHAM="ELGA_SIEF_R", OPERATION="EXTR", RESULTAT=res, NOM_CHAM="SIEF_ELGA", NUME_ORDRE=1)
+    ke = CALC_MATR_ELEM(OPTION="RIGI_MECA", MODELE=model, CHAM_MATER=mater, CARA_ELEM=cara, CHARGE=bc)
+    kg = CALC_MATR_ELEM(OPTION="RIGI_GEOM", MODELE=model, CARA_ELEM=cara, SIEF_ELGA=sig)
+    nu = NUME_DDL(MATR_RIGI=ke)
+    K = ASSE_MATRICE(MATR_ELEM=ke, NUME_DDL=nu)
+    KG = ASSE_MATRICE(MATR_ELEM=kg, NUME_DDL=nu)
+    try:
+        modes = CALC_MODES(MATR_RIGI=K, MATR_RIGI_GEOM=KG, TYPE_RESU="MODE_FLAMB", OPTION="PLUS_PETITE",
+                           CALC_CHAR_CRIT=_F(NMAX_CHAR_CRIT=6))
+        tab = RECU_TABLE(CO=modes, NOM_PARA="CHAR_CRIT").EXTR_TABLE().values()
+        out["lba"] = {"case": "W000", "char_crit": tab["CHAR_CRIT"]}
+    except Exception as exc:
+        out["lba"] = {"error": str(exc)[:500]}
 json.dump(out, open(os.environ["ASTER_RUN_RESULTS"], "w"))
 FIN()

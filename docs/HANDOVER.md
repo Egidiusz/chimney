@@ -78,3 +78,9 @@ response of the pipe above does not pass through them; the only varying load the
 2.5 m below B-B. Characteristic wind moment at the door top 0.08 kNm (0.025 MPa nominal, 0.1 MPa with an
 opening factor 4), at the inlet top 0.34 kNm (0.44 MPa with factor 4), against the class 36 cut-off 11.7 MPa
 (gamma_Mf 1.25). Jan agrees for the door; no cyclic duct loads to consider (Jan, 2026-12-11), so the inlet is closed too.
+
+B-B support (2026-12-11, LOG): bolts M16 8.8 and fillet welds pass by a wide margin (largest 0.12). Wind fatigue
+passes with the EN 1991-1-4 B.3 gust spectrum. Vortex fatigue at the gusset ends is open: guide impacts in
+bursts at 16-18 m/s give B-B force ranges of 28-38 kN, and the M2 peaks at the gusset corners are singular.
+Proposed next (to agree with Jan): refine M2 at the brackets for hot-spot stresses (0.4t / 1.0t) and rerun more
+seeds; check the B-B impact forces (pinned B-B, stiff contact).

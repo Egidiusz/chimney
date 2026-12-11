@@ -51,10 +51,18 @@ def lift_signal(fs, seed, n=80):
     return f, a, ph
 
 
-def simulate(case, speeds, levels, alpha, seconds=300.0, skip=60.0, seed=1, off_lock=False, corr_e5=False):
-    """levels: per guide level (kx, ky, gap) or None for an open level."""
+def simulate(case, speeds, levels, alpha, seconds=300.0, skip=60.0, seed=1, off_lock=False, corr_e5=False,
+             bb_dt=0.0):
+    """levels: per guide level (kx, ky, gap) or None for an open level. bb_dt > 0: also return, per speed,
+    the lateral reactions in x and y at the support B-B (N, K phi q at its lateral dofs; B-B is pinned in M0), sampled
+    about every bb_dt seconds after skip, as rows[j]["m_bb"] (n, 2)."""
     bare, phi, w2 = VT.build(case)
     z = bare.z
+    if bb_dt:
+        sb = [s for s in case.supports if s.name == "SUPPORT_B"][0]
+        kb = int(np.argmin(abs(z - sb.z)))
+        Rb = bare.K[[6 * kb, 6 * kb + 1]] @ phi  # (2, modes)
+        mbb = []
     nn = len(z)
     ux, uy = phi[0::6], phi[1::6]
     trib = np.zeros(nn)
@@ -80,6 +88,7 @@ def simulate(case, speeds, levels, alpha, seconds=300.0, skip=60.0, seed=1, off_
     wmax = math.sqrt(w2.max() + 2 * kmax * (np.max(np.sum(gx ** 2 + gy ** 2, axis=1)) if len(act) else 0))
     dt = 0.5 / wmax
     steps = int(seconds / dt)
+    nb = max(1, round(bb_dt / dt)) if bb_dt else 1
     v = np.asarray(speeds, float)
     nv = len(v)
     bmax = b.max()
@@ -149,6 +158,8 @@ def simulate(case, speeds, levels, alpha, seconds=300.0, skip=60.0, seed=1, off_
             cross[:] = 0
             wt = 0.0
         if t >= skip:
+            if bb_dt and i % nb == 0:
+                mbb.append(q @ Rb.T)  # (nv, 2)
             acc_y2 += yt ** 2
             n_rec += 1
             ymax_top = np.maximum(ymax_top, np.abs(yt))
@@ -167,6 +178,10 @@ def simulate(case, speeds, levels, alpha, seconds=300.0, skip=60.0, seed=1, off_
                     "ymax_g": ymax_g[j].tolist(), "events_per_s": [len(e) / rec for e in events[j]],
                     "peak_max": [max(e) if e else 0.0 for e in events[j]],
                     "peaks": [e for e in events[j]]})
+    if bb_dt:
+        mb = np.array(mbb)  # (n, nv, 2)
+        for j in range(nv):
+            out[j]["m_bb"] = mb[:, j, :]
     return out, dt, rec
 
 

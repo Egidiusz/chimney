@@ -424,3 +424,21 @@ lug stress crosses the welds into the pad (load-carrying Tee joint).
   screened out; duct loads on the inlet not known (Jan: door below the supports, no fatigue expected).
 
 - 2026-12-11: Jan: no cyclic duct loads to consider; inlet closed. Only the B-B details remain for K10.
+
+## 2026-12-11 C1 B-B support checks (scripts/bb_checks.py, scripts/bb_vortex.py, bottom.ranges)
+
+- Assumptions (Jan agreed): bolts M16 8.8; fillet welds a = 0.7 t_min (gusset-pad 5.6, gusset-plate 7.0, pad-pipe
+  5.6); S235JR. Forces: bolt reactions of M2 with pad (design, four wind directions).
+- Strength (EN 1993-1-8): bolt tension 0.026, shear 0.067, bearing 0.061, interaction 0.067; welds gusset-pad
+  0.12, gusset-plate 0.04, pad-pipe 0.04 (simplified method, elastic weld groups, pad bearing ignored).
+- M2 without gravity (runs/C1-R5-ranges.json): characteristic wind K000-K270 and 1 kN lateral at B-B (HX1, HY1).
+  Surface von Mises per kN at B-B: pipe at pad edge 1.56, pad at gusset root 7.9, gusset peak 32, plate peak 23
+  (the last two at singular corners). Wind: pipe at pad edge 9.4 MPa, pad at gusset root 26, gusset 99, plate 85.
+- Fatigue, wind, full characteristic as range against the cut-off of category 36 (11.7 MPa): weld throats
+  0.06-0.17 and pipe at pad edge 0.80 pass; pad, gusset and plate peaks exceed it. With the gust spectrum of
+  EN 1991-1-4 B.3 (1e5 gusts in 50 years) Miner at most 0.1 even on the gusset peak with category 36.
+- Fatigue, vortex: lateral force at B-B recorded in the near-lock-in time-history (mu 0.15, D17 layout), three
+  seeds: below 0.25 kN except during guide impacts, 4.8 kN at 5 m/s and bursts of 28-38 kN range at 16-18 m/s in
+  every seed. Miner (category 36): weld throats 0, pipe at pad edge 0.14; pad at gusset root 31, gusset and plate
+  peaks several hundred (singular corners). Not conclusive: the peaks are mesh-dependent, and the B-B force
+  during impacts comes from a beam with B-B pinned and stiff contact springs (modes up to 150 Hz).
