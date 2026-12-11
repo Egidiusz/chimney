@@ -11,7 +11,8 @@ Code_Aster, built so that the same case can be rebuilt and compared in Ansys.
 The plan in `docs/PLAN.md` is agreed. Done so far: the case file, the 3D beam model M0 (`chimney.beam`,
 tested against closed-form beam results and against its Code_Aster twin M1, `chimney.aster`, within
 0.35 % on all C1 modes), the wind actions (`chimney.wind`, tested against ANB table 4.8) and run C1-R4
-with the global hand checks. The vortex, flange, guide and fatigue checks are not calibrated against a
+with the global hand checks. The vortex, flange, guide and fatigue checks (also `scripts/selfsupporting.py` for
+C2) are not calibrated against a
 reference yet; see `docs/DECISIONS.md`, "Working assumptions in R4".
 
 ## Layout

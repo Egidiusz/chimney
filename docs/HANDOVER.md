@@ -87,5 +87,8 @@ bracket rotational stiffness at B-B; without the modes above 50 Hz they vanish. 
 impacts occur; next step to agree with Jan.
 
 C2 (2026-12-11): 55 m self-supporting stainless stack Ø2600 (BR 16174 AA), a blind validation case: Jan knows
-the verdict; do not ask for it before the checks are done. Case read, check list and run list proposed (PLAN
-section 8, D21-D27); waiting for Jan's agreement. Work on branch claude/project-thread-v7abpw.
+the verdict; do not ask for it before the checks are done. Case read, check list and run list agreed (PLAN
+section 8, D21-D27). R1-R3 done (LOG 2026-12-11): f1 1.146 Hz; strength passes with the F.18 aerodynamic damping
+(buckling 0.88) but not without (1.19, D25 open); vortex by method 2 fails with or without the ANB E.1.6 rib factor 3
+(amplitude 1.75 x limit with ribs, fatigue Miner in the hundreds). Open: D25, rib credit (D23, Jan), ovalling, flange
+plates, chair. Work on branch claude/project-thread-v7abpw (not merged to main).

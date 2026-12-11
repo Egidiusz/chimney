@@ -464,3 +464,32 @@ lug stress crosses the welds into the pad (load-carrying Tee joint).
 Layout BR 16174 AA rev 4 read (rendered at 150 dpi, no text layer). Shell weights per part from the read
 thicknesses agree with the drawing weights once flanges, base and ribs are added. Case in `docs/CASES.md`,
 proposal in `docs/PLAN.md` section 8, open choices D21-D27. Blind check: expected verdict not asked.
+
+## 2026-12-11 C2-R1, R2, R3 (Jan agreed the list; rib credit open, D23)
+
+Case file `cases/C2.toml` (28 courses, flanges, ribs as point masses; base taken rigid). M0 mass 30.1 t above the
+base (drawing 31.7 t with the base chair).
+
+- R1 (M0, `scripts/modes.py`, runs/C2-R1.json): f1 = 1.146 Hz, f2 = 5.451 Hz, f3 = 13.83 Hz (bending, x = y).
+- R2 (M1, `scripts/compare_modes.py`, runs/C2-R2-compare.json): M1 now takes one CERCLE section per segment. f1
+  1.14605 vs 1.14604 (1e-5), f2 within 2e-4, f3 within 1.3e-3. Code_Aster's VERI_MODE error norm on the double
+  first mode varies from run to run (2e-5 to 2e-4; QZ worse), so the case file sets `[aster] veri_mode_seuil = 1e-3`.
+  Higher modes (above 25 Hz) differ up to 4.5 % and MAC of the x/y pairs is low (arbitrary orientation of the
+  double modes); not used. C1 tests pass unchanged.
+- R3 (`scripts/selfsupporting.py`, runs/C2-R3.txt/.json; sensitivity runs/C2-R3-nodelta_a.*): qp(60 m) 1524 Pa,
+  Re 8.6e6, cf0 0.713 (k 0.05 mm), cf 1.4 in the rib zone, me 384 kg/m, delta_a 0.087, cs cd 0.973.
+  Characteristic base moment 6122 kNm, top deflection 353 mm (h/50: 0.32).
+  - Section LS1 0.63, meridional buckling 0.88 (z 2.92 m, t 12, chi 0.79). Without delta_a: cs cd 1.33, LS1 0.85,
+    buckling 1.19.
+  - Bolt tension (no prying, no preload, grades assumed): flanges 0.28, 0.23, 0.07; anchors 0.24 (0.38 / 0.33
+    without delta_a).
+  - Vortex mode 1, method 2: vcrit 16.6 m/s, Sc 1.08, Ka 0.577, y_max 1368 mm = 0.52 b (limit 0.10 b: 5.2);
+    with the rib factor 3: 456 mm (1.75). Mode 2 vcrit 79 m/s, not investigated.
+  - 1.1 G + 1.4 vortex inertia: buckling 3.25 (no credit), 1.10 (ribs / 3).
+  - Fatigue, vortex (N = 1.1e7 at y_max, E.10): girth welds at the thickness steps (71, SCF 1.26-1.31) Miner 2e4
+    (no credit), 730 (ribs / 3); passing needs about 24 times less than the no-credit amplitude (56 mm at the top).
+    Bolts not preloaded fail further. Gust fatigue (B.3): at most 0.05 (0.13 without delta_a).
+  - Ovalling criterion: 5 mm courses n0 1.90 Hz, vcrit,ov 13.8 m/s < 1.25 vm 43.8: ovalling has to be checked; not
+    done yet.
+- Not done: ovalling stresses and rings (K11), flange plate and prying (K8), base chair plates (K9), thickness steps
+  as shell junctions (K6). Not calibrated: method 2 amplitude, detail categories (recalled), B.3 spectrum (recalled).
