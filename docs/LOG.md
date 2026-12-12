@@ -644,6 +644,22 @@ lug stress crosses the welds into the pad (load-carrying Tee joint).
   pad-pipe 0.04, plate-pad (a 8, whole bracket force) 0.04; weld throats under wind below the category 36 cut-off
   (largest 0.17). The von Mises screening of coarse-mesh peaks is dropped (superseded by bb_hotspot).
 
+## 2026-12-11 Conservatism review of the vortex verdicts C3-C7 and the 75 m note (analysis only, no runs)
+
+Jan asked whether the assessments are too conservative. Scratch Python (method 2 and method 1 closed forms with
+`chimney.wind.Site`, from a checkout of claude/project-thread-jqhrnu; kept in the project files under
+reviews/vortex-sensitivity/, not in git) reproduces the logged amplitudes C2 1368, C5 974, C3 183/106, C6 corroded
+mode 2 131, C7 78 mm. Report in the project files: reviews/vortex-conservatism-review.md. Findings:
+- Fatigue at y_max for all N cycles is the largest conservatism where kp > 2 (random regime): Miner x 0.06-0.15 (C3),
+  0.09-0.15 (C7), 0.18-0.23 (C6 mode 2) with Rayleigh amplitudes; none at lock-in (C2, C5, 75 m). One-plane cycles:
+  x 0.4-0.7. Method 2 / method 1: 2-3 in the transition (C3, C6, C7), 1.2-2 at lock-in (C2, C5).
+- C7: (E.10) gives 4 cycles in 50 years (ANB minimum 1e4); y_max 79 / 57 / 36 mm for h 6 / 12 / 30 m.
+- Verdicts: C3 unchanged (strakes or damper; margin 2-80, not 400+), C4 unchanged (ovalling open, not failed),
+  C5 unchanged (C2-scaled life 1-20 yr at the cone junction), C6 now passes for vortex with the rib credit (bolt
+  preload, flange plate 1.17 and ribs to the tip remain), C7 passes with ribs (top 55 kg case 0.9 at h 12 m),
+  75 m note "unverified" instead of "not OK" (C2-scaled amplitude 55-120 mm against the note's 50 mm).
+- Proposed, not agreed: Rayleigh and direction-spread variants in selfsupporting.py beside the code-literal result.
+
 ## 2026-12-11 C4 read in (no runs; screening only)
 
 Data sheet C2RO-FEL3-255-DS-034 rev 2 read (`docs/CASES.md`, `cases/C4.toml`); check list, run list (`docs/PLAN.md`
