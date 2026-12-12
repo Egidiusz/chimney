@@ -3,8 +3,9 @@
 python scripts/selfsupporting.py cases/C2.toml [runs/C2-R3.json] [--no-delta-a]
 
 --no-delta-a: cs cd with the structural damping only, as figure D.3 ANB was drawn (delta = 0.012); sensitivity.
-Vortex verdicts are also given for the calibrated amplitude and the two fatigue relaxations (D56, the standard
-method; function vortex_variants), each without and with the ANB rib factor 3; --no-variants gives the code rows only.
+The verdict is code-literal (D58). Sensitivity variants are reported beside it: calibrated amplitude, Rayleigh
+amplitudes, wind directions (function vortex_variants), each without and with the ANB rib factor 3; --no-variants
+leaves them out.
 
 Wind (EN 1991-1-4 with NBN EN 1991-1-4 ANB:2010): qp from z above the terrain (case [site] z_ground); cf,0 of figure
 7.28 on the outer diameter with psi_lambda = 1; cf = 1.4 in the rib zone (ANB E.1.6 (1)); cs cd by Annex B procedure 1
@@ -97,7 +98,7 @@ DIRECTION_FACTOR = 0.7  # review assumption B: Miner factor for cycles spread ov
 
 
 def vortex_variants(vortex_rows, vortex_static, fatigue, course_node, parts, bolt_sets, case, mat, raw, G, node, checks):
-    """Vortex verdicts per variant (reported beside the code-literal result, not replacing it):
+    """Vortex sensitivity variants (D58: reported beside the code-literal verdict, never replacing it):
 
     code       EN 1991-1-4 approach 2 with the ANB, as above (the original verdict);
     cal        amplitude / max(1, lambda_k), the characteristic bias of approach 2 on 23 measured chimneys for the
@@ -120,7 +121,7 @@ def vortex_variants(vortex_rows, vortex_static, fatigue, course_node, parts, bol
                  ("cal+A", 1.0 / cal["credit"], True, 1.0), ("cal+A+B", 1.0 / cal["credit"], True, DIRECTION_FACTOR)]
         if lk is not None and lk < 1.0:
             vlist.append(("char95", 1.0 / lk, False, 1.0))
-        print(f"\nvortex variants, mode {row['mode']}: Sc {row['Sc']:.2f}, band {cal['band']}, lambda_k "
+        print(f"\nvortex sensitivity variants (D58; verdict = code), mode {row['mode']}: Sc {row['Sc']:.2f}, band {cal['band']}, lambda_k "
               f"{lk if lk is None else round(lk, 3)}, amplitude divisor {cal['credit']:.3f}, kp {row['kp']:.2f}"
               + (" (Rayleigh applies)" if row["kp"] > 2 else " (lock-in: Rayleigh not applied)"))
         for name, af, ray, dirf in vlist:

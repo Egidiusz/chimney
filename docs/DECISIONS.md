@@ -318,11 +318,17 @@ Recommendations are Claude's; nothing is decided until Jan answers.
 - **D55. Vortex modes.** Method 2 on every mode up to vcrit 1.25 vm: the free-end mode and the span modes between
   guides, all cycles in one plane.
 
-- **D56. Vortex method: calibration and fatigue relaxations (Jan, 2026-12-12; all cases).** Standard method from now:
+- **D56. Vortex method: calibration and fatigue relaxations (Jan, 2026-12-12; all cases). Superseded by D58.** Standard method from now:
   approach 2 with the ANB as before (code row kept), amplitude divided by max(1, lambda_k), the characteristic (5 %,
   EN 1990 D.7.2) bias by Scruton band on 23 measured chimneys (`vortex.calibration_factor`: 1.285 for Sc 1.5-2.5,
   1 otherwise); fatigue with Rayleigh amplitudes (rms y_max / kp) where kp > 2 and Miner x 0.7 for wind directions.
   Rib factor 3 reported beside it (D52). The char95 warning (Sc >= 2.5, lambda_k < 1) stays in the output.
+
+- **D58. Vortex method: code-literal (Jan, 2026-12-12; all cases; supersedes D56).** The verdict is EN 1991-1-4:2005
+  approach 2 with NBN ANB:2010 as written: peak amplitude without calibration, all N cycles at y_max in one plane.
+  The calibration (`vortex.calibration_factor`), Rayleigh amplitudes (kp > 2) and the wind-direction factor 0.7 are
+  reported as sensitivity variants only (selfsupporting.py `vortex_variants`), beside the rib factor 3 column (D52).
+  Numbered after D57 on claude/project-thread-w2dkg4 (second generation not adopted).
 
 ## Case C3 (open, proposed 2026-12-11)
 

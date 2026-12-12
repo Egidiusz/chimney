@@ -5,6 +5,17 @@ Newest first. One entry per session or run: date, what was done, what it gave, w
 
 
 
+## 2026-12-12 D58: back to code-literal vortex verdicts (supersedes D56)
+
+Jan: stay with first-generation EN 1991-1-4:2005 + ANB (D57, branch claude/project-thread-w2dkg4) and take the
+calibration out as well. Verdicts are approach 2 as written; calibration, Rayleigh and direction factor are reported
+sensitivity variants (selfsupporting.py prints them, labelled; `--no-variants` leaves them out). No rerun needed: the
+code rows of 2026-12-11 are the verdicts. Against what Jan was told on 2026-12-11, no verdict changes (C3 strakes
+or damper; C5 not acceptable; C6 passes with ribs, without them nominal unpreloaded bolts 50.8 and corroded fails;
+C7 passes with ribs 0.72, fails without 2.15). Numbers that change back to code: no-rib fatigue C3 1.7e3 (was 142
+best), C6c 20.6 (3.3), C7 2.2 (0.23, so C7 without ribs also fails in fatigue); C5 with ribs amplitude 1.61,
+buckling 0.92, anchors 1.33 (calibrated 1.25, 0.72, 1.02); C3 heavy lining with ribs 11.6 (0.10).
+
 ## 2026-12-12 D56: calibration and fatigue relaxations agreed
 
 Jan agreed the calibrated amplitude and fatigue variants A and B as the standard method (D56). selfsupporting.py

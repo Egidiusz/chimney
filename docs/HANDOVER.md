@@ -143,7 +143,7 @@ selfsupporting.py to chimney.vortex; method 1 regression against Rakočević & P
 chimney.vortex goes to a wind-actions package in Egidiusz/tools (to propose to Jan).
 
 Calibrated vortex reruns (2026-12-11, branch claude/project-thread-6uj88t = C7 + C3 + validation branches, LOG):
-run list agreed by Jan. `chimney.vortex.calibration_factor` (agreed by Jan 2026-12-12 as the standard method, D56, with A and B): characteristic bias of approach 2
+run list agreed by Jan. `chimney.vortex.calibration_factor` (D56 agreed it as the standard method with A and B; withdrawn by D58, 2026-12-12: verdicts are code-literal, the three are sensitivity variants only): characteristic bias of approach 2
 by Scruton band (EN 1990 D.7.2, 5 %): credit 1.285 only for Sc 1.5-2.5; none for Sc 2.5-20, where lambda_k is 0.70 and
 0.24 (approach 2 under-predicts 3 of 8 measured chimneys with Sc >= 5). `scripts/selfsupporting.py --variants` reports
 code / cal / cal+A (Rayleigh where kp > 2) / cal+A+B (directions x 0.7) / char95 (warning), each without and with the

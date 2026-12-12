@@ -104,6 +104,7 @@ def approach_1(n: float, b: float, me: float, delta_s: float, h: float, v_ratio:
 
 
 # --- calibration of approach 2 on the full-scale table (validation/vortex_fullscale.csv)
+# Sensitivity only (D58): verdicts use approach 2 as written.
 #
 # Bias = predicted / measured peak amplitude, approach 2 as above with Iv = 0.15 at the top (the cases C3-C7 have
 # Iv 0.12-0.16 at the top), for the 23 measured chimneys (by-eye rows 11-14 and Lupi row 18 excluded, as in
