@@ -168,3 +168,6 @@ Merge note (2026-12-12): claude/project-thread-w2dkg4 (Annex G comparison, D57, 
 `vortex_variants` in scripts/selfsupporting.py with G2026 variants (vlist tuples carry N and kp) and adds rows to
 docs/vortex-reruns.md. Merging it with claude/project-thread-6uj88t (D58 wording in the same function) will need a
 hand merge there.
+
+DMSM added 2026-12-12 (`chimney.vortex.dmsm`, reproduces Lupi's table 3; LOG): Iv 0 gives 1.77 x the measured
+amplitude on average (2.10 for Sc < 5, 4 of 23 below), Iv 0.15 gives 0.97 (9 of 23 below). Not applied to C3-C7.

@@ -14,7 +14,10 @@ Both functions assume the first bending mode of a cantilever, phi = (z/h)^2.
 - `annex_g_2026`: the single method of EN 1991-1-4:2026 Annex G, G.5.5.2 (docs/EN1991-1-4-2026-annexG.md): St from
   figure G.5 (Re-dependent), Cc, Ka,max, aL from table G.4, the effective length l_e = int(Phi^2) instead of h and
   gamma_c, Ka = Ka,max h(Iu) (G.26, G.27), g_R of (G.25); `iu_annex_g` is the reading of G.5.4 (2) to (4) used here.
-  For comparison next to D56 (D1: the first generation with the ANB governs).
+  For comparison only (D57, D58; D1: the first generation with the ANB governs).
+
+- `dmsm`: the Damping Modified Spectral Method of Lupi, Niemann & Hoeffer 2017 (not in any standard), for
+  comparison.
 
 Not calibrated. The validation against 27 measured chimneys (Lupi, Niemann & Hoeffer 2017, table 1) and the
 Aachen test stack (Galemann & Ruscheweyh 1992) is in scripts/validate_vortex.py and docs/LOG.md; it shows how far
@@ -241,3 +244,57 @@ def rayleigh_blocks(range_peak: float, kp: float, n_total: float, bins: int = 40
         p = a * math.exp(-a * a / 2.0) * da
         out.append((range_peak * a / kp, n_total * p))
     return out
+
+def sigma_cl_cicind(re: float) -> float:
+    """rms lift coefficient of the CICIND model code as used by Lupi et al. 2017 (section 3.1.3): 0.7 up to
+    Re 1e5, 0.2 from Re 5e5, linear in Re in between (the interpolation reproduces their table 3 best)."""
+    if re <= 1e5:
+        return 0.7
+    if re >= 5e5:
+        return 0.2
+    return 0.7 - 0.5 * (re - 1e5) / 4e5
+
+
+def ka_dmsm(s: float) -> float:
+    """Aerodynamic damping parameter of the DMSM against sigma_y / d, Lupi et al. 2017 eq. (17)."""
+    return 0.3475 * math.exp(-5.808 * s) / s**0.3582
+
+
+def dmsm(n: float, b: float, me: float, delta_s: float, h: float, iv: float, mn: float | None = None) -> dict:
+    """Peak cross-wind amplitude y_max (m) by the Damping Modified Spectral Method of Lupi, Niemann & Hoeffer,
+    JWEIA 171 (2017) 353-365, eq. (18) with (11) and (17):
+
+        y_max / d = kp (V/Vcr)^2 / St^2 sqrt(C) / sqrt(Sc / 4 pi - Kv Ka(sigma_y / d)),
+        C = 1.42e-4 d^3 rho / Mn  lambda  sigma_cL^2 / B,
+
+    solved for sigma_y. Taken as the paper applies it (reconstructed and checked against its table 3: 88 of 108
+    values digit for digit, 101 within 0.001, the rest within 0.002): St 0.18, lambda = 1, B = 0.1 + Iv <= 0.35,
+    Kv = max(0.25, 1 - 3 Iv) on Ka, lock-in factor (V/Vcr)^2 = 1.25^2 for Sc <= 10 and 1 above, kp = sqrt 2.
+    The paper names eq. (13) for kp; table 3 is reproduced only with kp = sqrt 2. Mn is the modal mass for a mode
+    normalised to 1 at the top; default me h / 5, the (z/h)^2 cantilever value Lupi's table 1 uses.
+
+    Not calibrated against anything but the authors' own table; not in any standard or the ANB.
+    """
+    mn = me * h / 5.0 if mn is None else mn
+    vc = critical_velocity(n, b)
+    re = b * vc / NU_AIR
+    sc = scruton(delta_s, me, b)
+    bw = min(0.1 + iv, 0.35)
+    c = 1.42e-4 * b**3 * RHO / mn * sigma_cl_cicind(re) ** 2 / bw
+    lock = 1.25**2 if sc <= 10.0 else 1.0
+    kv = max(0.25, 1.0 - 3.0 * iv)
+
+    def residual(s):  # s^2 (Sc/4pi - Kv Ka(s)) - lock^2 C / St^4, increasing in s
+        return s * s * (sc / (4.0 * math.pi) - kv * ka_dmsm(s)) - lock**2 * c / ST**4
+
+    lo, hi = 1e-8, 5.0
+    for _ in range(200):
+        mid = 0.5 * (lo + hi)
+        if residual(mid) < 0.0:
+            lo = mid
+        else:
+            hi = mid
+    s = 0.5 * (lo + hi)
+    kp = math.sqrt(2.0)
+    return {"vcrit": vc, "Re": re, "Sc": sc, "C": c, "B": bw, "lock": lock, "Ka": kv * ka_dmsm(s), "kp": kp,
+            "sigma_y": s * b, "y_max": kp * s * b}
