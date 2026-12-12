@@ -869,3 +869,9 @@ Not covered: tower members, guides and anchors in fatigue under the sway mode (3
 2026-12-12: guide drawing 37466-032-160 rev 00 read (CASES.md C7): saddle R305 on a 600 x 581 x 8 plate with 6 M16 8.8,
 nominal diametral play 0.4 mm plus tolerances and bolt hole slip; local stiffness set by the frame member, not the
 guide. Flange A (OD 780) cannot pass the R305 saddle: guide 2 level to confirm. Runs C7-R4a and R4b proposed; nothing run.
+
+2026-12-12: C7 levels corrected: pipe BOS is 310 mm above tower BOS (Jan). Guides at 11.67, 17.65, 23.67 m in pipe
+levels; flange A at 17.99 sits 338 mm above guide 2 (clear of the saddle); free end 6.34 m; girth welds 320 mm above
+guides 1 and 3; tower modelled from -310 (beam.py z_base, test added); z_ground -310. R3 rerun (runs/C7-R3b): modes
+2.68 / 7.89 / 12.45 Hz; free end y 50 / 17 mm, buckling at the top guide 1.19 / 0.40, girth weld Miner 0.32 / 0.012
+(no ribs / ribs /3). Rigid guides with the new levels: 8.13 Hz, 80 / 27 mm, buckling 2.04 / 0.68, Miner 1.6 / 0.06.

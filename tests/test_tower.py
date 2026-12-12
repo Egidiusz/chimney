@@ -12,7 +12,7 @@ CASE = Path(__file__).parent.parent / "cases" / "C7.toml"
 
 def _with_tower(case, **kw):
     raw = dict(case.raw)
-    raw["tower"] = {"z_top": 23980.0, "ei": 4.7e15, "gas": 1.7e8, "mass_per_mm": 0.21,
+    raw["tower"] = {"z_top": 23670.0, "ei": 4.7e15, "gas": 1.7e8, "mass_per_mm": 0.21,
                     "links": ["GUIDE_1", "GUIDE_2", "GUIDE_3"], **kw}
     return dataclasses.replace(case, raw=raw)
 
@@ -34,11 +34,26 @@ def test_tower_top_deflection_closed_form():
     seg = dataclasses.replace(case.segments[0], t=0.01)
     c = _with_tower(dataclasses.replace(case, segments=(seg,)), links=["GUIDE_3"], k_link=1e12)
     m = beam.build(c)
-    k3 = int(np.argmin(abs(m.z - 23980.0)))
+    k3 = int(np.argmin(abs(m.z - 23670.0)))
+    F = np.zeros((len(m.z), beam.NDOF))
+    F[k3, 0] = 1000.0
+    st = beam.solve(m, F)
+    L, ei, gas = 23670.0, 4.7e15, 1.7e8
+    expect = 1000.0 * L**3 / (3 * ei) + 1000.0 * L / gas
+    assert abs(st.u[k3, 0] / expect - 1) < 2e-2
+    assert abs(abs(st.reactions[k3, 0]) - 1000.0) < 20.0
+
+
+def test_tower_base_below_pipe_base():
+    """Tower base 310 mm below the pipe base: the cantilever length is z_top - z_base."""
+    case = load(CASE)
+    seg = dataclasses.replace(case.segments[0], t=0.01)
+    c = _with_tower(dataclasses.replace(case, segments=(seg,)), links=["GUIDE_3"], k_link=1e12, z_base=-310.0)
+    m = beam.build(c)
+    k3 = int(np.argmin(abs(m.z - 23670.0)))
     F = np.zeros((len(m.z), beam.NDOF))
     F[k3, 0] = 1000.0
     st = beam.solve(m, F)
     L, ei, gas = 23980.0, 4.7e15, 1.7e8
     expect = 1000.0 * L**3 / (3 * ei) + 1000.0 * L / gas
     assert abs(st.u[k3, 0] / expect - 1) < 2e-2
-    assert abs(abs(st.reactions[k3, 0]) - 1000.0) < 20.0

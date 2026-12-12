@@ -182,6 +182,8 @@ def _append_tower(case, tower, z, K, M, fixed, total, elements, elbow):
     """Tower nodes at the pipe levels up to the tower top, Timoshenko bending in x-z and y-z, base fixed."""
     n = len(z)
     zt = z[z <= tower["z_top"] + 1e-6]
+    if tower.get("z_base", 0.0) < zt[0] - 1e-6:  # tower base below the pipe base (C7: 310 mm)
+        zt = np.concatenate(([tower["z_base"]], zt))
     nt = len(zt)
     N = NDOF * (n + nt)
     K2, M2 = np.zeros((N, N)), np.zeros((N, N))

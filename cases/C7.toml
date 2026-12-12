@@ -1,7 +1,7 @@
 # Case C7: flue pipe Ø609.6 x 6.35 (24" Sch 10S, TP304L) standing on its base inside a lattice tower.
 # Sources: drawings 37466-700-001 rev D ("as built", 2026-11-27) and 37466-032-002 rev 02 (tower). The guide drawing
 # 37466-032-160 is not in hand. Units N, mm, MPa, kg; z in mm from the underside of the pipe base plate, taken at the
-# level of the tower base (assumed). Values marked (?) are read off the drawing scale or assumed; see docs/CASES.md.
+# 310 mm above the tower base (Jan, 2026-12-12). Values marked (?) are read off the drawing scale or assumed; see docs/CASES.md.
 # Read 2026-12-11; nothing has been run on this file (check list and run list proposed in docs/PLAN.md section 11).
 
 girth_weld = [11988.0, 23991.0]    # detail E butt welds between spools (the second at the top guide)
@@ -25,7 +25,7 @@ gamma_mf = 1.25                    # D18 practice
 [site]                             # D49 (Jan 2026-12-11)
 vb0 = 25.0                         # m/s (Jan)
 terrain = "II"                     # (Jan)
-z_ground = 0.0                     # pipe base at grade (?)
+z_ground = -310.0                  # pipe BOS 310 above tower BOS (Jan), tower BOS taken at grade
 
 [process]                          # D51 (Jan 2026-12-11: room temperature for now); water outlets suggest a wet flue
 flue_gas_temperature = 20.0        # room temperature for now (Jan); changes E and fy of 304L when given
@@ -64,19 +64,19 @@ restrains = ["lateral", "vertical"]   # plate 800 x 800 x 15 (pos 14) on 4 x M20
 
 [[support]]                        # tower levels B-B, C-C and TOP on 37466-032-002, two guides per level (pos 4, 6 off: 37466-032-160, saddle R305, play 0.4 mm nominal)
 name = "GUIDE_1"
-z = 11980.0                        # (?) tower splice level
+z = 11670.0                        # tower splice 11 980 above tower BOS; pipe BOS 310 above tower BOS (Jan)
 restrains = ["lateral"]
 friction = 0.3
 
 [[support]]
 name = "GUIDE_2"
-z = 17960.0                        # (?) mid frame of the upper tower section; flange A is at about 17 990
+z = 17650.0                        # (?) mid frame 17 960 - 310; flange A 338 mm above, clear of the saddle
 restrains = ["lateral"]
 friction = 0.3
 
 [[support]]
 name = "GUIDE_3"
-z = 23980.0                        # (?) tower top; the pipe stands free 6.03 m above it
+z = 23670.0                        # tower top 23 980 - 310; the pipe stands free 6.34 m above it
 restrains = ["lateral"]
 friction = 0.3
 
@@ -149,7 +149,7 @@ name = "FLANGE_A"
 z = 17988.0
 [[station]]
 name = "TOWER_TOP"
-z = 23980.0
+z = 23670.0
 [[station]]
 name = "TOP"
 z = 30006.0
@@ -158,15 +158,16 @@ z = 30006.0
 modes = 3                          # with the tower: sway, free end, and the next mode (D55)
 
 [tower]                            # 37466-032-002 as an equivalent cantilever, base fixed (D59); not calibrated
-z_top = 23980.0
+z_top = 23670.0                    # in pipe levels (tower BOS at -310, Jan 2026-12-12)
+z_base = -310.0
 ei = 4.699e15                      # N mm2: 4 legs SHS 150x150x6.3 (A 3580) at 2500 c/c, E 210 000: E 4 A (a/2)^2
 gas = 1.735e8                      # N: 2 faces, one diagonal SHS 80x80x4.5 (A 1310) per 2995 panel: E Ad a^2 h / d^3
 mass_per_mm = 0.2103               # kg/mm: BOM 6512 kg less platform, pipe supports, anchors and lifting eyes
 links = ["GUIDE_1", "GUIDE_2", "GUIDE_3"]
 k_link = 1.0e7                     # N/mm: guide and frame taken rigid locally; 37466-032-160 shows a stiff guide on a frame of unknown local stiffness (R4a)
 point_mass = [
-  { z = 6000.0, mass = 1229.0 },   # sampling platform 37466-032-003
-  { z = 11980.0, mass = 52.0 },    # two pipe supports 37466-032-160 per guide level
-  { z = 17960.0, mass = 52.0 },
-  { z = 23980.0, mass = 93.0 },    # two pipe supports and four lifting eyes
+  { z = 5690.0, mass = 1229.0 },   # sampling platform 37466-032-003
+  { z = 11670.0, mass = 52.0 },    # two pipe supports 37466-032-160 per guide level
+  { z = 17650.0, mass = 52.0 },
+  { z = 23670.0, mass = 93.0 },    # two pipe supports and four lifting eyes
 ]

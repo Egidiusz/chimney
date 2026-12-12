@@ -123,8 +123,9 @@ PLAN section 11). Site, insulation and temperature given by Jan (D49-D51). S1 an
 vcrit 29.8 m/s; passes only with the ANB rib factor 3 (buckling at the top guide 0.72, 2.15 without), and the result
 hangs on the top mass and damping (top 55 kg instead of 80: 1.06 with ribs). R3 (2026-12-12, D59) adds the tower as an
 equivalent cantilever: tower sway 2.71 Hz (vcrit 9.2 m/s, harmless for the pipe), free end 8.27 Hz; buckling at the top
-guide 1.25 without and 0.42 with rib credit; soft guide frames shift the problem to fatigue (LOG). Open:
-the top mass (detail G), guide drawing 37466-032-160 (play, levels; flange A sits at the middle guide), bolt tightening. Branch
+guide 1.19 without and 0.40 with rib credit (levels corrected: pipe BOS 310 above tower BOS); soft guide frames shift
+the problem to fatigue (LOG). Guide drawing read; R4a (frame stiffness) and R4b (play time history) proposed. Open:
+the top mass (detail G), Jan's go for R4a and R4b, bolt tightening. Branch
 claude/project-thread-jqhrnu (C6 branch as base).
 C3 (2026-12-11, thread "Check lined 36 m stack"): self-supporting refractory-lined stack, ID 1780, 36.15 m, P265GH,
 two parts with a bolted flange, helical strakes on the top 5.67 m (raised part). Case read (`docs/CASES.md`), checks
