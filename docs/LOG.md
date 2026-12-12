@@ -901,3 +901,6 @@ as gap springs (R4a stiffness) with diametral play 0.4, 2 and 4 mm, friction 0.3
 - 6 b correlation: no lock-in at any play; ranges at most 6 MPa, Miner 0.
 - Method 2 (the D58 verdict) gives 14 mm for the sway mode. The time history is a sensitivity (not calibrated): the
   lock-in at 9 m/s needs full correlation over 30 m and a closed guide.
+
+2026-12-12: Jan confirms the guide-frame UPN 140 lie flat: R4a base values (13.7 / 30.9 kN/mm) stand; the web-vertical
+variant is dropped. C7 verdict (D58, method 2): buckling at the top guide 1.00 without and 0.34 with the ANB rib factor 3.

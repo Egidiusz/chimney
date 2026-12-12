@@ -165,7 +165,7 @@ gas = 1.735e8                      # N: 2 faces, one diagonal SHS 80x80x4.5 (A 1
 mass_per_mm = 0.2103               # kg/mm: BOM 6512 kg less platform, pipe supports, anchors and lifting eyes
 links = ["GUIDE_1", "GUIDE_2", "GUIDE_3"]
 k_link = 1.0e7                     # N/mm: rigid, as R3 (kept as the default for the y-less cases)
-k_link_x = 13700.0                 # N/mm: C7-R4a, flat UPN 140, pinned joints, east guide (the softer of the two)
+k_link_x = 13700.0                 # N/mm: C7-R4a, flat UPN 140 (confirmed by Jan 2026-12-12), pinned joints, east guide (the softer)
 k_link_y = 30900.0                 # N/mm: C7-R4a, both saddles with the wedge component
 point_mass = [
   { z = 5690.0, mass = 1229.0 },   # sampling platform 37466-032-003
