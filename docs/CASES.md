@@ -227,8 +227,17 @@ with water outlets; sampling ports between 6.4 and 7.7 m (3 gas, 2 dust DN80, ho
 over the top 3 m: 0.098 b high, 0.80 b long. This is the ANB figure E.7 arrangement (D23), but over the top 3 m of a
 6 m free end rather than the top third of a self-supporting stack.
 
-**Not on the drawings:** flue gas temperature, insulation, site and terrain, guide detail and play, bolt
-tightening, foundation, and the level of the pipe base relative to the tower base.
+**Guides (37466-032-160 rev 00, read 2026-12-12).** Per guide: base plate 600 x 581 x 8 S235JR bolted to the frame
+with 6 M16 8.8 (two rows of three at 160, not preloaded, holes not dimensioned), two gussets 300 x 120 x 8 S235JR,
+and a curved saddle 1.4307 8 mm, 138 mm high, inner radius 305 over about 130 degrees. Two guides per level face each
+other: nominal diametral play 2 x (305 - 304.8) = 0.4 mm, before the pipe OD tolerance, fabrication tolerance (EN ISO
+13920 class C) and bolt hole clearance (normal M16 holes allow about 2 mm of slip). The guide is stiff in its own
+plane; the local stiffness is the frame member it is bolted to, loaded across its weak axis if it is a UPN 140 with
+a vertical web (about 0.5 to 4 kN/mm for spans 2.36 to 1.2 m). Flange A (DN600, OD 780) cannot pass a saddle of
+R305: the middle guide must sit clear of it, so the levels guide 2 / flange A are to confirm.
+
+**Not on the drawings:** flue gas temperature, insulation, site and terrain, bolt tightening, foundation, and the
+level of the pipe base relative to the tower base.
 ## C3: self-supporting stack, inside diameter 1780, 36.15 m, P265GH, refractory lined
 
 Read on 2026-12-11 from an elevation sketch without document number and the design data Jan gave in the

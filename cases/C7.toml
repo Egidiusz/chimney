@@ -62,7 +62,7 @@ name = "BASE"
 z = 0.0
 restrains = ["lateral", "vertical"]   # plate 800 x 800 x 15 (pos 14) on 4 x M20 A4-70 (pos 18); rotation: D53
 
-[[support]]                        # tower levels B-B, C-C and TOP on 37466-032-002, two guides per level (pos 4, 6 off)
+[[support]]                        # tower levels B-B, C-C and TOP on 37466-032-002, two guides per level (pos 4, 6 off: 37466-032-160, saddle R305, play 0.4 mm nominal)
 name = "GUIDE_1"
 z = 11980.0                        # (?) tower splice level
 restrains = ["lateral"]
@@ -163,7 +163,7 @@ ei = 4.699e15                      # N mm2: 4 legs SHS 150x150x6.3 (A 3580) at 2
 gas = 1.735e8                      # N: 2 faces, one diagonal SHS 80x80x4.5 (A 1310) per 2995 panel: E Ad a^2 h / d^3
 mass_per_mm = 0.2103               # kg/mm: BOM 6512 kg less platform, pipe supports, anchors and lifting eyes
 links = ["GUIDE_1", "GUIDE_2", "GUIDE_3"]
-k_link = 1.0e7                     # N/mm: guide and frame taken rigid locally (detail 37466-032-160 not in hand)
+k_link = 1.0e7                     # N/mm: guide and frame taken rigid locally; 37466-032-160 shows a stiff guide on a frame of unknown local stiffness (R4a)
 point_mass = [
   { z = 6000.0, mass = 1229.0 },   # sampling platform 37466-032-003
   { z = 11980.0, mass = 52.0 },    # two pipe supports 37466-032-160 per guide level

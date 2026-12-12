@@ -865,3 +865,7 @@ N 8.5e4, buckling 0.83 / 0.28 but girth weld Miner 1.05 / 0.04; links 1 kN/mm: m
 at most 0.46, flange A bolts Miner 1.31 without ribs (mode 2, 2.3e7 cycles); top 55 kg 1.40 / 0.47; terrain III
 1.08 / 0.36; delta_s 0.018 0.86 / 0.29.
 Not covered: tower members, guides and anchors in fatigue under the sway mode (3e8 cycles at 9 m/s), guide play.
+
+2026-12-12: guide drawing 37466-032-160 rev 00 read (CASES.md C7): saddle R305 on a 600 x 581 x 8 plate with 6 M16 8.8,
+nominal diametral play 0.4 mm plus tolerances and bolt hole slip; local stiffness set by the frame member, not the
+guide. Flange A (OD 780) cannot pass the R305 saddle: guide 2 level to confirm. Runs C7-R4a and R4b proposed; nothing run.
