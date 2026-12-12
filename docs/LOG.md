@@ -4,6 +4,17 @@ Newest first. One entry per session or run: date, what was done, what it gave, w
 
 
 
+## 2026-12-12, second-generation EN 1991-1-4 (desk study, no run)
+
+- EN 1991-1-4:2026 is published by CEN (formal vote ended 10 Dec 2025; national versions such as SS-EN
+  1991-1-4:2026 approved 25 Mar 2026). EN 1991-1-4:2005 is to be withdrawn by 30 Mar 2028 at the latest.
+  An amendment prA1:2026 was at enquiry from 16 Aug to 15 Oct 2026, and it covers the across-wind annex.
+- Vortex shedding has moved to informative Annex G (across-wind dynamic and aeroelastic response of slender
+  structures). The 2024 draft called it Annex H. Its symbol list still has Sc, Ka, aerodynamic damping,
+  y_max at v_crit, the number of vortex cycles N and the ovalling frequency.
+- The Annex G text is behind a paywall and was not read. Nothing on its method, parameters or effect on the
+  C3-C7 verdicts is known yet. The NBN version and a Belgian ANB were not found. D1 (first generation with
+  ANB) stands. Next step: Jan to supply the Annex G text (and prA1), then compare with Annex E and D56.
 
 ## 2026-12-12 D56: calibration and fatigue relaxations agreed
 

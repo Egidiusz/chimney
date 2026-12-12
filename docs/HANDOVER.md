@@ -38,6 +38,8 @@ Code_Aster for openings and local details, built so each case can be checked in 
 
 Needed from Jan:
 
+- the text of EN 1991-1-4:2026 Annex G (vortex shedding of slender structures) and of prA1:2026, to compare
+  with the 2005 Annex E and D56 (LOG 2026-12-12; the public sources give only the annex titles and symbols);
 - the outlet mass beyond the bend (assumed 40 kg);
 - for C1 (preliminary data are in `docs/CASES.md`): final design data. The spring variant (D9,
   C1-R3) is deferred; it will need the tower drawing 37348-038-002.
