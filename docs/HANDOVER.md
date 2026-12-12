@@ -106,6 +106,9 @@ assumptions D41-D47). Screening S1 (LOG): f1 1.01 Hz, vcrit 11.3 m/s, Sc 2.0: vo
 (4.8x), fatigue Miner 1e3-1e6 at every detail; ovalling fails; along-wind strength passes (buckling 0.57, 0.81
 without delta_a; anchors 0.50-0.73 with both rings). Verdict: not acceptable as drawn; strakes or a damper needed.
 Waiting for Jan: new or existing stack, site, mitigation choice; runs C5-R2 to R6 proposed (PLAN section 10).
+Calculation note for the client written 2026-12-12 (Claude Doc "C5 stack: vortex-induced vibration calculation
+note", code-literal D58 numbers, LOG): existing stack, 20+ years in service; inspection and measured damping
+recommended.
 Branch claude/project-thread-qjqgsx (main + C2 branch merged).
 
 External review (2026-12-11, LOG): calculation note RN-13-089-001 rev 0 (flare stack, 44.5 m, drawing TC29286AA, not C5)
