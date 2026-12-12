@@ -15,7 +15,7 @@ Newest first. One entry per session or run: date, what was done, what it gave, w
 - Reruns (scripts/vortex_reruns.py, variants G2026, G2026+A+B, G2026 site Iu in docs/vortex-reruns.md; code rows
   unchanged): C5 fails under both; C7 passes without ribs under Annex G (buckling 0.74, vcrit 26.6 m/s);
   C3 light and C6 (vcrit 5-10 m/s) fail even with ribs if Iu = 0 below 10 m/s, and are no worse than D56 with the
-  site Iu. Write-up: docs/EN1991-1-4-2026-annexG.md. D56 and D1 unchanged.
+  site Iu. Write-up: docs/EN1991-1-4-2026-annexG.md. Jan: stay with the first generation (D57); D56 and D1 unchanged.
 
 ## 2026-12-12, second-generation EN 1991-1-4 (desk study, no run)
 
