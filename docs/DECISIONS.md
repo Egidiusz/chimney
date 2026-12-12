@@ -330,6 +330,14 @@ Recommendations are Claude's; nothing is decided until Jan answers.
   reported as sensitivity variants only (selfsupporting.py `vortex_variants`), beside the rib factor 3 column (D52).
   Numbered after D57 on claude/project-thread-w2dkg4 (second generation not adopted).
 
+- **D59. C7 tower flexibility (Jan agreed the run 2026-12-12).** The tower 37466-032-002 is in M0 as an equivalent
+  Timoshenko cantilever fixed at its base (beam.py [tower]): EI from the four legs SHS 150x150x6.3 at 2500 c/c, shear
+  stiffness from one diagonal SHS 80x80x4.5 per 2995 mm panel on two faces, BOM mass less platform (1229 kg at 6.0 m)
+  and the six pipe supports, tied to the pipe at the three guides (rigid locally). Not modelled: anchor stretch and
+  foundation rotation, bolt slip in the bracing and leg splice, local flexibility of the guide frames (UPN 140, their
+  orientation unknown), guide play, wind on the tower. Variants: legs at 2350 (outer size), bracing at half
+  stiffness, guide links 5 and 1 kN/mm. D58 applies (code-literal verdict).
+
 ## Case C3 (open, proposed 2026-12-11)
 
 Recommendations are Claude's; nothing is decided until Jan answers. Numbered from D28 because D21 is used

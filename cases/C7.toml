@@ -153,3 +153,20 @@ z = 23980.0
 [[station]]
 name = "TOP"
 z = 30006.0
+
+[vortex]
+modes = 3                          # with the tower: sway, free end, and the next mode (D55)
+
+[tower]                            # 37466-032-002 as an equivalent cantilever, base fixed (D59); not calibrated
+z_top = 23980.0
+ei = 4.699e15                      # N mm2: 4 legs SHS 150x150x6.3 (A 3580) at 2500 c/c, E 210 000: E 4 A (a/2)^2
+gas = 1.735e8                      # N: 2 faces, one diagonal SHS 80x80x4.5 (A 1310) per 2995 panel: E Ad a^2 h / d^3
+mass_per_mm = 0.2103               # kg/mm: BOM 6512 kg less platform, pipe supports, anchors and lifting eyes
+links = ["GUIDE_1", "GUIDE_2", "GUIDE_3"]
+k_link = 1.0e7                     # N/mm: guide and frame taken rigid locally (detail 37466-032-160 not in hand)
+point_mass = [
+  { z = 6000.0, mass = 1229.0 },   # sampling platform 37466-032-003
+  { z = 11980.0, mass = 52.0 },    # two pipe supports 37466-032-160 per guide level
+  { z = 17960.0, mass = 52.0 },
+  { z = 23980.0, mass = 93.0 },    # two pipe supports and four lifting eyes
+]

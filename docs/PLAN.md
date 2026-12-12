@@ -357,9 +357,10 @@ time history `scripts/vortex_th.py`); the self-supporting scripts give the rib a
 
 - C7-S1 screening (minutes, done 2026-12-11): M0 beam with rigid guides, K1-K8 by hand, ribs with and without credit.
 - C7-R2 (minutes, done 2026-12-11): M1 Code_Aster beam, modes cross-checked against M0 (as C1-R2).
-- C7-R3 (once the guide drawing 37466-032-160 is in): tower springs and guide play; vortex time history with play
+- C7-R3 (done 2026-12-12, D59): tower flexibility as an equivalent cantilever coupled at the guides.
+- C7-R4 (once the guide drawing 37466-032-160 is in): guide play and the local guide-frame stiffness; vortex time history with play
   and friction at the top guide (as C1-R4c and the seed study), only if K2 shows lock-in at the free end.
-- C7-R4 (only if K4/K5 at the bottom exceed 0.5): M2 shell model of the bottom (door, inlet, base plate), as C1-R5/R6.
+- C7-R5 (only if K4/K5 at the bottom exceed 0.5): M2 shell model of the bottom (door, inlet, base plate), as C1-R5/R6.
 ## 9. Case C3 (self-supporting lined stack, inside diameter 1780, 36.15 m; proposed 2026-12-11, not agreed)
 
 Data in `docs/CASES.md` (C3), open choices D28 to D35 in `docs/DECISIONS.md`. Whether C3 is a blind

@@ -845,3 +845,23 @@ vcrit 31.3 m/s just above 1.25 vm, so E.1.2 (2) asks no vortex check (margin 1 %
   order as the C2 yardstick (method 2 / 3 still 3 to 5 times too high in terrain II). The ANB rib factor 3 does
   not enter here. Approach 1 is close on average but unsafe for a third of the cases, in line with Lupi.
   Nykøbing (Sc 4.4, measured y/d 0.016) is the outlier at 25-29 times.
+
+## 2026-12-12: C7-R3, tower flexibility (Jan: "Yes" to the rerun with the tower stiffness)
+
+Base: this branch fast-forwarded to claude/project-thread-6uj88t (D58 code-literal vortex verdict). New: M0 takes an
+optional [tower] (beam.py `_append_tower`, tests/test_tower.py: rigid-tower limit and closed-form cantilever pass);
+selfsupporting.py bounds a vortex loop only by guides the mode barely moves (|phi| < 0.1) and takes [vortex] modes
+(C7: 3). C2, C5, C6 outputs identical before and after; 29 tests pass. Tower per D59 (EI 4.70e15 N mm2, GAs 1.74e8 N,
+0.210 kg/mm; top flexibility 1.12 mm/kN, of which shear 0.14).
+
+Results (`scripts/selfsupporting.py cases/C7.toml runs/C7-R3.json`), code-literal, no ribs / ribs /3:
+- New mode 1, tower sway with the pipe: 2.71 Hz, vcrit 9.2 m/s, N 3.0e8; Sc 10.7 (the tower mass counts in me):
+  pipe top 13 / 4 mm, pipe stresses below the cut-off, guide forces 1.4V 6 / 2 kN at the top guide.
+- Mode 2, free end: 8.27 Hz (8.79 rigid), vcrit 28.0 m/s, N 1e4, Sc 9.3: y 52 / 17 mm; buckling at the top guide
+  1.25 / 0.42 (rigid guides 2.15 / 0.72); girth weld at 23.99 m Miner 0.43 / 0.016.
+- Mode 3 (12.2 Hz) above 1.25 vm.
+Variants (temporary copies): legs 2350 c/c 1.20 / 0.40; bracing half 0.98 / 0.33; links 5 kN/mm: free end 6.49 Hz,
+N 8.5e4, buckling 0.83 / 0.28 but girth weld Miner 1.05 / 0.04; links 1 kN/mm: modes 2.45, 4.55, 7.34 Hz, buckling
+at most 0.46, flange A bolts Miner 1.31 without ribs (mode 2, 2.3e7 cycles); top 55 kg 1.40 / 0.47; terrain III
+1.08 / 0.36; delta_s 0.018 0.86 / 0.29.
+Not covered: tower members, guides and anchors in fatigue under the sway mode (3e8 cycles at 9 m/s), guide play.

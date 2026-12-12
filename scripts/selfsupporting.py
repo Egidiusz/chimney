@@ -240,15 +240,17 @@ def main(path, out=None, no_delta_a=False, variants=False):
     # --- vortex shedding, method 2
     vortex = []
     lateral = sorted(s.z for s in case.supports if "lateral" in s.restrains)
-    for k, m in enumerate(bend[:2]):
+    for k, m in enumerate(bend[:raw.get("vortex", {}).get("modes", 2)]):  # case [vortex] modes: how many bending modes
         # amplitude at the largest deflection; for a guided pipe (C7) that may be a loop between guides, whose
         # length is h (ANB: the length on which the excitation acts) and whose shape sets gamma_c (table E.9 ANB)
         kmax = int(np.argmax(abs(m.ux)))
         ref = m.ux[kmax]
         phi = m.ux / ref
         me = m.modal_mass / ref ** 2 / np.trapezoid(phi**2, z) * 1000.0
-        lo = max([v for v in lateral if v < z[kmax]], default=z[0])
-        hi = min([v for v in lateral if v > z[kmax]], default=z[-1])
+        # a guide tied to a flexible tower ([tower]) bounds the loop only where the mode barely moves it
+        bounds = [v for v in lateral if abs(phi[int(np.argmin(abs(z - v)))]) < 0.1]
+        lo = max([v for v in bounds if v < z[kmax]], default=z[0])
+        hi = min([v for v in bounds if v > z[kmax]], default=z[-1])
         free_top = hi == z[-1]
         h_loop = (hi - lo) / 1000.0
         b_v = raw.get("vortex", {}).get("b", b_top * 1000.0) / 1000.0  # case [vortex] b overrides the top diameter

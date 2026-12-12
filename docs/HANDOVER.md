@@ -121,7 +121,9 @@ in a 24 m lattice tower (37466-700-001 rev D as built, 37466-032-002 rev 02), gu
 6.03 m with ANB-type ribs (60 x 5 x 490) on the top 3 m. Same family as C1. Case file and docs written (D48-D55,
 PLAN section 11). Site, insulation and temperature given by Jan (D49-D51). S1 and R2 done (LOG): f1 8.79 Hz (M1 agrees),
 vcrit 29.8 m/s; passes only with the ANB rib factor 3 (buckling at the top guide 0.72, 2.15 without), and the result
-hangs on the top mass and damping (top 55 kg instead of 80: 1.06 with ribs). Open:
+hangs on the top mass and damping (top 55 kg instead of 80: 1.06 with ribs). R3 (2026-12-12, D59) adds the tower as an
+equivalent cantilever: tower sway 2.71 Hz (vcrit 9.2 m/s, harmless for the pipe), free end 8.27 Hz; buckling at the top
+guide 1.25 without and 0.42 with rib credit; soft guide frames shift the problem to fatigue (LOG). Open:
 the top mass (detail G), guide drawing 37466-032-160 (play, levels; flange A sits at the middle guide), bolt tightening. Branch
 claude/project-thread-jqhrnu (C6 branch as base).
 C3 (2026-12-11, thread "Check lined 36 m stack"): self-supporting refractory-lined stack, ID 1780, 36.15 m, P265GH,
