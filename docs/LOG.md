@@ -523,3 +523,19 @@ lug stress crosses the welds into the pad (load-carrying Tee joint).
   order as the C2 yardstick (method 2 / 3 still 3 to 5 times too high in terrain II). The ANB rib factor 3 does
   not enter here. Approach 1 is close on average but unsafe for a third of the cases, in line with Lupi.
   Nykøbing (Sc 4.4, measured y/d 0.016) is the outlier at 25-29 times.
+
+## 2026-12-12 DMSM (Lupi, Niemann & Hoeffer 2017) added to the vortex validation (Jan asked to try it)
+
+- `chimney.vortex.dmsm`: eq. (18) with (11) and (17), solved for sigma_y. Reconstructed from the paper (pages
+  358-362 rendered) and checked against its table 3: 88 of 108 values digit for digit, 101 within 0.001, the
+  rest (chimneys 9 and 19, Re 2.6-2.8e5) within 0.002. What table 3 needs, beyond the printed equations: B = 0.1
+  + Iv on C, Kv = 1 - 3 Iv on Ka, sigma_cL linear in Re between 1e5 and 5e5, lock-in 1.25^2 for Sc <= 10, and
+  kp = sqrt 2 (the paper names eq. (13), which does not reproduce the table). Mn = me h / 5 equals Lupi's M1.
+  Tests: five chimneys of table 3 at four Iv each.
+- Validation table regenerated (validation/vortex_fullscale_results.md). Predicted / measured, 23 measured
+  chimneys, geometric mean (range): DMSM Iv 0 1.77 (0.43-11.55), 4 below 1 (5 TNO mod, 15 column, 19
+  Recklinghausen, 27 Varberg); Iv 0.15 0.97 (0.20-6.12), 9 below 1. For Sc < 5: 2.10 (Iv 0) and 1.30 (Iv 0.15),
+  against 3.76 and 3.31 for approach 2 with the ANB changes.
+- Reading: at equal Iv the DMSM roughly halves the approach 2 over-prediction at low Scruton. With Iv 0 it is
+  still conservative for 19 of 23; at Iv 0.15 it is not a design method (unsafe for 9). Not in EN 1991-1-4 or
+  the ANB; any use for C3-C7 is a decision for Jan.

@@ -101,3 +101,5 @@ measured chimneys by a geometric mean of 3.6 (Iv 0) or 2.4 (Iv 0.15), and by 3.3
 or four (Iv 0.15) of 23 under-predict. Approach 1: 1.3 on average but 7 of 23 under-predict. Open: switch
 selfsupporting.py to chimney.vortex; method 1 regression against Rakočević & Popović 2018; whether
 chimney.vortex goes to a wind-actions package in Egidiusz/tools (to propose to Jan).
+DMSM added 2026-12-12 (`chimney.vortex.dmsm`, reproduces Lupi's table 3; LOG): Iv 0 gives 1.77 x the measured
+amplitude on average (2.10 for Sc < 5, 4 of 23 below), Iv 0.15 gives 0.97 (9 of 23 below). Not applied to C3-C7.
