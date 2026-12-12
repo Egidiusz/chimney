@@ -904,3 +904,6 @@ as gap springs (R4a stiffness) with diametral play 0.4, 2 and 4 mm, friction 0.3
 
 2026-12-12: Jan confirms the guide-frame UPN 140 lie flat: R4a base values (13.7 / 30.9 kN/mm) stand; the web-vertical
 variant is dropped. C7 verdict (D58, method 2): buckling at the top guide 1.00 without and 0.34 with the ANB rib factor 3.
+
+2026-12-12: C7 closed by Jan ("leave it there"). Verdict: acceptable as built with the ANB rib credit (buckling 0.34,
+fatigue 0.007); without it at the limit (1.00). Damping above 0.012 (bolted tower) discussed, not computed.
