@@ -11,8 +11,19 @@ Code_Aster, built so that the same case can be rebuilt and compared in Ansys.
 The plan in `docs/PLAN.md` is agreed. Done so far: the case file, the 3D beam model M0 (`chimney.beam`,
 tested against closed-form beam results and against its Code_Aster twin M1, `chimney.aster`, within
 0.35 % on all C1 modes), the wind actions (`chimney.wind`, tested against ANB table 4.8) and run C1-R4
-with the global hand checks. The vortex, flange, guide and fatigue checks are not calibrated against a
+with the global hand checks. The vortex, flange, guide and fatigue checks (also `scripts/selfsupporting.py` for
+C2) are not calibrated against a
 reference yet; see `docs/DECISIONS.md`, "Working assumptions in R4".
+`chimney.vortex` (approaches 1 and 2) is not calibrated: it is compared with 28 measured chimneys in
+`validation/vortex_fullscale_results.md` (approach 2 over-predicts about 2.4 to 3.6 times on average).
+Its calibration (`vortex.calibration_factor`, `validation/vortex_calibration.md`) is a reported sensitivity only (D58; D56 withdrawn) and rests on those 23
+chimneys only (characteristic bias by Scruton band, EN 1990 D.7.2); it gives credit (divide by 1.285) only for Sc 1.5
+to 2.5. The fatigue relaxations of `selfsupporting.py --variants` (Rayleigh amplitudes, wind directions) are review
+assumptions, not EN 1991-1-4. `vortex.annex_g_2026` (EN 1991-1-4:2026 Annex G, comparison only) is not calibrated;
+its turbulence below vcrit 10 m/s (`iu_annex_g`) is our reading of G.5.4, and it is compared with the same chimneys
+in `validation/vortex_annex_g_results.md`.
+`vortex.dmsm` (Damping Modified Spectral Method of Lupi, Niemann & Hoeffer 2017, comparison only) is not in
+any standard and not calibrated: it is checked only against the authors' own table 3.
 
 ## Layout
 

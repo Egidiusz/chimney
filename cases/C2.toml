@@ -1,0 +1,324 @@
+# Case C2: self-supporting stack, inside diameter 2600, 55 m, 1.4307 (304L). Blind validation case (Jan knows the
+# verdict; it is not recorded before the checks are done).
+# Source: layout drawing BR 16174 AA rev 4 (no design data). Units N, mm, MPa, kg; z in mm from the underside of the
+# base plate, which sits at +5000 above the terrain (D24). Values marked "assumed" are not on the drawing.
+
+[case]
+id = "C2"
+documents = ["BR 16174 AA rev 4"]
+arrangement = "self-supporting"
+status = "read from the drawing 2026-12-11"
+
+[basis]                            # docs/DECISIONS.md
+generation = "first"               # D1
+annex = "BE"                       # D2
+reliability_class = 2              # D4
+vortex_method = 2                  # D5
+delta_s = 0.012                    # D22, table F.2: welded steel stack without lining or insulation
+quality_class = "B"                # D10
+design_life = 50                   # years
+gamma_mf = 1.25                    # D18
+
+[site]
+vb0 = 26.0                         # m/s (Jan 2026-12-11)
+terrain = "II"                     # (Jan 2026-12-11)
+z_ground = -5000.0                 # mm, terrain 5 m below the base (D24)
+
+[process]
+flue_gas_temperature = 20.0        # no elevated temperature (Jan)
+corrosion_allowance = 0.0          # (Jan)
+
+[material.pipe]                    # 1.4307, EN 1993-1-4 table 2.1 hot-rolled plate (D60, was D21), 20 C
+grade = "1.4307"
+fy = 200.0
+e = 200000.0
+e_cold = 200000.0
+nu = 0.3
+density = 7900.0
+alpha = 16.0e-6
+
+[cladding]                         # none: bare stainless shell
+insulation = { thickness = 0.0, density = 0.0 }
+sheet = { thickness = 0.0, density = 0.0 }
+
+[ribs]                             # vertical fins 1950 x 235 x 5, 4 per course at 90 deg, courses turned 30 deg (D23)
+z_bottom = 34984.0
+z_top = 55000.0
+projection = 235.0
+vortex_credit = false              # D23, Jan 2026-12-11: no credit until the old Belgian rule is found
+
+[aster]
+# the error norm of the double first bending mode (x, y) varies between runs, 2e-5 to 2e-4 (Sorensen; QZ is worse);
+# accepted because M0 cross-checks every mode (R2)
+veri_mode_seuil = 1e-3
+
+[[support]]
+name = "BASE"
+z = 0.0
+restrains = ["lateral", "vertical", "rotation"]   # base flange on a ring on concrete, taken rigid (D9)
+
+[[flange]]                         # flange pairs; bolts per D26 (grades assumed)
+name = "FLANGE_12"
+z = 14968.0
+bolts = 64
+size = "M36"
+bolt_circle = 2743.0               # OD 2863 - 2 x 60
+grade = "A2-70"                    # assumed (D26)
+
+[[flange]]
+name = "FLANGE_23"
+z = 28984.0
+bolts = 64
+size = "M27"
+bolt_circle = 2735.0               # OD 2855 - 2 x 60
+grade = "A2-70"
+
+[[flange]]
+name = "FLANGE_34"
+z = 42995.0
+bolts = 64
+size = "M24"
+bolt_circle = 2713.0               # OD 2813 - 2 x 50
+grade = "A2-70"
+
+[base]
+anchors = 56
+size = "M48"
+bolt_circle = 2970.0
+grade = "8.8"                      # assumed (D26)
+base_plate = 35.0
+top_ring = 30.0
+gussets = 112                      # assumed (D26), 15 x 250
+gusset_t = 15.0
+
+[chair]                            # M3, base chair model (C2-R4); radii to mid-surfaces, z from the base plate top face
+r_plate_in = 1283.5                # base plate 300 wide, outer edge 268.5 + 15 beyond the shell outside (drawing)
+r_out = 1583.5                     # outer edge of base plate and top ring
+z_ring = 200.0                     # top ring mid-plane: 250 overall - 35 plate - 15 (half of the 30 ring)
+z_top = 2000.0                     # model top (shell 15 mm up to 2.92 m)
+columns = 448                      # mesh columns round the circumference: 4 per gusset bay (112 gussets, D26)
+
+[[station]]
+name = "TOP"
+z = 55000.0
+
+[[segment]]
+z_bottom = 0.0
+z_top = 1461.5
+d_outer = 2630.0
+t = 15.0
+
+[[segment]]
+z_bottom = 1461.5
+z_top = 2923.0
+d_outer = 2630.0
+t = 15.0
+
+[[segment]]
+z_bottom = 2923.0
+z_top = 4923.0
+d_outer = 2624.0
+t = 12.0
+
+[[segment]]
+z_bottom = 4923.0
+z_top = 6923.0
+d_outer = 2624.0
+t = 12.0
+
+[[segment]]
+z_bottom = 6923.0
+z_top = 8923.0
+d_outer = 2624.0
+t = 12.0
+
+[[segment]]
+z_bottom = 8923.0
+z_top = 10923.0
+d_outer = 2624.0
+t = 12.0
+
+[[segment]]
+z_bottom = 10923.0
+z_top = 12923.0
+d_outer = 2620.0
+t = 10.0
+
+[[segment]]
+z_bottom = 12923.0
+z_top = 14968.0
+d_outer = 2620.0
+t = 10.0
+
+[[segment]]
+z_bottom = 14968.0
+z_top = 16968.0
+d_outer = 2620.0
+t = 10.0
+
+[[segment]]
+z_bottom = 16968.0
+z_top = 18968.0
+d_outer = 2620.0
+t = 10.0
+
+[[segment]]
+z_bottom = 18968.0
+z_top = 20968.0
+d_outer = 2616.0
+t = 8.0
+
+[[segment]]
+z_bottom = 20968.0
+z_top = 22968.0
+d_outer = 2616.0
+t = 8.0
+
+[[segment]]
+z_bottom = 22968.0
+z_top = 24968.0
+d_outer = 2616.0
+t = 8.0
+
+[[segment]]
+z_bottom = 24968.0
+z_top = 26968.0
+d_outer = 2616.0
+t = 8.0
+
+[[segment]]
+z_bottom = 26968.0
+z_top = 28984.0
+d_outer = 2612.0
+t = 6.0
+
+[[segment]]
+z_bottom = 28984.0
+z_top = 30984.0
+d_outer = 2612.0
+t = 6.0
+
+[[segment]]
+z_bottom = 30984.0
+z_top = 32984.0
+d_outer = 2612.0
+t = 6.0
+
+[[segment]]
+z_bottom = 32984.0
+z_top = 34984.0
+d_outer = 2610.0
+t = 5.0
+
+[[segment]]
+z_bottom = 34984.0
+z_top = 36984.0
+d_outer = 2610.0
+t = 5.0
+
+[[segment]]
+z_bottom = 36984.0
+z_top = 38984.0
+d_outer = 2610.0
+t = 5.0
+
+[[segment]]
+z_bottom = 38984.0
+z_top = 40984.0
+d_outer = 2610.0
+t = 5.0
+
+[[segment]]
+z_bottom = 40984.0
+z_top = 42995.0
+d_outer = 2610.0
+t = 5.0
+
+[[segment]]
+z_bottom = 42995.0
+z_top = 44995.0
+d_outer = 2610.0
+t = 5.0
+
+[[segment]]
+z_bottom = 44995.0
+z_top = 46995.0
+d_outer = 2610.0
+t = 5.0
+
+[[segment]]
+z_bottom = 46995.0
+z_top = 48995.0
+d_outer = 2610.0
+t = 5.0
+
+[[segment]]
+z_bottom = 48995.0
+z_top = 50995.0
+d_outer = 2610.0
+t = 5.0
+
+[[segment]]
+z_bottom = 50995.0
+z_top = 52995.0
+d_outer = 2610.0
+t = 5.0
+
+[[segment]]
+z_bottom = 52995.0
+z_top = 55000.0
+d_outer = 2610.0
+t = 5.0
+
+[[point_mass]]
+name = "FLANGE_12"
+z = 14968.0
+mass = 681
+[[point_mass]]
+name = "FLANGE_23"
+z = 28984.0
+mass = 494
+[[point_mass]]
+name = "FLANGE_34"
+z = 42995.0
+mass = 335
+[[point_mass]]
+name = "RIBS_1"
+z = 35984.0
+mass = 72.4
+[[point_mass]]
+name = "RIBS_2"
+z = 37984.0
+mass = 72.4
+[[point_mass]]
+name = "RIBS_3"
+z = 39984.0
+mass = 72.4
+[[point_mass]]
+name = "RIBS_4"
+z = 41989.5
+mass = 72.4
+[[point_mass]]
+name = "RIBS_5"
+z = 43995.0
+mass = 72.4
+[[point_mass]]
+name = "RIBS_6"
+z = 45995.0
+mass = 72.4
+[[point_mass]]
+name = "RIBS_7"
+z = 47995.0
+mass = 72.4
+[[point_mass]]
+name = "RIBS_8"
+z = 49995.0
+mass = 72.4
+[[point_mass]]
+name = "RIBS_9"
+z = 51995.0
+mass = 72.4
+[[point_mass]]
+name = "RIBS_10"
+z = 53997.5
+mass = 72.4

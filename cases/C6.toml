@@ -1,0 +1,387 @@
+# Case C6: self-supporting flare stack, 42.365 m on a 2.15 m concrete plinth, cone base D3436, S235JR.
+# Source: calculation note RN-13-089-001 rev 0 (2013) only; reference drawing TC29286AA not in hand. Units N, mm, MPa,
+# kg; z in mm from the top of the plinth (stack level = drawing level - 2150). Geometry read off the note's tables
+# (section list, wind table, mass table of section V), levels to about 0.5 m. Nominal thicknesses, as the note does for masses and modes.
+[case]
+id = "C6"
+documents = ["RN-13-089-001 rev 0"]
+arrangement = "self-supporting"
+status = "built from the calculation note 2026-12-11 for the review (Jan agreed R1-R3)"
+
+[basis]
+generation = "first"
+annex = "BE"
+reliability_class = 2
+vortex_method = 2
+delta_s = 0.012                    # table F.2, welded steel stack, no lining or insulation (as the note)
+quality_class = "B"
+design_life = 30                   # years, as the note
+gamma_mf = 1.25                    # D18 practice; the note uses 1.00
+
+[site]
+vb0 = 26.0                         # as the note
+terrain = "II"                     # as the note
+z_ground = -2150.0                 # top of the 2.15 m plinth above grade (the note's h = 2.15 + 42.365)
+
+[process]
+flue_gas_temperature = 20.0
+corrosion_allowance = 0.0
+
+[material.pipe]                    # S235JR; density 7850 x 1.05 for welds and attachments, as the note
+grade = "S235JR"
+fy = 235.0
+e = 210000.0
+e_cold = 210000.0
+nu = 0.3
+density = 8242.5
+alpha = 12.0e-6
+
+[cladding]
+insulation = { thickness = 0.0, density = 0.0 }
+sheet = { thickness = 0.0, density = 0.0 }
+
+[vortex]
+b = 1020.0                         # reference width as the note: the D920 tip is shorter than 6 b
+
+[ribs]                             # vertical ribs ("vortexbrekers"), b 1.20 and cf 1.40 in the note's wind table
+z_bottom = 28100.0
+z_top = 40100.0
+vortex_credit = false
+
+[[support]]
+name = "BASE"
+z = 0.0
+restrains = ["lateral", "vertical", "rotation"]
+
+[[flange]]                         # note XI.2: flange 35 mm, 28 x M30 8.8 on 1199, drawing level +22580
+name = "FLANGE"
+z = 20430.0
+bolts = 28
+size = "M30"
+bolt_circle = 1199.0
+grade = "8.8"
+
+[base]                             # note XI.1: 36 x M42 4.6 on 3800, chair plates 30 mm
+anchors = 36
+size = "M42"
+bolt_circle = 3800.0
+grade = "4.6"
+base_plate = 30.0
+top_ring = 30.0
+gussets = 36
+gusset_t = 20.0
+
+[[station]]
+name = "TOP"
+z = 42365.0
+
+[[point_mass]]
+name = "PLATFORM_1"
+z = 4850.0
+mass = 512.0
+
+[[point_mass]]
+name = "PLATFORM_2"
+z = 10850.0
+mass = 512.0
+
+[[point_mass]]
+name = "PLATFORM_3"
+z = 16850.0
+mass = 931.0
+
+[[point_mass]]
+name = "PLATFORM_4"
+z = 22850.0
+mass = 465.0
+
+[[point_mass]]
+name = "PLATFORM_5"
+z = 28850.0
+mass = 465.0
+
+[[point_mass]]
+name = "PLATFORM_6"
+z = 34850.0
+mass = 931.0
+
+[[point_mass]]
+name = "PLATFORM_7"
+z = 38820.0
+mass = 931.0
+
+[[point_mass]]
+name = "LADDER_1"
+z = 500.0
+mass = 35.0
+
+[[point_mass]]
+name = "LADDER_2"
+z = 1500.0
+mass = 35.0
+
+[[point_mass]]
+name = "LADDER_3"
+z = 2500.0
+mass = 35.0
+
+[[point_mass]]
+name = "LADDER_4"
+z = 3500.0
+mass = 35.0
+
+[[point_mass]]
+name = "LADDER_5"
+z = 4500.0
+mass = 35.0
+
+[[point_mass]]
+name = "LADDER_6"
+z = 5500.0
+mass = 35.0
+
+[[point_mass]]
+name = "LADDER_7"
+z = 6500.0
+mass = 35.0
+
+[[point_mass]]
+name = "LADDER_8"
+z = 7500.0
+mass = 35.0
+
+[[point_mass]]
+name = "LADDER_9"
+z = 8500.0
+mass = 35.0
+
+[[point_mass]]
+name = "LADDER_10"
+z = 9500.0
+mass = 35.0
+
+[[point_mass]]
+name = "LADDER_11"
+z = 10500.0
+mass = 35.0
+
+[[point_mass]]
+name = "LADDER_12"
+z = 11500.0
+mass = 35.0
+
+[[point_mass]]
+name = "LADDER_13"
+z = 12500.0
+mass = 35.0
+
+[[point_mass]]
+name = "LADDER_14"
+z = 13500.0
+mass = 35.0
+
+[[point_mass]]
+name = "LADDER_15"
+z = 14500.0
+mass = 35.0
+
+[[point_mass]]
+name = "LADDER_16"
+z = 15500.0
+mass = 35.0
+
+[[point_mass]]
+name = "LADDER_17"
+z = 16500.0
+mass = 35.0
+
+[[point_mass]]
+name = "LADDER_18"
+z = 17500.0
+mass = 35.0
+
+[[point_mass]]
+name = "LADDER_19"
+z = 18500.0
+mass = 35.0
+
+[[point_mass]]
+name = "LADDER_20"
+z = 19500.0
+mass = 35.0
+
+[[point_mass]]
+name = "LADDER_21"
+z = 20500.0
+mass = 35.0
+
+[[point_mass]]
+name = "LADDER_22"
+z = 21500.0
+mass = 35.0
+
+[[point_mass]]
+name = "LADDER_23"
+z = 22500.0
+mass = 35.0
+
+[[point_mass]]
+name = "LADDER_24"
+z = 23500.0
+mass = 35.0
+
+[[point_mass]]
+name = "LADDER_25"
+z = 24500.0
+mass = 35.0
+
+[[point_mass]]
+name = "LADDER_26"
+z = 25500.0
+mass = 35.0
+
+[[point_mass]]
+name = "LADDER_27"
+z = 26500.0
+mass = 35.0
+
+[[point_mass]]
+name = "LADDER_28"
+z = 27500.0
+mass = 35.0
+
+[[point_mass]]
+name = "LADDER_29"
+z = 28500.0
+mass = 35.0
+
+[[point_mass]]
+name = "LADDER_30"
+z = 29500.0
+mass = 35.0
+
+[[point_mass]]
+name = "LADDER_31"
+z = 30500.0
+mass = 35.0
+
+[[point_mass]]
+name = "LADDER_32"
+z = 31500.0
+mass = 35.0
+
+[[point_mass]]
+name = "LADDER_33"
+z = 32500.0
+mass = 35.0
+
+[[point_mass]]
+name = "LADDER_34"
+z = 33500.0
+mass = 35.0
+
+[[point_mass]]
+name = "LADDER_35"
+z = 34500.0
+mass = 35.0
+
+[[point_mass]]
+name = "LADDER_36"
+z = 35500.0
+mass = 35.0
+
+[[point_mass]]
+name = "LADDER_37"
+z = 36500.0
+mass = 35.0
+
+[[point_mass]]
+name = "LADDER_38"
+z = 37500.0
+mass = 35.0
+
+[[point_mass]]
+name = "LADDER_39"
+z = 38500.0
+mass = 35.0
+
+[[point_mass]]
+name = "LADDER_40"
+z = 39500.0
+mass = 35.0
+
+[[point_mass]]
+name = "LADDER_41"
+z = 40500.0
+mass = 35.0
+
+[[point_mass]]
+name = "LADDER_42"
+z = 41500.0
+mass = 35.0
+
+[[segment]]
+z_bottom = 0.0
+z_top = 1080.0
+d_outer = 3436.0
+t = 15.0
+
+[[segment]]
+z_bottom = 1080.0
+z_top = 2160.0
+d_outer = 3050.0
+t = 15.0
+
+[[segment]]
+z_bottom = 2160.0
+z_top = 3240.0
+d_outer = 2663.0
+t = 15.0
+
+[[segment]]
+z_bottom = 3240.0
+z_top = 4320.0
+d_outer = 2276.0
+t = 15.0
+
+[[segment]]
+z_bottom = 4320.0
+z_top = 5400.0
+d_outer = 1890.0
+t = 15.0
+
+[[segment]]
+z_bottom = 5400.0
+z_top = 17100.0
+d_outer = 1530.0
+t = 15.0
+
+[[segment]]
+z_bottom = 17100.0
+z_top = 20430.0
+d_outer = 1030.0
+t = 15.0
+
+[[segment]]
+z_bottom = 20430.0
+z_top = 23100.0
+d_outer = 1030.0
+t = 15.0
+
+[[segment]]
+z_bottom = 23100.0
+z_top = 28100.0
+d_outer = 1024.0
+t = 12.0
+
+[[segment]]
+z_bottom = 28100.0
+z_top = 40100.0
+d_outer = 1020.0
+t = 10.0
+
+[[segment]]
+z_bottom = 40100.0
+z_top = 42365.0
+d_outer = 920.0
+t = 10.0

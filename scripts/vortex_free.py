@@ -38,7 +38,7 @@ def constants(re):
 
 
 def amplitude(case, contacts, site, years=50.0):
-    c = dataclasses.replace(case, supports=tuple(s for s in case.supports if s.name == "SUPPORT_B" or s.name in contacts))
+    c = dataclasses.replace(case, supports=tuple(s for s in case.supports if not s.name.startswith("GUIDE") or s.name in contacts))
     m = beam.build(c)
     mode = [x for x in beam.modes(m, 6) if x.kind != "axial/torsion"][0]
     phi = np.hypot(mode.ux, mode.uy)

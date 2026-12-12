@@ -91,14 +91,25 @@ class Case:
         return self.segment_at(z).d_outer + 2.0 * (self.insulation[0] + self.sheet[0])
 
     def nonstructural_mass(self, z: float) -> float:
-        """Insulation and cladding sheet in kg per mm of height."""
-        d = self.segment_at(z).d_outer
+        """Insulation, cladding sheet, inner lining and attachments in kg per mm of height.
+
+        The inner lining ([lining] thickness, density) sits inside the steel and adds mass only (no stiffness, no
+        aerodynamic effect); [lining] mass_per_m adds a mass per metre directly (a given lining mass).
+        [attachments] mass_per_m (kg/m) is spread over the height (ladder, platforms)."""
+        seg = self.segment_at(z)
+        d = seg.d_outer
+        lin = self.raw.get("lining", {})
+        d_in = d - 2 * seg.t
+        tl = lin.get("thickness", 0.0)
+        m_lin = math.pi / 4.0 * (d_in**2 - (d_in - 2 * tl) ** 2) * lin.get("density", 0.0) * 1e-9
+        m_lin += lin.get("mass_per_m", 0.0) * 1e-3
+        m_att = self.raw.get("attachments", {}).get("mass_per_m", 0.0) * 1e-3
         ti, rho_i = self.insulation
         ts, rho_s = self.sheet
         d_ins = d + 2 * ti
         m_ins = math.pi / 4.0 * (d_ins**2 - d**2) * rho_i * 1e-9
         m_sheet = math.pi * (d_ins + ts) * ts * rho_s * 1e-9
-        return m_ins + m_sheet
+        return m_ins + m_sheet + m_lin + m_att
 
     def pipe_mass(self, z: float) -> float:
         """Steel of the pipe in kg per mm of height."""

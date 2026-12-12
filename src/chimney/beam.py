@@ -11,6 +11,12 @@ and rad. Units N, mm, kg; frequencies in Hz.
   rigid mass whose centroid sits at r = (ex, ey, h) from the top node, so that it couples bending, torsion
   and axial motion exactly as an eccentric mass does.
 - Supports: "lateral" holds ux and uy, "vertical" holds uz and the torsion rz, "rotation" holds rx and ry.
+- Tower (optional case [tower], C7): the carrying lattice tower as an equivalent Timoshenko cantilever (EI from the
+  legs, shear stiffness from the bracing), fixed at its base, with its own mass, appended after the pipe nodes. The
+  guides named in [tower] links are then not fixed but tie the pipe's ux, uy to the tower node at the same level by
+  a spring k_link (N/mm), or k_link_x and k_link_y per direction. Mode shapes and static results are cut to the pipe nodes (the full vectors stay in
+  Mode.shape for inertia loads); the link forces are reported as the guide reactions. Not calibrated: the tower
+  equivalent beam has no reference result yet.
 
 Static loads are nodal: distributed loads are lumped to the nodes, which with elements of at most 250 mm gives
 section forces at the nodes to well within the accuracy of the loads. Tested against closed-form beam results
@@ -119,6 +125,8 @@ class Model:
     total_mass: float  # kg
     elements: list  # (stiffness 12 x 12, length) per element
     elbow: tuple[float, tuple[float, float, float]] | None  # mass and offset from the top node
+    n_pipe: int | None = None  # pipe nodes when a tower is appended (case [tower]); None without a tower
+    links: tuple = ()  # (pipe node, tower node, k_link N/mm) per guide tied to the tower
 
 
 def build(case: Case, cold: bool = False, max_element: float = MAX_ELEMENT) -> Model:
@@ -154,31 +162,82 @@ def build(case: Case, cold: bool = False, max_element: float = MAX_ELEMENT) -> M
         M[np.ix_(top, top)] += rigid_mass(mass, r)
         total += mass
         elbow = (mass, r)
+    tower = case.raw.get("tower")
+    linked = set(tower["links"]) if tower else set()
     fixed = []
     for s in case.supports:
         k = NDOF * int(np.argmin(abs(z - s.z)))
-        if "lateral" in s.restrains:
+        if "lateral" in s.restrains and s.name not in linked:
             fixed += [k, k + 1]
         if "vertical" in s.restrains:
             fixed += [k + 2, k + 5]
         if "rotation" in s.restrains:
             fixed += [k + 3, k + 4]
-    return Model(z, K, M, np.array(sorted(fixed)), total, elements, elbow)
+    if not tower:
+        return Model(z, K, M, np.array(sorted(fixed)), total, elements, elbow)
+    return _append_tower(case, tower, z, K, M, fixed, total, elements, elbow)
+
+
+def _append_tower(case, tower, z, K, M, fixed, total, elements, elbow):
+    """Tower nodes at the pipe levels up to the tower top, Timoshenko bending in x-z and y-z, base fixed."""
+    n = len(z)
+    zt = z[z <= tower["z_top"] + 1e-6]
+    if tower.get("z_base", 0.0) < zt[0] - 1e-6:  # tower base below the pipe base (C7: 310 mm)
+        zt = np.concatenate(([tower["z_base"]], zt))
+    nt = len(zt)
+    N = NDOF * (n + nt)
+    K2, M2 = np.zeros((N, N)), np.zeros((N, N))
+    K2[:NDOF * n, :NDOF * n], M2[:NDOF * n, :NDOF * n] = K, M
+    off = NDOF * n
+    for i in range(nt - 1):
+        L = zt[i + 1] - zt[i]
+        kb = bending_stiffness(tower["ei"], tower["gas"], L)
+        mb = bending_mass(tower["mass_per_mm"], 0.0, L)
+        for dofs, signs in (([0, 4, 6, 10], [1, 1, 1, 1]), ([1, 3, 7, 9], [1, -1, 1, -1])):
+            t = np.diag(signs)
+            g = [off + NDOF * i + d for d in dofs]
+            K2[np.ix_(g, g)] += t @ kb @ t
+            M2[np.ix_(g, g)] += t @ mb @ t
+        total += tower["mass_per_mm"] * L
+    for pm in tower.get("point_mass", ()):
+        k = off + NDOF * int(np.argmin(abs(zt - pm["z"])))
+        M2[k, k] += pm["mass"]
+        M2[k + 1, k + 1] += pm["mass"]
+        total += pm["mass"]
+    for i in range(nt):  # axial and torsion of the tower not modelled; base fixed
+        fixed += [off + NDOF * i + 2, off + NDOF * i + 5]
+    fixed += [off, off + 1, off + 3, off + 4]
+    links = []
+    kl = tower.get("k_link", 1e7)
+    kxy = (tower.get("k_link_x", kl), tower.get("k_link_y", kl))  # N/mm per direction (C7-R4a), default k_link
+    for s in case.supports:
+        if s.name in tower["links"]:
+            p, t = int(np.argmin(abs(z - s.z))), int(np.argmin(abs(zt - s.z)))
+            for d in (0, 1):
+                kl = kxy[d]
+                a, b = NDOF * p + d, off + NDOF * t + d
+                K2[a, a] += kl
+                K2[b, b] += kl
+                K2[a, b] -= kl
+                K2[b, a] -= kl
+            links.append((p, t, kxy))
+    return Model(z, K2, M2, np.array(sorted(set(fixed))), total, elements, elbow, n, tuple(links))
 
 
 @dataclass
 class Mode:
     frequency: float  # Hz
-    shape: np.ndarray  # (nodes, 6), normalised to 1 on the largest translation
+    shape: np.ndarray  # (nodes, 6), normalised to 1 on the largest translation (with a tower: pipe and tower nodes)
     modal_mass: float  # kg, for the shape as normalised
+    n_pipe: int | None = None  # with a tower: ux, uy are the pipe nodes only
 
     @property
     def ux(self):
-        return self.shape[:, 0]
+        return self.shape[:self.n_pipe, 0]
 
     @property
     def uy(self):
-        return self.shape[:, 1]
+        return self.shape[:self.n_pipe, 1]
 
     @property
     def kind(self) -> str:
@@ -206,11 +265,11 @@ def modes(model: Model, count: int = 12) -> list[Mode]:
         full = np.zeros(model.K.shape[0])
         full[free] = x[:, j]
         shape = full.reshape(-1, NDOF)
-        trans = shape[:, :3]
+        trans = shape[:model.n_pipe, :3]  # normalised on the pipe
         k = np.unravel_index(np.argmax(abs(trans)), trans.shape)
         full /= trans[k]
         out.append(Mode(float(np.sqrt(1000.0 * w2[j]) / (2 * np.pi)), full.reshape(-1, NDOF).copy(),
-                        float(full @ model.M @ full)))
+                        float(full @ model.M @ full), model.n_pipe))
     return out
 
 
@@ -239,12 +298,19 @@ class Static:
 
 def solve(model: Model, loads: np.ndarray) -> Static:
     """Solve K u = F for nodal loads (nodes, 6) in N and N mm."""
-    F = np.asarray(loads, dtype=float).reshape(-1)
+    F = np.zeros(model.K.shape[0])
+    f_in = np.asarray(loads, dtype=float).reshape(-1)
+    F[:len(f_in)] = f_in  # pipe loads only, or a full vector (inertia loads with a tower)
     free = _free(model)
     u = np.zeros_like(F)
     u[free] = np.linalg.solve(model.K[np.ix_(free, free)], F[free])
     reactions = (model.K @ u - F).reshape(-1, NDOF)
     n = len(model.z)
+    if model.n_pipe is not None:  # guide reactions = link forces on the pipe (as a support reaction)
+        ur = u.reshape(-1, NDOF)
+        reactions = reactions[:n].copy()
+        for p, t, kxy in model.links:
+            reactions[p, :2] = -np.asarray(kxy) * (ur[p, :2] - ur[n + t, :2])
     sec = np.zeros((n, 6))
     for i, (ke, _) in enumerate(model.elements):
         f = ke @ u[NDOF * i:NDOF * i + 12]
@@ -253,5 +319,5 @@ def solve(model: Model, loads: np.ndarray) -> Static:
         sec[i] = -f[:6]
         if i == n - 2:
             sec[n - 1] = f[6:]
-    return Static(model.z, u.reshape(-1, NDOF), reactions, sec[:, 2], sec[:, 0], sec[:, 1], sec[:, 3], sec[:, 4],
+    return Static(model.z, u.reshape(-1, NDOF)[:n], reactions, sec[:, 2], sec[:, 0], sec[:, 1], sec[:, 3], sec[:, 4],
                   sec[:, 5])

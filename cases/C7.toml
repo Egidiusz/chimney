@@ -1,0 +1,175 @@
+# Case C7: flue pipe Ø609.6 x 6.35 (24" Sch 10S, TP304L) standing on its base inside a lattice tower.
+# Sources: drawings 37466-700-001 rev D ("as built", 2026-11-27) and 37466-032-002 rev 02 (tower). The guide drawing
+# 37466-032-160 is not in hand. Units N, mm, MPa, kg; z in mm from the underside of the pipe base plate, taken at the
+# 310 mm above the tower base (Jan, 2026-12-12). Values marked (?) are read off the drawing scale or assumed; see docs/CASES.md.
+# Read 2026-12-11; nothing has been run on this file (check list and run list proposed in docs/PLAN.md section 11).
+
+girth_weld = [11988.0, 23991.0]    # detail E butt welds between spools (the second at the top guide)
+
+[case]
+id = "C7"
+documents = ["37466-700-001 rev D", "37466-032-002 rev 02"]
+arrangement = "supported"          # stands on its base plate, guided laterally by the tower at three levels
+status = "read, not run"
+
+[basis]                            # docs/DECISIONS.md; C7 proposals D48-D55 are not agreed
+generation = "first"               # D1
+annex = "BE"                       # D2
+reliability_class = 2              # D4
+vortex_method = 2                  # D5
+delta_s = 0.012                    # D50: table F.2 welded, no lining or insulation (no insulation: Jan)
+quality_class = "B"                # D10
+design_life = 50                   # years (?)
+gamma_mf = 1.25                    # D18 practice
+
+[site]                             # D49 (Jan 2026-12-11)
+vb0 = 25.0                         # m/s (Jan)
+terrain = "II"                     # (Jan)
+z_ground = -310.0                  # pipe BOS 310 above tower BOS (Jan), tower BOS taken at grade
+
+[process]                          # D51 (Jan 2026-12-11: room temperature for now); water outlets suggest a wet flue
+flue_gas_temperature = 20.0        # room temperature for now (Jan); changes E and fy of 304L when given
+corrosion_allowance = 0.0
+
+[material.pipe]                    # D48 (proposed): A312 TP304L welded tube; plates 1.4307
+grade = "TP304L"
+fy = 170.0                         # ASTM A312 minimum for TP304L; EN 10088 1.4307 plate is 200 (hot rolled)
+e = 200000.0                       # EN 1993-1-4 at 20 C; at the flue gas temperature once given
+e_cold = 200000.0
+nu = 0.3
+density = 7900.0
+alpha = 16.0e-6
+
+[[segment]]                        # one cross-section; five spools 5985/6003/6000/6003/5985 plus the 15 mm base plate
+z_bottom = 0.0                     # base plate 15 mm included in the length
+z_top = 30006.0
+d_outer = 609.6
+t = 6.35
+
+[cladding]                         # none: bare stainless shell (Jan 2026-12-11)
+insulation = { thickness = 0.0, density = 0.0 }
+sheet = { thickness = 0.0, density = 0.0 }
+
+[ribs]                             # pos 22: flats 60 x 5 x 490, 24 off: 6 rows of 4 at 90 deg, rows turned 30 deg (V1-V3)
+z_bottom = 26600.0                 # (?) rows at 400 + 5 x 500 from the top on 700-001
+z_top = 29600.0                    # (?)
+projection = 60.0                  # 0.098 b (ANB figure E.7: 0.09 b)
+segment_length = 490.0             # 0.80 b (ANB: 0.75 b to 0.9 b)
+vortex_credit = false              # D52 (proposed): both reported, without credit and with the ANB factor 3
+
+[[support]]
+name = "BASE"
+z = 0.0
+restrains = ["lateral", "vertical"]   # plate 800 x 800 x 15 (pos 14) on 4 x M20 A4-70 (pos 18); rotation: D53
+
+[[support]]                        # tower levels B-B, C-C and TOP on 37466-032-002, two guides per level (pos 4, 6 off: 37466-032-160, saddle R305, play 0.4 mm nominal)
+name = "GUIDE_1"
+z = 11670.0                        # tower splice 11 980 above tower BOS; pipe BOS 310 above tower BOS (Jan)
+restrains = ["lateral"]
+friction = 0.3
+
+[[support]]
+name = "GUIDE_2"
+z = 17650.0                        # (?) mid frame 17 960 - 310; flange A 338 mm above, clear of the saddle
+restrains = ["lateral"]
+friction = 0.3
+
+[[support]]
+name = "GUIDE_3"
+z = 23670.0                        # tower top 23 980 - 310; the pipe stands free 6.34 m above it
+restrains = ["lateral"]
+friction = 0.3
+
+[[flange]]                         # EN 1092-1 type 01A DN600 PN10, 1.4307, PTFE gasket 3 mm
+name = "FLANGE_B"
+z = 5985.0
+bolts = 20
+size = "M27"
+grade = "A2-70"                    # threaded rods pos 17
+bolt_circle = 725.0                # EN 1092-1 DN600 PN10
+preload = false                    # D54 (proposed): no tightening torque on the drawing
+
+[[flange]]
+name = "FLANGE_A"
+z = 17988.0
+bolts = 20
+size = "M27"
+grade = "A2-70"
+bolt_circle = 725.0
+preload = false
+
+[[point_mass]]
+name = "BASE_PLATE"                # pos 14
+z = 0.0
+mass = 59.0
+
+[[point_mass]]
+name = "DOOR"                      # pos 1 maintenance door with frame pos 15 (?)
+z = 485.0
+mass = 33.0
+
+[[point_mass]]
+name = "INLET"                     # pos 10, 11 inlet branch and plate (?)
+z = 1200.0
+mass = 70.0
+
+[[point_mass]]
+name = "FLANGE_B"                  # flange pair, 20 rods, gasket
+z = 5985.0
+mass = 125.0
+
+[[point_mass]]
+name = "PORTS"                     # sampling ports X2-X4 (pos 6-9, 25-28, 36)
+z = 7200.0
+mass = 25.0
+
+[[point_mass]]
+name = "FLANGE_A"
+z = 17988.0
+mass = 125.0
+
+[[point_mass]]
+name = "TOP"                       # top flange pos 34 only; detail G items are for erection only (Jan 2026-12-12)
+z = 30006.0
+mass = 54.3
+
+[[point_mass]]
+name = "RIBS"                      # pos 22, 24 x 1.2 kg spread over the rib zone (lumped)
+z = 28100.0
+mass = 29.0
+
+[[station]]
+name = "BASE"
+z = 15.0
+[[station]]
+name = "FLANGE_B"
+z = 5985.0
+[[station]]
+name = "FLANGE_A"
+z = 17988.0
+[[station]]
+name = "TOWER_TOP"
+z = 23670.0
+[[station]]
+name = "TOP"
+z = 30006.0
+
+[vortex]
+modes = 3                          # with the tower: sway, free end, and the next mode (D55)
+
+[tower]                            # 37466-032-002 as an equivalent cantilever, base fixed (D59); not calibrated
+z_top = 23670.0                    # in pipe levels (tower BOS at -310, Jan 2026-12-12)
+z_base = -310.0
+ei = 4.699e15                      # N mm2: 4 legs SHS 150x150x6.3 (A 3580) at 2500 c/c, E 210 000: E 4 A (a/2)^2
+gas = 1.735e8                      # N: 2 faces, one diagonal SHS 80x80x4.5 (A 1310) per 2995 panel: E Ad a^2 h / d^3
+mass_per_mm = 0.2103               # kg/mm: BOM 6512 kg less platform, pipe supports, anchors and lifting eyes
+links = ["GUIDE_1", "GUIDE_2", "GUIDE_3"]
+k_link = 1.0e7                     # N/mm: rigid, as R3 (kept as the default for the y-less cases)
+k_link_x = 13700.0                 # N/mm: C7-R4a, flat UPN 140 (confirmed by Jan 2026-12-12), pinned joints, east guide (the softer)
+k_link_y = 30900.0                 # N/mm: C7-R4a, both saddles with the wedge component
+point_mass = [
+  { z = 5690.0, mass = 1229.0 },   # sampling platform 37466-032-003
+  { z = 11670.0, mass = 52.0 },    # two pipe supports 37466-032-160 per guide level
+  { z = 17650.0, mass = 52.0 },
+  { z = 23670.0, mass = 93.0 },    # two pipe supports and four lifting eyes
+]
