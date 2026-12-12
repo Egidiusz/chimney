@@ -317,6 +317,13 @@ Recommendations are Claude's; nothing is decided until Jan answers.
 - **D54. Flanges.** Bolts not preloaded (no torque on the drawing, PTFE gasket): full stress range in the bolts (D46).
 - **D55. Vortex modes.** Method 2 on every mode up to vcrit 1.25 vm: the free-end mode and the span modes between
   guides, all cycles in one plane.
+
+- **D56. Vortex method: calibration and fatigue relaxations (Jan, 2026-12-12; all cases).** Standard method from now:
+  approach 2 with the ANB as before (code row kept), amplitude divided by max(1, lambda_k), the characteristic (5 %,
+  EN 1990 D.7.2) bias by Scruton band on 23 measured chimneys (`vortex.calibration_factor`: 1.285 for Sc 1.5-2.5,
+  1 otherwise); fatigue with Rayleigh amplitudes (rms y_max / kp) where kp > 2 and Miner x 0.7 for wind directions.
+  Rib factor 3 reported beside it (D52). The char95 warning (Sc >= 2.5, lambda_k < 1) stays in the output.
+
 ## Case C3 (open, proposed 2026-12-11)
 
 Recommendations are Claude's; nothing is decided until Jan answers. Numbered from D28 because D21 is used

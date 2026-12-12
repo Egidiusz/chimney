@@ -5,6 +5,12 @@ Newest first. One entry per session or run: date, what was done, what it gave, w
 
 
 
+## 2026-12-12 D56: calibration and fatigue relaxations agreed
+
+Jan agreed the calibrated amplitude and fatigue variants A and B as the standard method (D56). selfsupporting.py
+now reports the variants by default (`--no-variants` for the code rows only). No rerun needed: the verdicts of
+2026-12-11 below stand.
+
 ## 2026-12-11 C3, C5, C6, C7 rerun with the calibrated vortex amplitude (run list agreed by Jan)
 
 Branch claude/project-thread-6uj88t = C7 branch (C5, C6, C7 tooling) + C3 branch + vortex validation branch.

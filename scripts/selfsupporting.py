@@ -3,8 +3,8 @@
 python scripts/selfsupporting.py cases/C2.toml [runs/C2-R3.json] [--no-delta-a]
 
 --no-delta-a: cs cd with the structural damping only, as figure D.3 ANB was drawn (delta = 0.012); sensitivity.
---variants: vortex verdicts also for the calibrated amplitude and the two fatigue relaxations of the conservatism
-review (function vortex_variants), each without and with the ANB rib factor 3.
+Vortex verdicts are also given for the calibrated amplitude and the two fatigue relaxations (D56, the standard
+method; function vortex_variants), each without and with the ANB rib factor 3; --no-variants gives the code rows only.
 
 Wind (EN 1991-1-4 with NBN EN 1991-1-4 ANB:2010): qp from z above the terrain (case [site] z_ground); cf,0 of figure
 7.28 on the outer diameter with psi_lambda = 1; cf = 1.4 in the rib zone (ANB E.1.6 (1)); cs cd by Annex B procedure 1
@@ -450,4 +450,4 @@ def main(path, out=None, no_delta_a=False, variants=False):
 
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    main(*args, no_delta_a="--no-delta-a" in sys.argv, variants="--variants" in sys.argv)
+    main(*args, no_delta_a="--no-delta-a" in sys.argv, variants="--no-variants" not in sys.argv)
