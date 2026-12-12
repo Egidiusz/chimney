@@ -4,6 +4,33 @@ Newest first. One entry per session or run: date, what was done, what it gave, w
 
 
 
+## 2026-12-12, Annex G (EN 1991-1-4:2026) validation and C3-C7 reruns (agreed by Jan)
+
+- `chimney.vortex.annex_g_2026` (G.5.5.2, figure G.5 St(Re), table G.4, le = int(phi^2)) and `iu_annex_g` (our
+  reading of G.5.4: Iu = 0 below vcrit 10 m/s, site Iu above 15 m/s); two hand calculations in tests/test_vortex.py.
+  29 tests pass.
+- Validation (scripts/validate_annex_g.py, validation/vortex_annex_g_results.md), 23 chimneys: with the G.5.4
+  reading geo. mean bias 3.06, 1 under-predicted (ANB approach 2: 2.43, 4); with Iu 0.15 throughout 1.85, 5 under,
+  0.61 at Sc 5-20.
+- Reruns (scripts/vortex_reruns.py, variants G2026, G2026+A+B, G2026 site Iu in docs/vortex-reruns.md; code rows
+  unchanged): C5 fails under both; C7 passes without ribs under Annex G (buckling 0.74, vcrit 26.6 m/s);
+  C3 light and C6 (vcrit 5-10 m/s) fail even with ribs if Iu = 0 below 10 m/s, and are no worse than D56 with the
+  site Iu. Write-up: docs/EN1991-1-4-2026-annexG.md. Jan: stay with the first generation (D57); D1 unchanged; D56 withdrawn by D58 (other thread).
+
+## 2026-12-12, second-generation EN 1991-1-4 (desk study, no run)
+
+- EN 1991-1-4:2026 is published by CEN (formal vote ended 10 Dec 2025; national versions such as SS-EN
+  1991-1-4:2026 approved 25 Mar 2026). EN 1991-1-4:2005 is to be withdrawn by 30 Mar 2028 at the latest.
+  An amendment prA1:2026 was at enquiry from 16 Aug to 15 Oct 2026, and it covers the across-wind annex.
+- Vortex shedding has moved to informative Annex G (across-wind dynamic and aeroelastic response of slender
+  structures). The 2024 draft called it Annex H. Its symbol list still has Sc, Ka, aerodynamic damping,
+  y_max at v_crit, the number of vortex cycles N and the ovalling frequency.
+- Annex G then read from NEN-EN 1991-1-4:2026 in NEN Connect on Jan's screen (G.1-G.5.8, E.10, table H.4).
+  Comparison in docs/EN1991-1-4-2026-annexG.md. One spectral method (approach 2 form); St 0.20 to 0.25
+  (was 0.18); Cc halved; h replaced by l_e (equivalent to the ANB gamma_c); Iu tied to vcrit (low
+  turbulence below ~10 m/s); N, kp, Ka(Iu), aL, damping unchanged; no credit for devices.
+  Inferred: amplitude about 0.4 x ANB at high Sc, little change in lock-in. No run; the Belgian
+  NBN 2026 version and ANB were not found, so D1 stands. prA1 not read.
 
 ## 2026-12-12 D58: back to code-literal vortex verdicts (supersedes D56)
 

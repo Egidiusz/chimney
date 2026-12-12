@@ -37,6 +37,7 @@ import numpy as np
 from chimney import beam, loads, shell, vortex, wind
 from chimney.case import load
 from chimney.result import Check
+from chimney.vortex import annex_g_2026, iu_annex_g
 
 GAMMA_G, GAMMA_Q = 1.1, 1.4  # EN 1993-3-2 table A.2, class 2
 K_ROUGH = 0.05  # mm, table 7.13 "bright steel"; pickled stainless sheet taken as such (assumption)
@@ -105,7 +106,10 @@ def vortex_variants(vortex_rows, vortex_static, fatigue, course_node, parts, bol
                Scruton band of the mode (chimney.vortex.calibration_factor); same as code where lambda_k < 1;
     cal+A      cal, fatigue with Rayleigh amplitudes (rms y_max / kp) where kp > 2 (review assumption A);
     cal+A+B    cal+A, Miner x DIRECTION_FACTOR (review assumption B);
-    char95     amplitude / lambda_k where lambda_k < 1 (the 95 % level taken literally: larger than code); warning.
+    char95     amplitude / lambda_k where lambda_k < 1 (the 95 % level taken literally: larger than code); warning;
+    G2026      EN 1991-1-4:2026 Annex G (vortex.annex_g_2026, own vcrit, N and g_R), comparison only (D1);
+    G2026+A+B  G2026 with the D56 fatigue relaxations A (Rayleigh where g_R > 2) and B;
+    G2026 site Iu  G2026 with the site Iu also below vcrit 10 m/s (no low-turbulence case), the lower bound.
 
     Each without and with the ANB E.1.6 rib factor 3. Static checks per variant and credit: amplitude (0.10 b),
     section LS1 and buckling LS3 under 1.1 G + 1.4 V, bolt tension under 1.4 V with G favourable (flanges and
@@ -121,19 +125,25 @@ def vortex_variants(vortex_rows, vortex_static, fatigue, course_node, parts, bol
                  ("cal+A", 1.0 / cal["credit"], True, 1.0), ("cal+A+B", 1.0 / cal["credit"], True, DIRECTION_FACTOR)]
         if lk is not None and lk < 1.0:
             vlist.append(("char95", 1.0 / lk, False, 1.0))
+        g = row.get("G2026")
+        if g and g["y_max"] > 0:
+            vlist += [("G2026", g["y_max"] / row["y_max"], False, 1.0, g["N"], g["kp"]),
+                      ("G2026+A+B", g["y_max"] / row["y_max"], True, DIRECTION_FACTOR, g["N"], g["kp"]),
+                      ("G2026 site Iu", g["y_max_site_iu"] / row["y_max"], False, 1.0, g["N"], g["kp_site_iu"])]
+        vlist = [v if len(v) == 6 else v + (row["N"], row["kp"]) for v in vlist]
         print(f"\nvortex sensitivity variants (D58; verdict = code), mode {row['mode']}: Sc {row['Sc']:.2f}, band {cal['band']}, lambda_k "
               f"{lk if lk is None else round(lk, 3)}, amplitude divisor {cal['credit']:.3f}, kp {row['kp']:.2f}"
               + (" (Rayleigh applies)" if row["kp"] > 2 else " (lock-in: Rayleigh not applied)"))
-        for name, af, ray, dirf in vlist:
+        for name, af, ray, dirf, n_cyc, kp_v in vlist:
             for credit in (1.0, 3.0):
                 y = row["y_max"] * af / credit
                 V = vortex_static(row, credit / af)
                 res = {"mode": row["mode"], "variant": name, "ribs": credit == 3.0, "y_max": y,
                        "amplitude": y / row["limit"]}
-                if ray and row["kp"] > 2:
-                    blocks = lambda ds, N=row["N"], kp=row["kp"]: vortex.rayleigh_blocks(ds, kp, N)
+                if ray and kp_v > 2:
+                    blocks = lambda ds, N=n_cyc, kp=kp_v: vortex.rayleigh_blocks(ds, kp, N)
                 else:
-                    blocks = lambda ds, N=row["N"]: [(ds, N)]
+                    blocks = lambda ds, N=n_cyc: [(ds, N)]
                 fat = fatigue(f"{name}", lambda zz, V=V: 2 * abs(V.My[node(zz)]), blocks)
                 worst = max(fat, key=lambda c: c.utilisation)
                 res["fatigue"] = worst.utilisation * dirf
@@ -259,6 +269,8 @@ def main(path, out=None, no_delta_a=False, variants=False):
         row = {"mode": k + 1, "f": m.frequency, "vcrit": vcrit, "1.25vm": 1.25 * vm_h, "me": me, "z_max": z[kmax],
                "h": h_loop}
         if vcrit > 1.25 * vm_h:
+            if m.frequency * b_v / 0.25 <= 1.25 * vm_h:
+                print(f"  WARNING mode {k + 1}: Annex G 2026 (St up to 0.25) may not pass G.14; not evaluated")
             checks.append(Check(f"vortex mode {k + 1}: 1.25 vm(h) < vcrit", 1.25 * vm_h, vcrit, "m/s", "top",
                                 "E.1.2 (2): not to be investigated"))
             vortex.append(row)
@@ -279,6 +291,23 @@ def main(path, out=None, no_delta_a=False, variants=False):
         T = 3.2e7 * raw["basis"]["design_life"]
         N = max(1e4, 2 * T * m.frequency * 0.15 * (vcrit / v0) ** 2 * math.exp(-((vcrit / v0) ** 2)))
         row.update(limit=0.10 * b_v * 1000, Re=re_c, Sc=sc, Ka=ka, Cc=cc, kp=kp, sigma_y=sy * 1000, y_max=ymax, N=N)
+        # EN 1991-1-4:2026 Annex G for comparison (vortex.annex_g_2026): le = int(phi^2) over the whole length (the
+        # loop between guides follows from phi), Iu by our reading of G.5.4, same me, delta, v0 and life
+        le = float(np.trapezoid(phi**2, z)) / 1000.0
+        g0 = annex_g_2026(m.frequency, b_v, me, ds_struct, le, 0.0)
+        iu_g = iu_annex_g(g0["vcrit"], iv)
+        g = annex_g_2026(m.frequency, b_v, me, ds_struct, le, iu_g)
+        n_g = max(1e4, 2 * T * m.frequency * 0.15 * (g["vcrit"] / v0) ** 2 * math.exp(-((g["vcrit"] / v0) ** 2)))
+        y_g = g["y_max"] * 1000.0 if g["vcrit"] <= 1.25 * vm_h else 0.0  # (G.14)
+        row["G2026"] = {"le": le, "Iu": iu_g, "vcrit": g["vcrit"], "St": g["St"], "Re": g["Re"], "Ka": g["Ka"],
+                        "Cc": g["Cc"], "kp": g["kp"], "y_max": y_g, "N": n_g}
+        gs = annex_g_2026(m.frequency, b_v, me, ds_struct, le, iv)  # site Iu, no low-turbulence case
+        row["G2026"]["y_max_site_iu"] = gs["y_max"] * 1000.0 if gs["vcrit"] <= 1.25 * vm_h else 0.0
+        row["G2026"]["kp_site_iu"] = gs["kp"]
+        print(f"  Annex G 2026 with the site Iu {iv:.3f} (no low-turbulence case): a_VIV {gs['y_max'] * 1000:.0f} mm, "
+              f"Ka {gs['Ka']:.3f}, g_R {gs['kp']:.2f}")
+        print(f"  Annex G 2026: le {le:.2f} m, vcrit {g['vcrit']:.1f} m/s (St {g['St']:.3f}), Iu {iu_g:.3f}, "
+              f"Ka {g['Ka']:.3f}, Cc {g['Cc']:.4f}, g_R {g['kp']:.2f}, a_VIV {y_g:.0f} mm, N {n_g:.3g}")
         vortex.append(row)
         print(f"vortex mode {k + 1}: f {m.frequency:.3f} Hz, vcrit {vcrit:.1f} m/s (1.25 vm {1.25 * vm_h:.1f}), "
               f"Re {re_c:.2g}, Sc {sc:.2f}, Ka {ka:.3f}, me {me:.0f} kg/m, kp {kp:.2f}, y_max {ymax:.0f} mm at "

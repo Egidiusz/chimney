@@ -38,6 +38,9 @@ Code_Aster for openings and local details, built so each case can be checked in 
 
 Needed from Jan:
 
+- Annex G (EN 1991-1-4:2026) runs done (LOG 2026-12-12, docs/EN1991-1-4-2026-annexG.md): the C3 and C6 verdicts
+  hinge on the low-turbulence clause G.5.4 (3) for vcrit < 10 m/s. D57: first generation kept, Annex G reported
+  as a comparison only; revisit when the Belgian annex to the 2026 edition appears. prA1:2026 not read;
 - the outlet mass beyond the bend (assumed 40 kg);
 - for C1 (preliminary data are in `docs/CASES.md`): final design data. The spring variant (D9,
   C1-R3) is deferred; it will need the tower drawing 37348-038-002.

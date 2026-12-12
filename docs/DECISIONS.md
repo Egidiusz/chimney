@@ -323,6 +323,11 @@ Recommendations are Claude's; nothing is decided until Jan answers.
   EN 1990 D.7.2) bias by Scruton band on 23 measured chimneys (`vortex.calibration_factor`: 1.285 for Sc 1.5-2.5,
   1 otherwise); fatigue with Rayleigh amplitudes (rms y_max / kp) where kp > 2 and Miner x 0.7 for wind directions.
   Rib factor 3 reported beside it (D52). The char95 warning (Sc >= 2.5, lambda_k < 1) stays in the output.
+- **D57. Second-generation EN 1991-1-4 not adopted (Jan, 2026-12-12; all cases).** Stay with the first generation
+  (EN 1991-1-4:2005 with NBN ANB:2010, D1) and its code-literal vortex verdicts (D58, which supersedes D56).
+  EN 1991-1-4:2026 Annex G is kept as a reported comparison only
+  (variants G2026* in selfsupporting.py, docs/EN1991-1-4-2026-annexG.md); its low-turbulence clause G.5.4 (3) is
+  not taken over. Revisit when the Belgian annex to the 2026 edition appears (first generation withdrawn by 2028-03).
 
 - **D58. Vortex method: code-literal (Jan, 2026-12-12; all cases; supersedes D56).** The verdict is EN 1991-1-4:2005
   approach 2 with NBN ANB:2010 as written: peak amplitude without calibration, all N cycles at y_max in one plane.
