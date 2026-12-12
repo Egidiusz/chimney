@@ -644,6 +644,21 @@ lug stress crosses the welds into the pad (load-carrying Tee joint).
   pad-pipe 0.04, plate-pad (a 8, whole bracket force) 0.04; weld throats under wind below the category 36 cut-off
   (largest 0.17). The von Mises screening of coarse-mesh peaks is dropped (superseded by bb_hotspot).
 
+## 2026-12-11 Review of a third-party note: 75 m self-supporting stack (LB-1500-1-0003 rev 1, 2014)
+
+Review only, no case file and no repository run. Handwritten note, 96 pages: Ø2700 (cone to Ø4000), 75 m,
+10/12/15/18/20 mm with 2 mm allowance, wind EN 1991-1-4:2005 (vb 25, cat II, cscd 1.10), ULS 1.35 G + 1.40 W,
+30 anchors M39 8.8 preloaded, bolted flange at +6 m, five duct openings up to Ø1600 between 6 and 20 m.
+- Arithmetic: about thirty values recomputed, all correct to rounding.
+- Basis: vortex not calculated; fatigue stress = 2 x sigma_wind,char x 0.12 x 1.35, with 0.12 = 50 mm vortex
+  amplitude (from an outside document) / 418 mm gust deflection. Screening by hand (beam, corroded steel, mass of
+  the note 641 kN, delta_s 0.012, St 0.18): f1 0.72 Hz, vcrit 11 m/s, Sc 1.5, method 1 yF 0.8-1.2 m: the C5
+  pattern. Ovalling vcrit 22-27 m/s, not checked. Buckling by 90/(d/t) x 235 (conservative; EN 1993-1-6 class C
+  about 1.8-2.2 x higher). Base toe fatigue (C2 lesson) not checked; fatigue correction of p104 not carried back
+  to the base ring and flange ring; model mass is bare steel (lifted weight 830-848 kN).
+- Verdict to Jan: not OK as it stands; ask for the vortex document. Findings by severity in the project files
+  (reviews/stack-75m-handwritten-review.md).
+
 ## 2026-12-11 Conservatism review of the vortex verdicts C3-C7 and the 75 m note (analysis only, no runs)
 
 Jan asked whether the assessments are too conservative. Scratch Python (method 2 and method 1 closed forms with

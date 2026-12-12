@@ -94,6 +94,10 @@ welded, gussets welded to it over their length. With A every hot spot passes und
 Jan adopted A with a double fillet a = 8 (D21, Miner 0.38 at the root); in the case file. MNA with the closed
 bracket passes (beyond 2.5); bolts and welds at most 0.12. B-B is closed.
 
+Review of a third-party note (2026-12-11, LOG): 75 m stack, LB-1500-1-0003 rev 1. Not a case; verdict not OK as it
+stands because the vortex amplitude (50 mm, from an outside document) is about 20 x below a method 1 screening.
+Waiting for Jan: the vortex document, and whether to open it as a case with a C5-S1 style screening.
+
 Conservatism review (2026-12-11, LOG): the vortex verdicts of C3-C7 and the 75 m note were re-examined against
 their assumptions (report reviews/vortex-conservatism-review.md in the project files). C6 now passes for vortex with
 the rib credit, C7 passes with ribs, the 75 m note is unverified rather than failed; C3, C4, C5 unchanged. Proposed
