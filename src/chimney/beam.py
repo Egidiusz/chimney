@@ -14,7 +14,7 @@ and rad. Units N, mm, kg; frequencies in Hz.
 - Tower (optional case [tower], C7): the carrying lattice tower as an equivalent Timoshenko cantilever (EI from the
   legs, shear stiffness from the bracing), fixed at its base, with its own mass, appended after the pipe nodes. The
   guides named in [tower] links are then not fixed but tie the pipe's ux, uy to the tower node at the same level by
-  a spring k_link (N/mm). Mode shapes and static results are cut to the pipe nodes (the full vectors stay in
+  a spring k_link (N/mm), or k_link_x and k_link_y per direction. Mode shapes and static results are cut to the pipe nodes (the full vectors stay in
   Mode.shape for inertia loads); the link forces are reported as the guide reactions. Not calibrated: the tower
   equivalent beam has no reference result yet.
 
@@ -209,16 +209,18 @@ def _append_tower(case, tower, z, K, M, fixed, total, elements, elbow):
     fixed += [off, off + 1, off + 3, off + 4]
     links = []
     kl = tower.get("k_link", 1e7)
+    kxy = (tower.get("k_link_x", kl), tower.get("k_link_y", kl))  # N/mm per direction (C7-R4a), default k_link
     for s in case.supports:
         if s.name in tower["links"]:
             p, t = int(np.argmin(abs(z - s.z))), int(np.argmin(abs(zt - s.z)))
             for d in (0, 1):
+                kl = kxy[d]
                 a, b = NDOF * p + d, off + NDOF * t + d
                 K2[a, a] += kl
                 K2[b, b] += kl
                 K2[a, b] -= kl
                 K2[b, a] -= kl
-            links.append((p, t, kl))
+            links.append((p, t, kxy))
     return Model(z, K2, M2, np.array(sorted(set(fixed))), total, elements, elbow, n, tuple(links))
 
 
@@ -307,8 +309,8 @@ def solve(model: Model, loads: np.ndarray) -> Static:
     if model.n_pipe is not None:  # guide reactions = link forces on the pipe (as a support reaction)
         ur = u.reshape(-1, NDOF)
         reactions = reactions[:n].copy()
-        for p, t, kl in model.links:
-            reactions[p, :2] = -kl * (ur[p, :2] - ur[n + t, :2])
+        for p, t, kxy in model.links:
+            reactions[p, :2] = -np.asarray(kxy) * (ur[p, :2] - ur[n + t, :2])
     sec = np.zeros((n, 6))
     for i, (ke, _) in enumerate(model.elements):
         f = ke @ u[NDOF * i:NDOF * i + 12]

@@ -875,3 +875,29 @@ levels; flange A at 17.99 sits 338 mm above guide 2 (clear of the saddle); free 
 guides 1 and 3; tower modelled from -310 (beam.py z_base, test added); z_ground -310. R3 rerun (runs/C7-R3b): modes
 2.68 / 7.89 / 12.45 Hz; free end y 50 / 17 mm, buckling at the top guide 1.19 / 0.40, girth weld Miner 0.32 / 0.012
 (no ribs / ribs /3). Rigid guides with the new levels: 8.13 Hz, 80 / 27 mm, buckling 2.04 / 0.68, Miner 1.6 / 0.06.
+
+## 2026-12-12: C7-R4a and R4b (agreed by Jan)
+
+R4a (`scripts/c7_frame.py`, runs/C7-R4a.json): guide levels B-B / C-C (TOP taken the same) as a plane frame in the
+horizontal plane: legs at 2500 c/c hold the corners; perimeter UPN 140, inner members at y 1400 and x 1300; pipe axis
+(1900, 1900); guides on the members at x 1300 (west) and x 2500 (east), three bolt nodes each. UPN taken flat (the two
+bolt rows 60 apart fit the 140 web, not a 60 flange: inferred, to confirm). Stiffness kx east / west, ky (N/mm):
+flat, pinned joints 13 733 / 17 806 / 30 850; flat, rigid 43 255 / 54 558 / 90 404; web vertical, pinned 1 435 /
+1 867 / 3 241; web vertical, rigid 4 598 / 5 869 / 9 775. Hand check of the weak, pinned east case: simply supported
+2500 span with the load at 1900 gives 760 N/mm without the support of the y 1400 member, so 1435 is plausible. Not
+calibrated. Case: k_link_x 13 700, k_link_y 30 900 (beam.py links per direction).
+R3 rerun with them (runs/C7-R4a-R3.json): modes 2.65 / 7.06 / 10.94 Hz; free end vcrit 23.9 m/s, y 51 / 17 mm,
+buckling at the top guide 1.00 / 0.34, girth weld 23.99 Miner 0.19 / 0.007 (no ribs / ribs /3). Web-vertical variant
+(1.4 / 3.2 kN/mm): modes 2.47 / 4.86 / 8.04 Hz; the free end locks in at 16.5 m/s with 1.1e7 cycles: flange A bolts
+Miner 12 and shell 11 without ribs, 0.15 with ribs; buckling at most 0.59.
+
+R4b (`scripts/c7_vortex_th.py`, after vortex_th.py; runs/C7-R4b-*.json): pipe and tower modal basis to 150 Hz, guides
+as gap springs (R4a stiffness) with diametral play 0.4, 2 and 4 mm, friction 0.3, no rib credit, 60 s per speed,
+6-28 m/s by 1 and 7.5-10.5 by 0.1, lift fully correlated over the pipe or over 6 b below the top.
+- Full correlation, play 0.4 (practically closed): the sway mode locks in over about 8.9-9.1 m/s, top up to 173 mm
+  at one speed step, guide 3 force range up to 120 kN, girth weld 23.99 range up to 109 MPa: Miner 83 (girth weld
+  11.99: 4.4). Play 2 and 4 mm: the drag holds the pipe on one face, no impacts, no lock-in: ranges at most 16 MPa,
+  Miner 0. Free-end mode (22-28 m/s): no lock-in in any run.
+- 6 b correlation: no lock-in at any play; ranges at most 6 MPa, Miner 0.
+- Method 2 (the D58 verdict) gives 14 mm for the sway mode. The time history is a sensitivity (not calibrated): the
+  lock-in at 9 m/s needs full correlation over 30 m and a closed guide.

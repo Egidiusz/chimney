@@ -358,9 +358,9 @@ time history `scripts/vortex_th.py`); the self-supporting scripts give the rib a
 - C7-S1 screening (minutes, done 2026-12-11): M0 beam with rigid guides, K1-K8 by hand, ribs with and without credit.
 - C7-R2 (minutes, done 2026-12-11): M1 Code_Aster beam, modes cross-checked against M0 (as C1-R2).
 - C7-R3 (done 2026-12-12, D59): tower flexibility as an equivalent cantilever coupled at the guides.
-- C7-R4a (proposed 2026-12-12, minutes): local guide stiffness from the frame members at B-B, C-C and TOP (37466-032-002
+- C7-R4a (done 2026-12-12, minutes): local guide stiffness from the frame members at B-B, C-C and TOP (37466-032-002
   sections) as a plane frame per level, in both directions; R3 rerun with those stiffnesses (link per direction).
-- C7-R4b (proposed 2026-12-12, longer, as C1-R4c and the seed study): vortex time history with play 0.4, 2 and 4 mm and
+- C7-R4b (done 2026-12-12, longer, as C1-R4c and the seed study): vortex time history with play 0.4, 2 and 4 mm and
   friction 0.3 at the guides, for the sway mode (9 m/s, frequent) and the free-end mode; impacts and guide forces.
 - (superseded) C7-R4: guide play and the local guide-frame stiffness; vortex time history with play
   and friction at the top guide (as C1-R4c and the seed study), only if K2 shows lock-in at the free end.

@@ -124,8 +124,10 @@ vcrit 29.8 m/s; passes only with the ANB rib factor 3 (buckling at the top guide
 hangs on the top mass and damping (top 55 kg instead of 80: 1.06 with ribs). R3 (2026-12-12, D59) adds the tower as an
 equivalent cantilever: tower sway 2.71 Hz (vcrit 9.2 m/s, harmless for the pipe), free end 8.27 Hz; buckling at the top
 guide 1.19 without and 0.40 with rib credit (levels corrected: pipe BOS 310 above tower BOS); soft guide frames shift
-the problem to fatigue (LOG). Guide drawing read; R4a (frame stiffness) and R4b (play time history) proposed. Open:
-the top mass (detail G), Jan's go for R4a and R4b, bolt tightening. Branch
+the problem to fatigue (LOG). R4a (guide frame stiffness, UPN taken flat: 13.7 / 30.9 kN/mm): buckling 1.00 / 0.34,
+Miner 0.19 / 0.007 (no ribs / ribs); with the UPN web vertical (1.4 kN/mm) fatigue fails without ribs (12). R4b time
+history: lock-in of the sway mode at 9 m/s only with full correlation and closed guides (Miner 83), none with 6 b
+correlation or 2-4 mm play. Open: UPN orientation at the guide frames, the top mass (detail G), bolt tightening. Branch
 claude/project-thread-jqhrnu (C6 branch as base).
 C3 (2026-12-11, thread "Check lined 36 m stack"): self-supporting refractory-lined stack, ID 1780, 36.15 m, P265GH,
 two parts with a bolted flange, helical strakes on the top 5.67 m (raised part). Case read (`docs/CASES.md`), checks
