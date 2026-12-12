@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import c3_strakes  # noqa: E402
 import selfsupporting  # noqa: E402
 
-VARIANTS = ("code", "cal", "cal+A", "cal+A+B", "char95")
+VARIANTS = ("code", "cal", "cal+A", "cal+A+B", "char95", "G2026", "G2026+A+B", "G2026 site Iu")
 
 
 def cases():
@@ -31,6 +31,7 @@ def cases():
 
 
 def main(out="docs/vortex-reruns.md"):
+    """Also writes the Annex G 2026 comparison rows (variants G2026*) next to code and cal+A+B."""
     Path("runs").mkdir(exist_ok=True)
     rows = []
     for name, path in cases():

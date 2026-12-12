@@ -4,6 +4,19 @@ Newest first. One entry per session or run: date, what was done, what it gave, w
 
 
 
+## 2026-12-12, Annex G (EN 1991-1-4:2026) validation and C3-C7 reruns (agreed by Jan)
+
+- `chimney.vortex.annex_g_2026` (G.5.5.2, figure G.5 St(Re), table G.4, le = int(phi^2)) and `iu_annex_g` (our
+  reading of G.5.4: Iu = 0 below vcrit 10 m/s, site Iu above 15 m/s); two hand calculations in tests/test_vortex.py.
+  29 tests pass.
+- Validation (scripts/validate_annex_g.py, validation/vortex_annex_g_results.md), 23 chimneys: with the G.5.4
+  reading geo. mean bias 3.06, 1 under-predicted (ANB approach 2: 2.43, 4); with Iu 0.15 throughout 1.85, 5 under,
+  0.61 at Sc 5-20.
+- Reruns (scripts/vortex_reruns.py, variants G2026, G2026+A+B, G2026 site Iu in docs/vortex-reruns.md; code rows
+  unchanged): C5 fails under both; C7 passes without ribs under Annex G (buckling 0.74, vcrit 26.6 m/s);
+  C3 light and C6 (vcrit 5-10 m/s) fail even with ribs if Iu = 0 below 10 m/s, and are no worse than D56 with the
+  site Iu. Write-up: docs/EN1991-1-4-2026-annexG.md. D56 and D1 unchanged.
+
 ## 2026-12-12, second-generation EN 1991-1-4 (desk study, no run)
 
 - EN 1991-1-4:2026 is published by CEN (formal vote ended 10 Dec 2025; national versions such as SS-EN

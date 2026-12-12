@@ -11,6 +11,11 @@ Both functions assume the first bending mode of a cantilever, phi = (z/h)^2.
   iterated on the amplitude, clat,0 from figure E.2 and clat from table E.3. Approach 1 is not applicable in
   Belgium (ANB E.1.5.1, D5); it is reported for comparison only.
 
+- `annex_g_2026`: the single method of EN 1991-1-4:2026 Annex G, G.5.5.2 (docs/EN1991-1-4-2026-annexG.md): St from
+  figure G.5 (Re-dependent), Cc, Ka,max, aL from table G.4, the effective length l_e = int(Phi^2) instead of h and
+  gamma_c, Ka = Ka,max h(Iu) (G.26, G.27), g_R of (G.25); `iu_annex_g` is the reading of G.5.4 (2) to (4) used here.
+  For comparison next to D56 (D1: the first generation with the ANB governs).
+
 Not calibrated. The validation against 27 measured chimneys (Lupi, Niemann & Hoeffer 2017, table 1) and the
 Aachen test stack (Galemann & Ruscheweyh 1992) is in scripts/validate_vortex.py and docs/LOG.md; it shows how far
 the methods are from measurements, it is not a regression test. clat,0 of figure E.2 above Re = 5e6 is read as
@@ -69,6 +74,68 @@ def approach_2(n: float, b: float, me: float, delta_s: float, h: float, iv: floa
     kp = math.sqrt(2.0) * (1.0 + 1.2 * math.atan(0.75 * ratio**4))  # (E.17) ANB
     return {"vcrit": vc, "Re": re, "Sc": sc, "Ka": ka, "Cc": cc, "ratio": ratio, "kp": kp, "sigma_y": sy,
             "y_max": kp * sy}
+
+
+# --- EN 1991-1-4:2026 Annex G (read 2026-12-12 from NEN-EN 1991-1-4:2026, docs/EN1991-1-4-2026-annexG.md)
+G4_POINTS = ((1e5, 0.01, 2.0), (5e5, 0.0025, 0.5), (1e6, 0.005, 1.0))  # table G.4: (Re, Cc,max, Ka,max); aL 0.4
+
+
+def strouhal_g5(re: float) -> float:
+    """Strouhal number of a circular section, figure G.5 as read off the plot: 0.20 up to Re = 1e6, then
+    log-linear to 0.25 at Re = 1e7 (held at 0.25 beyond, where the figure ends)."""
+    if re <= 1e6:
+        return 0.20
+    return min(0.25, 0.20 + 0.05 * math.log10(re / 1e6))
+
+
+def table_g4(re: float) -> tuple[float, float]:
+    """(Cc, Ka,max) of table G.4 for a circular cylinder, log-linear in Re between the columns (table G.4 note)."""
+    pts = G4_POINTS
+    if re <= pts[0][0]:
+        return pts[0][1:]
+    if re >= pts[-1][0]:
+        return pts[-1][1:]
+    for (r0, c0, k0), (r1, c1, k1) in zip(pts, pts[1:]):
+        if r0 <= re <= r1:
+            s = math.log(re / r0) / math.log(r1 / r0)
+            return c0 + s * (c1 - c0), k0 + s * (k1 - k0)
+    raise ValueError(re)
+
+
+def iu_annex_g(vcrit: float, iv_site: float) -> float:
+    """Turbulence intensity for VIV at the wind speed vcrit, our reading of G.5.4 (2) to (4): the site value (6.4)
+    above 15 m/s, turbulence-free (Iu = 0) below 10 m/s, linear in between. G.5.4 leaves the low-speed values to
+    the national annex; Iu = 0 below 10 m/s is an assumption (the upper bound of Ka)."""
+    if vcrit >= 15.0:
+        return iv_site
+    if vcrit <= 10.0:
+        return 0.0
+    return iv_site * (vcrit - 10.0) / 5.0
+
+
+def annex_g_2026(n: float, b: float, me: float, delta_s: float, le: float, iu: float) -> dict:
+    """Peak cross-wind amplitude a_VIV (m) of a circular section, EN 1991-1-4:2026 G.5.5.2: (G.20) to (G.25) with
+    theta = 2, St of figure G.5 iterated with Re (G.15, G.17), table G.4, Ka = Ka,max h(Iu) (G.26, G.27), ScG
+    (G.18, b = d), le the effective length int(Phi^2 ds) in m (Phi = 1 at the largest displacement; h/5 for a
+    (z/h)^2 cantilever mode). Not calibrated."""
+    st = 0.20
+    for _ in range(50):
+        vc = n * b / st
+        re = b * vc / NU_AIR
+        st_new = strouhal_g5(re)
+        if abs(st_new - st) < 1e-12:
+            break
+        st = st_new
+    cc, ka_max = table_g4(re)
+    ka = ka_max * (1.0 - 3.0 * iu if iu <= 0.25 else 0.25)  # (G.26), (G.27)
+    sc = scruton(delta_s, me, b)  # (G.18) with d = b
+    c1 = AL**2 / 2.0 * (1.0 - sc / (4.0 * math.pi * ka))  # (G.23)
+    c2 = RHO * b * b / me * AL**2 / ka * cc**2 / st**4 * b / le  # (G.24)
+    sy = b * math.sqrt(c1 + math.sqrt(c1 * c1 + c2))  # (G.22)
+    ratio = sc / (4.0 * math.pi * ka)
+    gr = math.sqrt(2.0) * (1.0 + 1.2 * math.atan(0.75 * ratio**4))  # (G.25)
+    return {"vcrit": vc, "Re": re, "St": st, "Sc": sc, "Ka": ka, "Cc": cc, "ratio": ratio, "kp": gr,
+            "sigma_y": sy, "y_max": gr * sy}
 
 
 def clat0(re: float) -> float:

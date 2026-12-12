@@ -52,3 +52,23 @@ def test_rayleigh_blocks_hold_all_cycles_and_reduce_damage():
     import math
     d = sum(n * (s / 100.0) ** 3 for s, n in blocks) / 1e6
     assert d == pytest.approx(2**1.5 * math.gamma(2.5) / 27.0, rel=1e-3)
+
+
+@pytest.mark.parametrize("delta,y_hand", [(0.012, 0.686189),    # lock-in: Sc 2.56, c1 = 5.062127e-02
+                                          (0.05, 4.220349e-02)])  # lift-dominated: Sc 10.67
+def test_annex_g_2026_against_hand_calculation(delta, y_hand):
+    # Hand calculation (LOG 2026-12-12): n 1.0 Hz, b 1.5 m, me 300 kg/m, h 40 m with a (z/h)^2 mode (le = 8 m),
+    # Iu 0.10: vcrit 7.5 m/s (St 0.20), Re 7.5e5, Cc 0.003962, Ka 0.7 x 0.79248 = 0.554737, c2 = 4.975119e-06
+    r = vortex.annex_g_2026(1.0, 1.5, 300.0, delta, 8.0, 0.10)
+    assert r["vcrit"] == pytest.approx(7.5)
+    assert r["Cc"] == pytest.approx(0.003962, abs=1e-6)
+    assert r["y_max"] == pytest.approx(y_hand, rel=1e-5)
+
+
+def test_annex_g_strouhal_and_turbulence_reading():
+    assert vortex.strouhal_g5(5e5) == 0.20
+    assert vortex.strouhal_g5(1e7) == pytest.approx(0.25)
+    assert vortex.strouhal_g5(1e8) == pytest.approx(0.25)
+    assert vortex.iu_annex_g(8.0, 0.15) == 0.0
+    assert vortex.iu_annex_g(12.5, 0.15) == pytest.approx(0.075)
+    assert vortex.iu_annex_g(20.0, 0.15) == 0.15

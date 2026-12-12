@@ -38,8 +38,9 @@ Code_Aster for openings and local details, built so each case can be checked in 
 
 Needed from Jan:
 
-- agreement on the proposed Annex G runs (validation on the 23 stacks, then C3-C7 as a variant next to D56);
-  see docs/EN1991-1-4-2026-annexG.md. prA1:2026 (amends Annex G) not read;
+- Annex G (EN 1991-1-4:2026) runs done (LOG 2026-12-12, docs/EN1991-1-4-2026-annexG.md): the C3 and C6 verdicts
+  hinge on the low-turbulence clause G.5.4 (3) for vcrit < 10 m/s, which the 2026 Belgian annex will settle. Open:
+  whether to adopt a position on it now; prA1:2026 (amends Annex G) not read;
 - the outlet mass beyond the bend (assumed 40 kg);
 - for C1 (preliminary data are in `docs/CASES.md`): final design data. The spring variant (D9,
   C1-R3) is deferred; it will need the tower drawing 37348-038-002.
