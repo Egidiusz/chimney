@@ -152,3 +152,8 @@ rib factor 3; `scripts/vortex_reruns.py` writes `docs/vortex-reruns.md`. Verdict
 C6 passes with ribs, without ribs only unpreloaded bolts fail (nominal) or mode 2 fails (corroded, buckling 1.69);
 C7 passes with ribs (0.72), fails without (buckling 2.15). Open: the
 char95 warning for Sc 5-20 (C6c and C7 rib passes not secured at the 95 % level); C5 anchors with both rings under V.
+
+Merge note (2026-12-12): claude/project-thread-w2dkg4 (Annex G comparison, D57, which refers to D58) extends
+`vortex_variants` in scripts/selfsupporting.py with G2026 variants (vlist tuples carry N and kp) and adds rows to
+docs/vortex-reruns.md. Merging it with claude/project-thread-6uj88t (D58 wording in the same function) will need a
+hand merge there.
