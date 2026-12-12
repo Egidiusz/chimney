@@ -7,6 +7,8 @@ goes in `cases/<id>.toml` once the format is agreed. Client drawings are not in 
 | Id | Source documents | Status |
 |---|---|---|
 | C1 | 37348-700-001 rev 00 (chimney), 37348-038-001 rev 00 (assembly in tower) | geometry read, levels and design data to confirm |
+| C4 | data sheet C2RO-FEL3-255-DS-034 rev 2 | read 2026-12-11; strake question only; check and run list proposed |
+
 | C2 | BR 16174 AA rev 4 (layout, 2000; plot 2014) | R1-R3 done; blind verdict (failure) matches the known outcome |
 | C5 | RF 19344 AA rev 1 (general arrangement, 2003; plot 2014) | existing (about 2003); original note rev 0 2002-12-17; S1: fails on vortex fatigue |
 
@@ -110,6 +112,24 @@ Snow and rain from the same site information do not act on the pipe (only on the
 
 **Still needed:** the tower drawing 37348-038-002 for the stiffness estimate (D9), and final design
 data to replace the preliminary values.
+
+## C4: stainless stack ID 3000 carried by a structure, strake question
+
+Read on 2026-12-11 from data sheet C2RO-FEL3-255-DS-034 rev 2 (13 pages; sketch on page 13; file outside git).
+Quotation case: Jan's only question is whether strakes or other vortex measures are required. Case IDs C2 and C3
+are used on other branches; C4 is numbered after them. Case file `cases/C4.toml`.
+
+- **Shell.** Stainless 1.4306, inside diameter 3000, length 29 000 (flange to top), open top. Wall thickness is the
+  vendor's choice and not given. No lining and no insulation are specified (fields blank). Corrosion allowance 0.
+- **Supports (sketch).** Bottom flange (EN 1092-1) to a GRP duct of 11 000 that hangs below it (285 kg/m, about
+  2900 kg, note 6). Support point (brackets) 1000 above the flange, about 32 m above ground; guide support 5500 higher;
+  22 500 free above the guide; top about 60 m above ground. The structure carrying them is not described.
+- **Process.** Dedusted off gas (air with 5-19 % water); design +120 / -17 C (operating 40-77 C), +20 / -10 mbar.
+- **Basis on the data sheet.** Code EN 13084-7; tolerances EN 13084-7, EN 1993-3-2, EN 1090-2; EN 1993-3-2 reliability
+  class 3, EXC3 (note 10); wind to a client technical rule (not in hand); seismic EN 1998-6, zone 1, ground D.
+- **Attachments.** Nozzles DN 50-125 about 2 m above the guide; platform clips; aircraft warning light (on hold);
+  optional personal protection mesh guard. Page 5 lists "spiral protrusions or rings for vortices (to be designed by
+  vendor)" among the external attachments: the client's data sheet already expects one or the other.
 
 ## C2: self-supporting stack Ø2600, 55 m, stainless (existing design)
 

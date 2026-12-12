@@ -279,6 +279,32 @@ Result stations for C1 (names shared with Ansys): `BOTTOM`, `INLET`, `DOOR`, `SU
 plus the corner groups of the inlet and the door (`INLET_C1` ... `DOOR_C4`) and the bracket welds
 (`SUPB_W1`, `SUPB_W2`).
 
+## 9. Case C4 (stainless stack ID 3000 in a structure): strake question
+
+Proposed 2026-12-11; nothing is run until Jan agrees. Question: are strakes or other vortex measures required?
+
+### Checks for C4
+
+| Check | What | How |
+|---|---|---|
+| K1 | natural frequencies of the stack above and between the supports | M0, rigid supports and lateral springs at the guide and support (D38) |
+| K2 | vortex shedding criterion, bending modes 1 and 2 (vcrit against 1.25 vm at the antinode) | E.1.2, terrain 0 to III |
+| K3 | only if K2 fails: method 2 amplitude (ANB E.1.5.3, c2 on b/h, Iv at the effective height, as in C3) against 0.10 b, and vortex fatigue (E.10 cycles) at the support brackets, the guide and the girth welds | M0, delta_s 0.012 |
+| K4 | ovalling criterion; if it fails, rings per D40 | (F.5), E.1.3; ring rule to agree |
+
+Not in scope for this question: strength, buckling, flanges, brackets, the GRP piece, seismic.
+
+### Run list for C4
+
+| Run | Model | What | Gives |
+|---|---|---|---|
+| C4-R1 | M0 | modal, t 5/6/8/10, rigid supports; then guide and support springs 10 to 500 kN/mm | f1 and f2; the guide stiffness at which K2 stops holding |
+| C4-R2 | M0 | K2 for each R1 variant; K3 only where K2 fails | strakes needed or not for bending, and on what condition |
+| C4-R3 | hand | K4, with rings per D40 once the rule is agreed | ring sizes and spacing, or strakes |
+
+Needs a lateral spring support in M0 (`beam.py`, small change with a test against a rigid-bar hand formula).
+Result stations: `FLANGE`, `SUPPORT`, `GUIDE`, `NOZZLES`, `TOP`.
+
 ## 8. Case C2 (self-supporting stack Ø2600, 55 m; proposed 2026-12-11, not agreed)
 
 A blind check of an existing design (`docs/CASES.md`, C2). Open choices are D21 to D27 in

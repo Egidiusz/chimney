@@ -643,6 +643,22 @@ lug stress crosses the welds into the pad (load-carrying Tee joint).
 - bb_checks (closed): bolts tension 0.042, shear 0.077, interaction 0.077; welds gusset-pad 0.12, gusset-plate 0.02,
   pad-pipe 0.04, plate-pad (a 8, whole bracket force) 0.04; weld throats under wind below the category 36 cut-off
   (largest 0.17). The von Mises screening of coarse-mesh peaks is dropped (superseded by bb_hotspot).
+
+## 2026-12-11 C4 read in (no runs; screening only)
+
+Data sheet C2RO-FEL3-255-DS-034 rev 2 read (`docs/CASES.md`, `cases/C4.toml`); check list, run list (`docs/PLAN.md`
+section 9) and D36-D40 proposed. A screening on M0 with the case file (rigid supports, flange 1500 kg, no GRP, E 194
+GPa) to choose the checks, not a run: f1 4.62 Hz for t 5 to 10 (bending f1 of a thin tube does not depend on t),
+f2 27.2 Hz; vcrit 77 m/s against 1.25 vm(60 m) 48 / 46 / 42 / 36 m/s in terrain 0 / I / II / III, so bending vortex
+shedding need not be investigated with rigid supports. A rigid-bar estimate (Dunkerley with the bending f1) puts the
+guide stiffness below which the criterion fails at about 40-65 kN/mm in terrain II and 25-40 kN/mm in III (t 6 to 10).
+Ovalling (F.5) n0 1.4 / 1.7 / 2.3 / 2.8 Hz for t 5 / 6 / 8 / 10, vcrit,ov 12 / 14 / 19 / 24 m/s: ovalling to be
+investigated for every thickness. The data sheet already lists "spiral protrusions or rings for vortices".
+
+Jan (same day): C4 is a past quotation, not won; no runs. The screening above is the answer to compare with his.
+
+Jan's quotation answer: no strakes, a top ring fitted anyway. Agrees with the screening for bending; one top ring alone was not checked against ovalling of the 22.5 m free length.
+
 ## 2026-12-11 C2 read in (no runs)
 
 Layout BR 16174 AA rev 4 read (rendered at 150 dpi, no text layer). Shell weights per part from the read

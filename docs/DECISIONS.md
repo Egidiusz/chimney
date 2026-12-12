@@ -260,6 +260,30 @@ procedure to suit.
   possible yet because shell-buckling covers medium-length cylinders only.
 - DN700 PN10 bolt circle 840 mm, 24 x M27 (EN 1092-1, from memory).
 
+## Case C4 (open, proposed 2026-12-11)
+
+Recommendations are Claude's; nothing is decided until Jan answers. Numbered from D36 because D21-D35 are used on
+the C2 and C3 branches.
+
+- **D36. Basis.** As C1 unless Jan says otherwise: D1 first generation, D2 Belgian annexes, D5 approach 2, gamma_Mf
+  1.25 (D18). Reliability class 3 (data sheet note 10, not 2 as in C1). The data sheet names EN 13084-7 as the code;
+  for the strake question it changes nothing (the vortex and ovalling criteria are those of EN 1991-1-4 Annex E).
+  Wind: the client's rule is not in hand; vb0 25 m/s and terrain II assumed, terrain 0 to III reported.
+- **D37. Damping.** Table F.2 welded steel stack without lining or insulation, 0.012 (D22). The criterion that decides
+  the strake question does not depend on damping; the amplitude would, if the criterion failed.
+- **D38. Lateral stiffness of the structure.** Not given. Bending vortex shedding is out of range with rigid supports
+  (screening: f1 4.6 Hz), but a soft structure at the guide lowers f1. Recommended: run with rigid supports and with
+  lateral springs at the guide and support, and state the minimum guide stiffness for which the criterion holds as a
+  requirement on the structure; Jan gives the structure stiffness instead if it is known. Confidence 7/10.
+- **D39. Wall thickness.** Vendor's choice. Bending f1 hardly depends on it (thin tube, no added mass); ovalling does.
+  Recommended: 5, 6, 8 and 10 mm screened, design on the thickness Jan intends.
+- **D40. Ovalling.** The ovalling criterion fails for every thickness from 5 to 10 mm (screening: vcrit,ov 12 to 24
+  m/s against 1.25 vm about 42 m/s). EN 1991-1-4 gives only the criterion. Options: (a) stiffening rings (one at the
+  open top, more along the free 22.5 m), sized so that ovalling is suppressed; (b) ovalling stresses and fatigue
+  without rings; (c) helical strakes, which also stop the shedding that drives ovalling. Recommended: (a), rings are
+  the usual answer for a thin open-topped stack and the data sheet allows "rings". The ring sizing rule (source) is
+  still to be chosen with Jan (CICIND model code or EN 13084 practice, not in hand). Confidence 5/10.
+
 ## Case C2 (open, proposed 2026-12-11)
 
 Recommendations are Claude's; nothing is decided until Jan answers.

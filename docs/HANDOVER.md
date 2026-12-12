@@ -94,6 +94,12 @@ welded, gussets welded to it over their length. With A every hot spot passes und
 Jan adopted A with a double fillet a = 8 (D21, Miner 0.38 at the root); in the case file. MNA with the closed
 bracket passes (beyond 2.5); bolts and welds at most 0.12. B-B is closed.
 
+C4 (2026-12-11, thread "Decide whether new stack needs strakes"): stainless stack ID 3000, 29 m, in a structure
+(support brackets, one guide, 22.5 m free top), from data sheet C2RO-FEL3-255-DS-034 rev 2. Only question: are
+strakes required. Case read, checks K1-K4 and runs C4-R1 to R3 proposed (`docs/PLAN.md` section 9, D36-D40); not to be run:
+Jan (2026-12-11) says it is a past quotation that was not won; he only wanted to know if his answer then was right. His answer (no strakes, top ring) agrees with the screening; closed. Screening (LOG): bending vortex out of range with rigid supports (vcrit 77 m/s); depends on the
+structure's lateral stiffness at the guide; ovalling criterion fails for every thickness, so rings (or strakes).
+
 C2 (2026-12-11): 55 m self-supporting stainless stack Ø2600 (BR 16174 AA), a blind validation case: Jan knows
 the verdict; do not ask for it before the checks are done. Case read, check list and run list agreed (PLAN
 section 8, D21-D27). R1-R3 done (LOG 2026-12-11): f1 1.146 Hz; strength passes with the F.18 aerodynamic damping
