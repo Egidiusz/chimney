@@ -6,15 +6,13 @@ goes in `cases/<id>.toml` once the format is agreed. Client drawings are not in 
 
 | Id | Source documents | Status |
 |---|---|---|
-| C1 | 37348-700-001 rev 00 (chimney), 37348-038-001 rev 00 (assembly in tower) | geometry read, levels and design data to confirm |
-| C4 | data sheet C2RO-FEL3-255-DS-034 rev 2 | read 2026-12-11; strake question only; check and run list proposed |
-
-| C2 | BR 16174 AA rev 4 (layout, 2000; plot 2014) | R1-R3 done; blind verdict (failure) matches the known outcome |
-| C5 | RF 19344 AA rev 1 (general arrangement, 2003; plot 2014) | existing (about 2003); original note rev 0 2002-12-17; S1: fails on vortex fatigue |
-
-| C5 | RF 19344 AA rev 1 (general arrangement, 2003; plot 2014) | read 2026-12-11; screening S1 done: fails on vortex shedding |
+| C1 | 37348-700-001 rev 00 (chimney), 37348-038-001 rev 00 (assembly in tower) | R1-R6 done; B-B closed (D21); open: R3 spring variant, tower (D13), final design data |
+| C2 | BR 16174 AA rev 4 (layout, 2000; plot 2014) | R1-R4 done; blind verdict (failure) matches the known outcome |
+| C3 | elevation sketch (no number) and design data from Jan, 2026-12-11 | quotation; strake question answered (strakes or damper needed), details not given |
+| C4 | data sheet C2RO-FEL3-255-DS-034 rev 2 | closed 2026-12-11: past quotation, Jan's answer (no strakes, top ring) agrees with the screening |
+| C5 | RF 19344 AA rev 1 (general arrangement, 2003; plot 2014) | existing (about 2003); original note rev 0 2002-12-17 compared; S1: fails on vortex (D58); client note written 2026-12-12 |
+| C6 | calculation note RN-13-089-001 rev 0 (2013); drawing TC29286AA not in hand | R1-R3 done; passes for vortex with the rib credit, flange bolts need preload |
 | C7 | 37466-700-001 rev D (pipe, as built 2026-11-27), 37466-032-002 rev 02 (tower) | closed 2026-12-12: acceptable with the ANB rib credit (buckling 0.40; 1.18 without) |
-| C3 | elevation sketch (no number) and design data from Jan, 2026-12-11 | quotation; strake question answered (strakes needed), details not given |
 
 ## C1: flue stack Ø711 carried in a lattice tower
 
@@ -113,24 +111,6 @@ Snow and rain from the same site information do not act on the pipe (only on the
 **Still needed:** the tower drawing 37348-038-002 for the stiffness estimate (D9), and final design
 data to replace the preliminary values.
 
-## C4: stainless stack ID 3000 carried by a structure, strake question
-
-Read on 2026-12-11 from data sheet C2RO-FEL3-255-DS-034 rev 2 (13 pages; sketch on page 13; file outside git).
-Quotation case: Jan's only question is whether strakes or other vortex measures are required. Case IDs C2 and C3
-are used on other branches; C4 is numbered after them. Case file `cases/C4.toml`.
-
-- **Shell.** Stainless 1.4306, inside diameter 3000, length 29 000 (flange to top), open top. Wall thickness is the
-  vendor's choice and not given. No lining and no insulation are specified (fields blank). Corrosion allowance 0.
-- **Supports (sketch).** Bottom flange (EN 1092-1) to a GRP duct of 11 000 that hangs below it (285 kg/m, about
-  2900 kg, note 6). Support point (brackets) 1000 above the flange, about 32 m above ground; guide support 5500 higher;
-  22 500 free above the guide; top about 60 m above ground. The structure carrying them is not described.
-- **Process.** Dedusted off gas (air with 5-19 % water); design +120 / -17 C (operating 40-77 C), +20 / -10 mbar.
-- **Basis on the data sheet.** Code EN 13084-7; tolerances EN 13084-7, EN 1993-3-2, EN 1090-2; EN 1993-3-2 reliability
-  class 3, EXC3 (note 10); wind to a client technical rule (not in hand); seismic EN 1998-6, zone 1, ground D.
-- **Attachments.** Nozzles DN 50-125 about 2 m above the guide; platform clips; aircraft warning light (on hold);
-  optional personal protection mesh guard. Page 5 lists "spiral protrusions or rings for vortices (to be designed by
-  vendor)" among the external attachments: the client's data sheet already expects one or the other.
-
 ## C2: self-supporting stack Ø2600, 55 m, stainless (existing design)
 
 Read from layout drawing BR 16174 AA rev 4 on 2026-12-11. Purpose (Jan, 2026-12-11): a blind check of
@@ -179,6 +159,58 @@ in the shell, ?).
 global checks. Earthing lug, lifting lug at 54 700, nameplate.
 
 **Fabrication.** Butt welds X or V; visual inspection only, no radiography; pickled and passivated.
+
+## C3: self-supporting stack, inside diameter 1780, 36.15 m, P265GH, refractory lined
+
+Read on 2026-12-11 from an elevation sketch without document number and the design data Jan gave in the
+thread; site basis from a client specification page (section 4.3 Wind). Values marked (?) are read off the
+sketch or inferred.
+
+**Design data (Jan).**
+
+| Item | Value |
+|---|---|
+| Inside diameter | 1780 mm (steel shell, ?: the sketch marks "1750 B.D." at the top) |
+| Height | 36 150 mm, base at +5.750 (at grade, ?) to top +41.900 |
+| Parts | 2, joined by bolted flanges (joint level not on the sketch) |
+| Material | P265GH |
+| Corrosion allowance | 1.5 mm, inside |
+| Design temperature | shell -20 to +60 C; flue gas 471 C, shell held at 60 C or less by the refractory lining |
+| Internal overpressure | 0.0125 MPa (12.5 kPa) |
+| Weld joint factor | 0.85 |
+| Ladder | over the full height |
+| Wind | EN 1991-1-4, terrain I, vb,0 = 25 m/s, cdir = 1, cseason = 1 |
+
+**Sketch.** Top 5.670 m marked "verhoogd" (raised), with helical strakes (three starts, ?) over that part;
+the years 1957 and 1975 beside it suggest an existing stack raised in 1975 (?). Side inlet at about 9.3 m above
+the base (dimension 9322, ?), a small door near the base, a base pedestal 150 high (?), and a mark that may be
+the flange joint between the inlet and the base (?).
+
+**Jan 2026-12-11.** New stack like the sketch (quotation), not blind; shell 10 mm over the full height; lining 80 mm
+at 450 kg/m (read as kg/m3); question only whether strakes are needed, so no strakes assumed. Case file `cases/C3.toml`.
+
+**Missing for the full checks.** Shell thickness per course (new, before the 1.5 mm allowance), part lengths and the
+flange level, flange and bolt details, base (chair or plate, anchors), lining thickness, density and how it is
+held, strake geometry (height, pitch, starts), inlet and door sizes and levels, ladder type and mass, and the
+foundation (rigid or a rotational stiffness).
+
+## C4: stainless stack ID 3000 carried by a structure, strake question
+
+Read on 2026-12-11 from data sheet C2RO-FEL3-255-DS-034 rev 2 (13 pages; sketch on page 13; file outside git).
+Quotation case: Jan's only question is whether strakes or other vortex measures are required. Case IDs C2 and C3
+are used on other branches; C4 is numbered after them. Case file `cases/C4.toml`.
+
+- **Shell.** Stainless 1.4306, inside diameter 3000, length 29 000 (flange to top), open top. Wall thickness is the
+  vendor's choice and not given. No lining and no insulation are specified (fields blank). Corrosion allowance 0.
+- **Supports (sketch).** Bottom flange (EN 1092-1) to a GRP duct of 11 000 that hangs below it (285 kg/m, about
+  2900 kg, note 6). Support point (brackets) 1000 above the flange, about 32 m above ground; guide support 5500 higher;
+  22 500 free above the guide; top about 60 m above ground. The structure carrying them is not described.
+- **Process.** Dedusted off gas (air with 5-19 % water); design +120 / -17 C (operating 40-77 C), +20 / -10 mbar.
+- **Basis on the data sheet.** Code EN 13084-7; tolerances EN 13084-7, EN 1993-3-2, EN 1090-2; EN 1993-3-2 reliability
+  class 3, EXC3 (note 10); wind to a client technical rule (not in hand); seismic EN 1998-6, zone 1, ground D.
+- **Attachments.** Nozzles DN 50-125 about 2 m above the guide; platform clips; aircraft warning light (on hold);
+  optional personal protection mesh guard. Page 5 lists "spiral protrusions or rings for vortices (to be designed by
+  vendor)" among the external attachments: the client's data sheet already expects one or the other.
 
 ## C5: self-supporting stack ID 2000, 48 m, S235 (general arrangement only)
 
@@ -260,36 +292,3 @@ R305: the middle guide must sit clear of it, so the levels guide 2 / flange A ar
 
 **Not on the drawings:** flue gas temperature, insulation, site and terrain, bolt tightening, foundation, and the
 level of the pipe base relative to the tower base.
-## C3: self-supporting stack, inside diameter 1780, 36.15 m, P265GH, refractory lined
-
-Read on 2026-12-11 from an elevation sketch without document number and the design data Jan gave in the
-thread; site basis from a client specification page (section 4.3 Wind). Values marked (?) are read off the
-sketch or inferred.
-
-**Design data (Jan).**
-
-| Item | Value |
-|---|---|
-| Inside diameter | 1780 mm (steel shell, ?: the sketch marks "1750 B.D." at the top) |
-| Height | 36 150 mm, base at +5.750 (at grade, ?) to top +41.900 |
-| Parts | 2, joined by bolted flanges (joint level not on the sketch) |
-| Material | P265GH |
-| Corrosion allowance | 1.5 mm, inside |
-| Design temperature | shell -20 to +60 C; flue gas 471 C, shell held at 60 C or less by the refractory lining |
-| Internal overpressure | 0.0125 MPa (12.5 kPa) |
-| Weld joint factor | 0.85 |
-| Ladder | over the full height |
-| Wind | EN 1991-1-4, terrain I, vb,0 = 25 m/s, cdir = 1, cseason = 1 |
-
-**Sketch.** Top 5.670 m marked "verhoogd" (raised), with helical strakes (three starts, ?) over that part;
-the years 1957 and 1975 beside it suggest an existing stack raised in 1975 (?). Side inlet at about 9.3 m above
-the base (dimension 9322, ?), a small door near the base, a base pedestal 150 high (?), and a mark that may be
-the flange joint between the inlet and the base (?).
-
-**Jan 2026-12-11.** New stack like the sketch (quotation), not blind; shell 10 mm over the full height; lining 80 mm
-at 450 kg/m (read as kg/m3); question only whether strakes are needed, so no strakes assumed. Case file `cases/C3.toml`.
-
-**Missing for the full checks.** Shell thickness per course (new, before the 1.5 mm allowance), part lengths and the
-flange level, flange and bolt details, base (chair or plate, anchors), lining thickness, density and how it is
-held, strake geometry (height, pitch, starts), inlet and door sizes and levels, ladder type and mass, and the
-foundation (rigid or a rotational stiffness).

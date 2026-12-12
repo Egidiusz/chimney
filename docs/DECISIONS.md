@@ -4,6 +4,18 @@ The standards basis and the decisions taken, with their date and who took them. 
 until Jan has chosen; decided items carry the date. The recommendation is Claude's and is marked
 as such. Values quoted from memory are marked and must be checked against the standard before use.
 
+## Numbering at the consolidation (2026-12-12)
+
+The case branches were merged onto main on 2026-12-12. D21 had two meanings: on main (C1) the B-B support closed
+to the pad, on the C2 branch the 1.4307 material. C1 keeps D21; C2's material is renumbered D60. Mapping:
+
+| Before (C2 branch, its LOG entries and commits) | After |
+|---|---|
+| D21 Material (C2) | D60 |
+
+LOG entries and commit messages dated before 2026-12-12 keep the old number. The C2 range D21-D27 in them means
+D60 and D22-D27. Every other number is unique across the branches. The next free number is D61.
+
 ## Standards basis
 
 ### D1. Eurocode generation (decided 2026-12-09, Jan)
@@ -260,6 +272,60 @@ procedure to suit.
   possible yet because shell-buckling covers medium-length cylinders only.
 - DN700 PN10 bolt circle 840 mm, 24 x M27 (EN 1092-1, from memory).
 
+## Case C2 (open, proposed 2026-12-11)
+
+Recommendations are Claude's; nothing is decided until Jan answers.
+
+- **D60 (was D21 on the C2 branch). Material.** 1.4307 to EN 1993-1-4 table 2.1: hot-rolled plate fy 200 MPa (cold-rolled strip
+  up to 8 mm 220), E 200 000 MPa, density 7900 kg/m3. Recommended: 200 MPa for every course
+  (conservative, product form unknown). EN 1993-1-6:2007 has no rules specific to stainless; the
+  buckling checks use fy and E as for carbon steel, which the report states. Confidence 6/10.
+- **D22. Damping.** Table F.2 welded stack without lining or insulation, delta_s = 0.012, with the
+  1.5 and 2 times sensitivity of D6.
+- **D23. Ribs.** NBN EN 1991-1-4 ANB:2010 E.1.6 (1) (non-contradictory addition, figure E.7 ANB) covers them:
+  four vertical ribs at 90 deg projecting 0.09 b, on segments 0.75 b to 0.9 b long turned 30 deg from segment to
+  segment, on the top third, reduce the vibrations "by about 3 to 1"; along-wind cf = 1.4 in the rib zone. C2 fits
+  (235 = 0.09 x 2610, 2000 mm courses = 0.77 b, ribs on the top 20 m of 55). Jan 2026-12-11: start without vortex
+  credit. R3 reports both (no credit; amplitude / 3) and uses cf = 1.4 in the rib zone.
+- **D24. Ground level.** The base at +5000 is taken 5 m above the terrain, so qp is evaluated from
+  z = 5 m to 60 m.
+- **D25. Gust factor (decided 2026-12-11, Jan).** Annex B with delta = delta_s + delta_a (F.18) for design; the
+  figure D.3 ANB variant (delta_s only) reported alongside as the conservative bound. Background: Annex B procedure 1 (ANB 6.3.1). Was open: with the aerodynamic damping of (F.18)
+  (delta_a 0.087, cs cd 0.97) or without it, as figure D.3 ANB was drawn (delta 0.012, cs cd 1.33). R3 is
+  run both ways; meridional buckling passes with delta_a (0.88) and fails without (1.19).
+  Figure D.3 ANB reproduced (terrain II, 11 points read off the chart, LOG 2026-12-11): Annex B with delta = 0.012
+  alone and n1 = 1000 b / h^2 (F.3) gives the chart values within 0.01; with any delta_a the values fall to
+  0.92-1.02. So the chart leaves the aerodynamic damping out (it could not include it: no mass per metre is assumed).
+- **D26. Bolts and chair.** Grades and gusset count are not on the drawing. Needed from Jan, or
+  assumed: flange bolts A2-70, anchors 8.8, two gussets per anchor (112).
+- **D27. Seismic.** Left out (not raised by Jan); wind governs a 32 t steel stack in Belgium.
+
+## Case C3 (open, proposed 2026-12-11)
+
+Recommendations are Claude's; nothing is decided until Jan answers. Numbered from D28 because D21 was used
+twice; C2's material decision is now D60 (see Numbering at the consolidation).
+
+- **D28. Basis.** As C1 and C2 unless Jan says otherwise: D1 first generation, D2 Belgian annexes, D3 EN 13084
+  as gap-filler, D4 class 2, D5 approach 2, D10 class B, D11 bolts not preloaded, gamma_Mf 1.25 (D18), D25
+  Annex B with aerodynamic damping (figure D.3 ANB as bound).
+- **D29. Damping.** Table F.2 has rows for lined steel stacks (values recalled, to check against the table: brick
+  or refractory liner about 0.07, gunite about 0.03, against 0.012 unlined). Recommended: the row for the actual
+  lining, with the unlined 0.012 reported as a lower bound, since a cracked or loose lining gives less. Confidence 5/10.
+- **D30. Lining.** Mass in, stiffness out (the refractory does not act with the shell). Its mass lowers f1 and
+  raises the Scruton number, so both the vortex check and the frequency depend on it.
+- **D31. Material and temperature.** P265GH, EN 10028-2, fy by thickness (265 MPa up to 16 mm). Shell at 60 C:
+  no reduction of fy or E (EN 13084-7 tables start at 100 C, to check). Strength, buckling and fatigue on the
+  corroded thickness, frequency and vortex on both (D8).
+- **D32. Pressure and joint factor.** 12.5 kPa gives hoop stress about 0.0125 x 890 / t (2 MPa at 6 mm): small.
+  Recommended: check the hoop membrane stress against 0.85 fy (the joint factor applied as in EN 13084-7), and
+  leave the pressure out of the buckling checks (its meridional tension helps; a draught can turn it into suction).
+  Confidence 5/10 on where the 0.85 applies.
+- **D33. Strakes.** Helical strakes on the top 5.67 m only (16 % of the height; Annex E credit assumes the top third,
+  recalled). Recommended: no vortex credit, drag on the strake zone with the strake outer diameter.
+- **D34. Ladder.** Drag of the ladder added to the shell (cf and area per EN 1991-1-4 7.7 or lattice rules), its
+  mass in; no effect on the vortex check assumed.
+- **D35. Toughness.** K13 screened at -20 C to EN 1993-1-10 table 2.1 (P265GH is impact tested at -20 C, recalled).
+
 ## Case C4 (open, proposed 2026-12-11)
 
 Recommendations are Claude's; nothing is decided until Jan answers. Numbered from D36 because D21-D35 are used on
@@ -284,34 +350,6 @@ the C2 and C3 branches.
   the usual answer for a thin open-topped stack and the data sheet allows "rings". The ring sizing rule (source) is
   still to be chosen with Jan (CICIND model code or EN 13084 practice, not in hand). Confidence 5/10.
 
-## Case C2 (open, proposed 2026-12-11)
-
-Recommendations are Claude's; nothing is decided until Jan answers.
-
-- **D21. Material.** 1.4307 to EN 1993-1-4 table 2.1: hot-rolled plate fy 200 MPa (cold-rolled strip
-  up to 8 mm 220), E 200 000 MPa, density 7900 kg/m3. Recommended: 200 MPa for every course
-  (conservative, product form unknown). EN 1993-1-6:2007 has no rules specific to stainless; the
-  buckling checks use fy and E as for carbon steel, which the report states. Confidence 6/10.
-- **D22. Damping.** Table F.2 welded stack without lining or insulation, delta_s = 0.012, with the
-  1.5 and 2 times sensitivity of D6.
-- **D23. Ribs.** NBN EN 1991-1-4 ANB:2010 E.1.6 (1) (non-contradictory addition, figure E.7 ANB) covers them:
-  four vertical ribs at 90 deg projecting 0.09 b, on segments 0.75 b to 0.9 b long turned 30 deg from segment to
-  segment, on the top third, reduce the vibrations "by about 3 to 1"; along-wind cf = 1.4 in the rib zone. C2 fits
-  (235 = 0.09 x 2610, 2000 mm courses = 0.77 b, ribs on the top 20 m of 55). Jan 2026-12-11: start without vortex
-  credit. R3 reports both (no credit; amplitude / 3) and uses cf = 1.4 in the rib zone.
-- **D24. Ground level.** The base at +5000 is taken 5 m above the terrain, so qp is evaluated from
-  z = 5 m to 60 m.
-- **D25. Gust factor (decided 2026-12-11, Jan).** Annex B with delta = delta_s + delta_a (F.18) for design; the
-  figure D.3 ANB variant (delta_s only) reported alongside as the conservative bound. Background: Annex B procedure 1 (ANB 6.3.1). Was open: with the aerodynamic damping of (F.18)
-  (delta_a 0.087, cs cd 0.97) or without it, as figure D.3 ANB was drawn (delta 0.012, cs cd 1.33). R3 is
-  run both ways; meridional buckling passes with delta_a (0.88) and fails without (1.19).
-  Figure D.3 ANB reproduced (terrain II, 11 points read off the chart, LOG 2026-12-11): Annex B with delta = 0.012
-  alone and n1 = 1000 b / h^2 (F.3) gives the chart values within 0.01; with any delta_a the values fall to
-  0.92-1.02. So the chart leaves the aerodynamic damping out (it could not include it: no mass per metre is assumed).
-- **D26. Bolts and chair.** Grades and gusset count are not on the drawing. Needed from Jan, or
-  assumed: flange bolts A2-70, anchors 8.8, two gussets per anchor (112).
-- **D27. Seismic.** Left out (not raised by Jan); wind governs a 32 t steel stack in Belgium.
-
 ## Case C5 (working assumptions for the screening, Claude 2026-12-11; none confirmed by Jan)
 
 - **D41. Shell material.** S235JRG2 (fy 235, t <= 16), E 210 000, as every BOM item; shell plates are not in the BOM.
@@ -328,7 +366,7 @@ Recommendations are Claude's; nothing is decided until Jan answers.
 ## C7 working assumptions (proposed 2026-12-11, not agreed)
 
 - **D48. Material.** A312 TP304L tube fy 170 MPa (ASTM minimum), E 200 000 MPa, density 7900, at 20 C until a
-  temperature is given; plates 1.4307 fy 200. Buckling with fy and E as carbon steel, as D21 (C2).
+  temperature is given; plates 1.4307 fy 200. Buckling with fy and E as carbon steel, as D60 (C2).
 - **D49. Site (Jan, 2026-12-11).** Belgium, NBN ANB, vb,0 25 m/s, terrain II; pipe base at grade (assumed).
 - **D50. Damping.** Table F.2 welded, no lining or insulation, delta_s 0.012 (D22); 1.5 and 2 times as sensitivity.
   The guides may add friction damping; not counted.
@@ -341,6 +379,18 @@ Recommendations are Claude's; nothing is decided until Jan answers.
 - **D54. Flanges.** Bolts not preloaded (no torque on the drawing, PTFE gasket): full stress range in the bolts (D46).
 - **D55. Vortex modes.** Method 2 on every mode up to vcrit 1.25 vm: the free-end mode and the span modes between
   guides, all cycles in one plane.
+
+- **D59. C7 tower flexibility (Jan agreed the run 2026-12-12).** The tower 37466-032-002 is in M0 as an equivalent
+  Timoshenko cantilever fixed at its base (beam.py [tower]): EI from the four legs SHS 150x150x6.3 at 2500 c/c, shear
+  stiffness from one diagonal SHS 80x80x4.5 per 2995 mm panel on two faces, BOM mass less platform (1229 kg at 6.0 m)
+  and the six pipe supports, tied to the pipe at the three guides (rigid locally). Not modelled: anchor stretch and
+  foundation rotation, bolt slip in the bracing and leg splice, local flexibility of the guide frames (UPN 140, their
+  orientation unknown), guide play, wind on the tower. Variants: legs at 2350 (outer size), bracing at half
+  stiffness, guide links 5 and 1 kN/mm. D58 applies (code-literal verdict).
+
+## All cases: vortex method (Jan, 2026-12-12)
+
+D56 and D58 were taken in the C7 thread and D57 in the Annex G thread; they apply to every case.
 
 - **D56. Vortex method: calibration and fatigue relaxations (Jan, 2026-12-12; all cases). Superseded by D58.** Standard method from now:
   approach 2 with the ANB as before (code row kept), amplitude divided by max(1, lambda_k), the characteristic (5 %,
@@ -358,37 +408,3 @@ Recommendations are Claude's; nothing is decided until Jan answers.
   The calibration (`vortex.calibration_factor`), Rayleigh amplitudes (kp > 2) and the wind-direction factor 0.7 are
   reported as sensitivity variants only (selfsupporting.py `vortex_variants`), beside the rib factor 3 column (D52).
   Numbered after D57 on claude/project-thread-w2dkg4 (second generation not adopted).
-
-- **D59. C7 tower flexibility (Jan agreed the run 2026-12-12).** The tower 37466-032-002 is in M0 as an equivalent
-  Timoshenko cantilever fixed at its base (beam.py [tower]): EI from the four legs SHS 150x150x6.3 at 2500 c/c, shear
-  stiffness from one diagonal SHS 80x80x4.5 per 2995 mm panel on two faces, BOM mass less platform (1229 kg at 6.0 m)
-  and the six pipe supports, tied to the pipe at the three guides (rigid locally). Not modelled: anchor stretch and
-  foundation rotation, bolt slip in the bracing and leg splice, local flexibility of the guide frames (UPN 140, their
-  orientation unknown), guide play, wind on the tower. Variants: legs at 2350 (outer size), bracing at half
-  stiffness, guide links 5 and 1 kN/mm. D58 applies (code-literal verdict).
-
-## Case C3 (open, proposed 2026-12-11)
-
-Recommendations are Claude's; nothing is decided until Jan answers. Numbered from D28 because D21 is used
-twice: B-B support on main and C2 material on this branch (to renumber when the branches are merged).
-
-- **D28. Basis.** As C1 and C2 unless Jan says otherwise: D1 first generation, D2 Belgian annexes, D3 EN 13084
-  as gap-filler, D4 class 2, D5 approach 2, D10 class B, D11 bolts not preloaded, gamma_Mf 1.25 (D18), D25
-  Annex B with aerodynamic damping (figure D.3 ANB as bound).
-- **D29. Damping.** Table F.2 has rows for lined steel stacks (values recalled, to check against the table: brick
-  or refractory liner about 0.07, gunite about 0.03, against 0.012 unlined). Recommended: the row for the actual
-  lining, with the unlined 0.012 reported as a lower bound, since a cracked or loose lining gives less. Confidence 5/10.
-- **D30. Lining.** Mass in, stiffness out (the refractory does not act with the shell). Its mass lowers f1 and
-  raises the Scruton number, so both the vortex check and the frequency depend on it.
-- **D31. Material and temperature.** P265GH, EN 10028-2, fy by thickness (265 MPa up to 16 mm). Shell at 60 C:
-  no reduction of fy or E (EN 13084-7 tables start at 100 C, to check). Strength, buckling and fatigue on the
-  corroded thickness, frequency and vortex on both (D8).
-- **D32. Pressure and joint factor.** 12.5 kPa gives hoop stress about 0.0125 x 890 / t (2 MPa at 6 mm): small.
-  Recommended: check the hoop membrane stress against 0.85 fy (the joint factor applied as in EN 13084-7), and
-  leave the pressure out of the buckling checks (its meridional tension helps; a draught can turn it into suction).
-  Confidence 5/10 on where the 0.85 applies.
-- **D33. Strakes.** Helical strakes on the top 5.67 m only (16 % of the height; Annex E credit assumes the top third,
-  recalled). Recommended: no vortex credit, drag on the strake zone with the strake outer diameter.
-- **D34. Ladder.** Drag of the ladder added to the shell (cf and area per EN 1991-1-4 7.7 or lattice rules), its
-  mass in; no effect on the vortex check assumed.
-- **D35. Toughness.** K13 screened at -20 C to EN 1993-1-10 table 2.1 (P265GH is impact tested at -20 C, recalled).

@@ -22,6 +22,8 @@ to 2.5. The fatigue relaxations of `selfsupporting.py --variants` (Rayleigh ampl
 assumptions, not EN 1991-1-4. `vortex.annex_g_2026` (EN 1991-1-4:2026 Annex G, comparison only) is not calibrated;
 its turbulence below vcrit 10 m/s (`iu_annex_g`) is our reading of G.5.4, and it is compared with the same chimneys
 in `validation/vortex_annex_g_results.md`.
+`vortex.dmsm` (Damping Modified Spectral Method of Lupi, Niemann & Hoeffer 2017, comparison only) is not in
+any standard and not calibrated: it is checked only against the authors' own table 3.
 
 ## Layout
 
