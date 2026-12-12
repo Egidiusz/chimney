@@ -129,9 +129,9 @@ z = 17988.0
 mass = 125.0
 
 [[point_mass]]
-name = "TOP"                       # top flange pos 34 and detail G (pos 20, 21, 30, 35)
+name = "TOP"                       # top flange pos 34 only; detail G items are for erection only (Jan 2026-12-12)
 z = 30006.0
-mass = 80.0
+mass = 54.3
 
 [[point_mass]]
 name = "RIBS"                      # pos 22, 24 x 1.2 kg spread over the rib zone (lumped)

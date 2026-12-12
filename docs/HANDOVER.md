@@ -127,7 +127,7 @@ guide 1.19 without and 0.40 with rib credit (levels corrected: pipe BOS 310 abov
 the problem to fatigue (LOG). R4a (guide frame stiffness, UPN taken flat: 13.7 / 30.9 kN/mm): buckling 1.00 / 0.34,
 Miner 0.19 / 0.007 (no ribs / ribs); with the UPN web vertical (1.4 kN/mm) fatigue fails without ribs (12). R4b time
 history: lock-in of the sway mode at 9 m/s only with full correlation and closed guides (Miner 83), none with 6 b
-correlation or 2-4 mm play. UPN flat confirmed by Jan. Closed 2026-12-12 (Jan): acceptable with the rib credit. Assumed, not confirmed: top mass 80 kg, delta_s 0.012. Branch
+correlation or 2-4 mm play. UPN flat confirmed by Jan. Closed 2026-12-12 (Jan): acceptable with the rib credit (top mass 54.3 kg per Jan: buckling 0.40 with, 1.18 without). Assumed: delta_s 0.012. Branch
 claude/project-thread-jqhrnu (C6 branch as base).
 C3 (2026-12-11, thread "Check lined 36 m stack"): self-supporting refractory-lined stack, ID 1780, 36.15 m, P265GH,
 two parts with a bolted flange, helical strakes on the top 5.67 m (raised part). Case read (`docs/CASES.md`), checks

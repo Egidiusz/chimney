@@ -907,3 +907,7 @@ variant is dropped. C7 verdict (D58, method 2): buckling at the top guide 1.00 w
 
 2026-12-12: C7 closed by Jan ("leave it there"). Verdict: acceptable as built with the ANB rib credit (buckling 0.34,
 fatigue 0.007); without it at the limit (1.00). Damping above 0.012 (bolted tower) discussed, not computed.
+
+2026-12-12: C7 top mass corrected to 54.3 kg, the top flange pos 34 only (Jan: the detail G items are for erection only).
+R4a rerun (runs/C7-R4a-top54.json): free end 7.28 Hz, vcrit 24.6 m/s, y 63 / 21 mm, buckling at the top guide 1.18 /
+0.40, girth weld Miner 0.31 / 0.011 (no ribs / ribs /3). Verdict unchanged: acceptable with the rib credit only.
