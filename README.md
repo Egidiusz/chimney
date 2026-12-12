@@ -19,7 +19,9 @@ reference yet; see `docs/DECISIONS.md`, "Working assumptions in R4".
 Its calibration (`vortex.calibration_factor`, `validation/vortex_calibration.md`) is agreed (D56) but rests on those 23
 chimneys only (characteristic bias by Scruton band, EN 1990 D.7.2); it gives credit (divide by 1.285) only for Sc 1.5
 to 2.5. The fatigue relaxations of `selfsupporting.py --variants` (Rayleigh amplitudes, wind directions) are review
-assumptions, not EN 1991-1-4.
+assumptions, not EN 1991-1-4. `vortex.annex_g_2026` (EN 1991-1-4:2026 Annex G, comparison only) is not calibrated;
+its turbulence below vcrit 10 m/s (`iu_annex_g`) is our reading of G.5.4, and it is compared with the same chimneys
+in `validation/vortex_annex_g_results.md`.
 
 ## Layout
 
