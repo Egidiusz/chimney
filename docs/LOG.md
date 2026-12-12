@@ -12,9 +12,12 @@ Newest first. One entry per session or run: date, what was done, what it gave, w
 - Vortex shedding has moved to informative Annex G (across-wind dynamic and aeroelastic response of slender
   structures). The 2024 draft called it Annex H. Its symbol list still has Sc, Ka, aerodynamic damping,
   y_max at v_crit, the number of vortex cycles N and the ovalling frequency.
-- The Annex G text is behind a paywall and was not read. Nothing on its method, parameters or effect on the
-  C3-C7 verdicts is known yet. The NBN version and a Belgian ANB were not found. D1 (first generation with
-  ANB) stands. Next step: Jan to supply the Annex G text (and prA1), then compare with Annex E and D56.
+- Annex G then read from NEN-EN 1991-1-4:2026 in NEN Connect on Jan's screen (G.1-G.5.8, E.10, table H.4).
+  Comparison in docs/EN1991-1-4-2026-annexG.md. One spectral method (approach 2 form); St 0.20 to 0.25
+  (was 0.18); Cc halved; h replaced by l_e (equivalent to the ANB gamma_c); Iu tied to vcrit (low
+  turbulence below ~10 m/s); N, kp, Ka(Iu), aL, damping unchanged; no credit for devices.
+  Inferred: amplitude about 0.4 x ANB at high Sc, little change in lock-in. No run; the Belgian
+  NBN 2026 version and ANB were not found, so D1 stands. prA1 not read.
 
 ## 2026-12-12 D56: calibration and fatigue relaxations agreed
 
