@@ -3,6 +3,18 @@
 Newest first. One entry per session or run: date, what was done, what it gave, where it is written up.
 
 
+## 2026-12-12 C5 calculation note (vortex, code-literal)
+
+Jan asked for a short step-by-step note with the Eurocode equations showing that C5 is unsafe. Written as the Claude
+Doc "C5 stack: vortex-induced vibration calculation note" (not in git; no client names). No new run: the numbers are
+the C5-S1 code rows (D58), reproduced with `selfsupporting.py cases/C5.toml --no-variants` (unchanged) and checked
+by hand in scratch Python: F.3 frequency 0.96 Hz (model 1.009); upper-third me 406 kg/m (F.14 424); approach 2
+c1 0.0574, c2 6.83e-5, sigma_y 685 mm, kp 1.42, y_max 974 mm; N 8.4e7; vortex base moment amplitude 10 565 kNm
+(model, from the anchor range) against 9 580 by hand with phi = (z/h)^2; buckling at +3.2 m 429 / 158 = 2.72;
+anchors 591 / 145 kN = 4.07; Miner cone-top weld 1.8e5 (25 mm amplitude for D = 1), base weld 5.7e3 (79 mm),
+anchors 2.3e6 (11 mm). The note states that 20+ years of service shows the code amplitude is conservative here
+(lock-in at the code amplitude would end the cone-top weld in minutes) and recommends inspection, measured
+frequency and damping, and strakes or a damper if the recalculation still fails.
 
 ## 2026-12-12, Annex G (EN 1991-1-4:2026) validation and C3-C7 reruns (agreed by Jan)
 
