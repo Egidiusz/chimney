@@ -8,6 +8,8 @@ goes in `cases/<id>.toml` once the format is agreed. Client drawings are not in 
 |---|---|---|
 | C1 | 37348-700-001 rev 00 (chimney), 37348-038-001 rev 00 (assembly in tower) | geometry read, levels and design data to confirm |
 | C2 | BR 16174 AA rev 4 (layout, 2000; plot 2014) | R1-R3 done; blind verdict (failure) matches the known outcome |
+| C5 | RF 19344 AA rev 1 (general arrangement, 2003; plot 2014) | existing (about 2003); original note rev 0 2002-12-17; S1: fails on vortex fatigue |
+
 | C5 | RF 19344 AA rev 1 (general arrangement, 2003; plot 2014) | read 2026-12-11; screening S1 done: fails on vortex shedding |
 | C7 | 37466-700-001 rev D (pipe, as built 2026-11-27), 37466-032-002 rev 02 (tower) | closed 2026-12-12: acceptable with the ANB rib credit (buckling 0.40; 1.18 without) |
 | C3 | elevation sketch (no number) and design data from Jan, 2026-12-11 | quotation; strake question answered (strakes needed), details not given |

@@ -780,6 +780,28 @@ needs to reach well above delta 0.15 or be combined with strakes. Ovalling: vcri
 Verdict: not acceptable as drawn. Not calibrated: method 2 amplitude (C2 suggests it is of the right order), the
 fatigue categories (recalled), the step SCF.
 
+## 2026-12-11 C5: original calculation note (rev 0, 2002-12-17) compared with S1
+
+Jan: the stack is existing (built about 2003). Note: old Belgian wind code NBN B 03-002, allowable stresses.
+Its inputs: S235, E 206 800; corrosion allowance 2 mm, one corroded thickness 6 mm for the whole beam; 1 t added mass;
+wind zone 3, vm(top) 28-29 m/s; delta_s 0.02 (S1: 0.012); St 0.2; f1 0.932 Hz (ESA-Prima beam; S1 1.009 with
+8/10/15 mm uncorroded). Along-wind base moment 1607 kNm (S1: 2216 characteristic). Vortex: vcrit 9.32 m/s,
+Sc 2.41, a linear resonance formula (lateral coefficient 0.06, no lock-in limit) gives 171 mm at the top
+(S1 method 2: 974 mm); base moment 1503 kNm, N 1.4e8. Fatigue: the vortex moment is checked against an
+"admissible fatigue stress" of 66.8 MPa (0.5 x 133.5), which sizes the courses (minimum 9.5 mm at the base, 5.8 mm at
++17 m). Ovalling: NBN rule n_ov = 2530 e / d^2, rings 80 x 10 at most 11 m apart for 8 mm; the drawing has rings or
+flanges every 7.0-10.0 m (80 x 8). Anchors: the old 24 M36 alone did not pass ("voldoet niet meer"), hence the 36 new
+M30 chemical anchors (supplier data in the note); base chair by the AD-Merkblatt S3/1 method.
+
+The note's verdict differs from S1 on two counts: (1) the vortex amplitude (171 mm against 974 mm by method 2; method 1
+of EN 1991-1-4 would give about 480 mm, not run); (2) fatigue: 66.8 MPa for 1.4e8 cycles is far above EN 1993-1-9,
+where the range must stay below about 24 MPa at 8e7 cycles for category 71 with gamma_Mf 1.25. Even with the note's
+171 mm, S1's fatigue Miner (one plane, gamma_Mf 1.25) is 31 at the base butt weld, 150 at the C-C gusset ends, 230
+at the 10/8 step, 200 at the chair ring toe (C2-R4 SCF 2.4) and 1000 at the cone junction 15/10. So the stack fails
+EN 1993-1-9 on either amplitude. Correction to S1: the ovalling check ignored the rings; with rings or flanges every
+7-10 m the F.5 criterion is not decisive (open). After about 23 years in service, the condition of the stack is the
+best evidence: inspection proposed (C2 failed after 24 years at the base chair top-ring toe).
+
 
 ## 2026-12-11 Review of calculation note RN-13-089-001 rev 0 (external note, 2013; no case run)
 
